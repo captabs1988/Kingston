@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TK Checklist">
+<meta name="theme-color" content="#1F3A5F">
+<title>Terminal Kingston Daily Checklist</title>
+<style>
+  /* Terminal Kingston Daily Checklist: Checklist (live), Notes, Settings */
+  :root{--navy:#1F3A5F;--green:#2E7D32;--red:#C62828;--light:#E8EEF5;--bg:#F4F6F9;--ink:#1b1f24;--muted:#5b6470;--ok:#2E7D32;--amber:#FFD54F;--purple:#6A1B9A;--teal:#00695C}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+  header.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  header.top h1{margin:0;font-size:17px;letter-spacing:.3px}
+  header.top .sub{font-size:12px;opacity:.85}
+  .who{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:6px;gap:8px}
+  .who button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;cursor:pointer}
+  .tabs{display:flex;gap:6px;margin-top:8px}
+  .tabs button{flex:1;padding:8px;border:0;border-radius:8px;font-weight:800;font-size:14px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+  .tabs button.on{background:#fff;color:var(--navy)}
+  .bar{height:6px;background:rgba(255,255,255,.25);border-radius:4px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:#7CDB86;transition:width .3s}
+  .status{font-size:12px;margin-top:6px;display:flex;justify-content:space-between;gap:8px}
+  .cockpit{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px}
+  .cockpit button{background:var(--amber);color:#1b1f24;border:0;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;cursor:pointer}
+  .cockpit button.flt{background:#fff;color:var(--red)}
+  .cockpit .next{flex:1}
+  main{max-width:820px;margin:0 auto;padding:12px 12px 120px}
+  .card{background:#fff;border-radius:12px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+  .card>h2{margin:0;padding:10px 14px;font-size:15px;color:#fff;background:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card.open>h2{background:var(--green)} .card.close>h2{background:var(--red)} .card.deep>h2{background:var(--purple)} .card.stock>h2{background:var(--teal)}
+  .pad{padding:12px 14px}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+  input[type=text],input[type=number],input[type=time],input[type=date],input[type=month],input[type=password],input[type=tel],textarea,select{width:100%;padding:10px;border:1px solid #c9d1db;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+  textarea{min-height:80px;font-family:inherit}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grp{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;padding:12px 14px 4px}
+  .item{display:flex;align-items:flex-start;gap:12px;padding:11px 14px;border-top:1px solid #eef1f4;cursor:pointer;user-select:none}
+  .item .box{flex:0 0 28px;height:28px;border:2px solid #333;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;margin-top:1px}
+  .item.done .box{background:var(--ok);border-color:var(--ok)}
+  .item.done .txt{color:#6b7480}
+  .item .txt{flex:1;line-height:1.35}
+  .item .when{font-size:12px;color:var(--ok);font-weight:600}
+  .item.locked{cursor:default}
+  .red{color:var(--red);font-weight:700}
+  .photo{margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .photo label.btn{display:inline-block;background:var(--navy);color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;cursor:pointer}
+  .photo input{display:none}
+  .photo img{height:54px;border-radius:6px;border:1px solid #ccc}
+  .photo .ps{font-size:12px;color:var(--muted)}
+  .banner{background:var(--red);color:#fff;font-weight:800;text-align:center;padding:10px;border-radius:10px;margin:12px 0}
+  .banner.amber{background:#FFF3CD;color:#7a5b00;border:2px solid #F0C36D}
+  .warnbox{background:#FDECEA;border:2px solid var(--red);color:var(--red);font-weight:800;text-align:center;padding:9px;margin:6px 14px;border-radius:8px;font-size:14px}
+  .rule{background:var(--light);border:2px solid var(--navy);border-radius:10px;padding:10px 12px;font-size:14px}
+  .slot{border-top:1px solid #eef1f4;padding:12px 14px}
+  .slot .t{font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+  .slot .t small{font-weight:600;color:var(--ok);font-size:12px}
+  .temps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .temps input.bad{border:2px solid var(--red);background:#FDECEA}
+  .toggles{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .tg{flex:1;min-width:110px;padding:10px;border:2px solid #c9d1db;border-radius:8px;text-align:center;font-weight:700;cursor:pointer;user-select:none;background:#fff}
+  .tg.on{border-color:var(--ok);background:#E8F5E9;color:var(--ok)}
+  .tg.low.on{border-color:#E0A800;background:#FFF8E1;color:#8a6d00}
+  .tg.out.on{border-color:var(--red);background:#FDECEA;color:var(--red)}
+  .stk{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid #eef1f4}
+  .stk .toggles{margin:0} .stk .tg{min-width:64px;padding:8px}
+  .note{font-size:12px;color:var(--muted)}
+  .alert{color:var(--red);font-size:13px;font-weight:700;margin-top:6px}
+  .foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dde3ea;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:10}
+  .foot button{flex:1;max-width:360px;padding:13px;font-size:16px;font-weight:800;border:0;border-radius:10px;cursor:pointer}
+  .b1{background:var(--light);color:var(--navy)} .b2{background:var(--green);color:#fff}
+  .setup{background:#FFF8E1;border:1px solid #F0C36D;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px}
+  .yn{display:flex;gap:8px}
+  .btn{border:0;border-radius:8px;padding:9px 12px;font-weight:800;font-size:14px;cursor:pointer;background:var(--light);color:var(--navy)}
+  .btn.dark{background:var(--navy);color:#fff} .btn.green{background:var(--green);color:#fff} .btn.redb{background:#FDECEA;color:var(--red)} .btn.big{font-size:17px;padding:13px 18px}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px}
+  .er{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;padding:10px 14px;border-top:1px solid #eef1f4}
+  .er .mv{display:flex;flex-direction:column;gap:4px}
+  .er .mv button,.er .x{width:34px;height:30px;border:1px solid #c9d1db;border-radius:6px;background:#fff;font-size:14px;cursor:pointer}
+  .er .x{color:var(--red);font-weight:800}
+  .er .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center;font-size:13px;color:var(--muted)}
+  .er .opts input[type=time],.er .opts input[type=date],.er .opts input[type=tel]{width:auto;padding:6px}
+  .er .opts select{width:auto;padding:6px}
+  .er .opts label{display:flex;gap:4px;align-items:center}
+  .badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--light);color:var(--navy);margin-bottom:4px}
+  .badge.h{background:#E3F2FD} .badge.w{background:#FDECEA;color:var(--red)} .badge.s{background:#FFF8E1;color:#8a6d00}
+  .flag{display:inline-block;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:#FDECEA;color:var(--red)}
+  .flag.ok{background:#E8F5E9;color:var(--ok)}
+  .ver,.lst{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;border-top:1px solid #eef1f4;font-size:14px}
+  .lst .m{flex:1}
+  .nt{padding:10px 14px;border-top:1px solid #eef1f4}
+  .nt b{color:var(--navy)}
+  .overlay{position:fixed;inset:0;z-index:40;background:rgba(15,25,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+  .sheet{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .sheet h3{margin:0;padding:14px 16px;background:var(--navy);color:#fff;font-size:17px;border-radius:16px 16px 0 0}
+  .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:16px}
+  .names button{padding:16px 10px;border-radius:12px;border:2px solid #c9d1db;background:#fff;font-size:16px;font-weight:800;cursor:pointer}
+  .names button.sel{border-color:var(--navy);background:var(--light)}
+  #alarm{position:fixed;inset:0;z-index:50;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:pulse 1s infinite alternate}
+  #alarm .ic{font-size:80px}
+  #alarm h2{font-size:34px;margin:10px 0}
+  #alarm p{font-size:20px;max-width:560px}
+  #alarm .btns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+  #alarm button{font-size:20px;font-weight:800;padding:16px 26px;border-radius:12px;border:0;cursor:pointer}
+  #alarm .go{background:#fff;color:var(--red)} #alarm .sn{background:rgba(255,255,255,.25);color:#fff}
+  @keyframes pulse{from{background:#C62828}to{background:#8E0000}}
+  .rec{background:var(--red)!important;color:#fff!important;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.6}}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>TERMINAL KINGSTON DAILY CHECKLIST</h1>
+  <div class="sub">Unit 2, 2A Clarence Street, Kingston upon Thames KT1 1PB · Opens 11:00 · Licensed till 23:00</div>
+  <div class="who"><span id="whoTxt">Not logged in</span><span><span id="netTxt"></span> <button id="switchBtn">👤 Switch user</button></span></div>
+  <div class="tabs"><button id="tabLive" class="on">✅ Checklist</button><button id="tabNotes">🎙 Notes</button><button id="tabSet">⚙️ Settings</button></div>
+  <div id="liveHead">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="status"><span id="progTxt">0% done</span><span id="syncTxt">Not sent yet</span></div>
+    <div class="cockpit"><span class="next" id="nextTxt">⏰ Reminders off</span><button class="flt" id="faultBtn">🛠 Report fault</button><button id="cockpitBtn">▶ Start cockpit</button></div>
+  </div>
+  <div id="setHead" class="status" hidden><span id="tplInfo"></span><span id="setSync"></span></div>
+</header>
+
+<!-- ===================== LIVE ===================== -->
+<main id="live">
+  <div id="setupMsg" class="setup" hidden>⚙️ <b>Not connected to Google Sheets yet.</b> Everything is saved on this iPad only. A manager can connect it in <b>Settings</b>.</div>
+  <div id="lockedMsg" class="banner amber" hidden>🔒 This shift is FINISHED. Any change now is <b>flagged red</b> for the owners.</div>
+
+  <section class="card"><h2>SHIFT DETAILS</h2>
+    <div class="pad">
+      <div class="row2">
+        <div><label class="f">Date</label><input type="date" id="date"></div>
+        <div><label class="f">Day</label><input type="text" id="day" readonly></div>
+      </div>
+      <label class="f">Shift lead</label><input type="text" id="name" readonly placeholder="Log in to start">
+      <div class="row2">
+        <div><label class="f">Time started</label><input type="time" id="started"></div>
+        <div><label class="f">Time finished</label><input type="time" id="finished" readonly></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="binBanner" class="banner" hidden></div>
+
+  <section class="card open"><h2>OPENING (complete before 10:50)</h2><div id="openList"></div>
+    <div class="pad note">Allergen questions: direct the customer to the individual stall.</div>
+  </section>
+
+  <section class="card deep" id="deepCard" hidden><h2>🧽 DEEP CLEAN TODAY</h2><div id="deepList"></div></section>
+
+  <section class="card stock" id="stockCard" hidden><h2>📦 WEEKLY STOCK CHECK</h2>
+    <div class="pad note">Tap OK, LOW or OUT for each item. LOW and OUT go on the "Need to order" list for the owners.</div>
+    <div id="stockList"></div>
+  </section>
+
+  <section class="card"><h2>TOILET AND FRIDGE CHECKS</h2>
+    <div class="pad note"><b>Limits:</b> Fridges 5°C or below (legal max 8°C) · Freezer -18°C or colder. Out of range? Recheck in 15 min and tell the manager. Early or late? Use the nearest slot.</div>
+    <div id="slots"></div>
+  </section>
+
+  <section class="card"><h2>LAST VENDOR TO STOP SERVING</h2>
+    <div class="pad">
+      <div class="row2">
+        <div><label class="f">Last vendor</label><input type="text" id="lastVendor"></div>
+        <div><label class="f">Stopped serving at</label><input type="time" id="stoppedAt"></div>
+      </div>
+      <label class="f">Closed early?</label>
+      <div class="yn"><div class="tg" data-yn="closedEarly" data-v="YES">YES</div><div class="tg" data-yn="closedEarly" data-v="NO">NO</div></div>
+      <label class="f">Reason (if early)</label><input type="text" id="earlyReason">
+    </div>
+  </section>
+
+  <section class="card"><h2>INCIDENTS</h2>
+    <div class="pad"><textarea id="notes" placeholder="Refusals, accidents, breakages, complaints"></textarea>
+      <div class="note">For general notes during the day, use the 🎙 Notes tab.</div></div>
+  </section>
+
+  <section class="card close"><h2>CLOSING</h2>
+    <div class="pad"><div class="row2">
+      <div><label class="f">Vendors closing at (latest)</label><input type="time" id="vendorClose"></div>
+      <div><label class="f">Cleaning started at</label><input type="time" id="cleanStart"></div></div>
+      <div class="note">Enter the vendors' closing time and the cockpit will remind you to start cleaning 60 min before.</div></div>
+    <div id="closeList"></div>
+    <div class="pad"><label class="f"><b>📝 Handover note for the next shift</b> (pops up when the next person opens the app)</label>
+      <textarea id="handover" placeholder="e.g. Fridge 2 door seal loose, delivery coming at 10:00, toilet 2 slow to flush"></textarea></div>
+  </section>
+
+  <div class="rule"><b>STAFFING RULE:</b> Always 1 staff upstairs and 1 staff downstairs. If the upstairs staff goes for a toilet or rest break, the downstairs staff moves up to cover until they are back. <span class="red">Never leave the upper floor (main floor) empty.</span></div>
+</main>
+
+<!-- ===================== NOTES ===================== -->
+<main id="notesView" hidden>
+  <section class="card"><h2>🎙 NOTES FOR THE OWNERS</h2>
+    <div class="pad">
+      <div class="note">Type or record anything during the day. At Finish shift the owners get a short summary of all notes.</div>
+      <textarea id="noteIn" placeholder="e.g. Pizza vendor ran out of dough at 19:30. Customer complained about music volume." style="min-height:120px;margin-top:8px"></textarea>
+      <div class="btnrow" style="padding:10px 0 0">
+        <button class="btn dark big" id="recBtn">🎤 Record</button>
+        <button class="btn green big" id="addNoteBtn">➕ Add note</button>
+      </div>
+      <div class="note" id="recHint"></div>
+    </div>
+  </section>
+  <section class="card"><h2>TODAY'S NOTES</h2><div id="noteList"><div class="pad note">No notes yet.</div></div></section>
+  <section class="card"><h2>📝 SUMMARY FOR THE OWNERS</h2>
+    <div class="pad"><div id="summaryOut" class="note">The summary is made when you tap Finish shift + PDF.</div></div>
+  </section>
+</main>
+
+<!-- ===================== SETTINGS ===================== -->
+<main id="settings" hidden>
+  <section class="card" id="lockCard"><h2>🔒 MANAGER ONLY</h2>
+    <div class="pad">Log in as a <b>manager</b> (👤 Switch user), or enter the master PIN.
+      <label class="f">Master PIN</label><input type="password" id="pinIn" inputmode="numeric">
+      <div class="btnrow" style="padding:10px 0 0"><button class="btn dark" id="pinGo">Unlock</button></div></div>
+  </section>
+
+  <div id="setBody" hidden>
+    <section class="card"><h2>🔗 GOOGLE SHEET CONNECTION</h2>
+      <div class="pad">
+        <label class="f">Apps Script web app link (ends in /exec)</label>
+        <input type="text" id="urlIn" placeholder="https://script.google.com/macros/s/.../exec">
+        <div class="btnrow" style="padding:10px 0 0"><button class="btn dark" id="urlSave">Save and test</button></div>
+        <div class="note" id="urlNote"></div>
+      </div>
+    </section>
+
+    <section class="card"><h2>👥 STAFF AND LOGINS</h2>
+      <div class="pad note">Each person logs in with their name and a 4-digit PIN. Every tick records who did it. Managers can open Settings. Leave PIN empty to keep the current one.</div>
+      <div id="edStaff"></div>
+      <div class="btnrow"><button class="btn" id="addStaff">+ Person</button></div>
+    </section>
+
+    <section class="card"><h2>📊 OWNER REPORTS</h2>
+      <div class="pad">
+        <div class="btnrow" style="padding:0"><button class="btn dark" id="dashBtn">Update dashboard tab</button></div>
+        <div class="note" style="margin-top:6px">The "Dashboard" tab in the Google Sheet also updates every time a shift is finished.</div>
+        <label class="f">Monthly food safety report (PDF for Environmental Health)</label>
+        <div class="row2"><input type="month" id="monthIn"><button class="btn green" id="monthBtn">Make report</button></div>
+        <div class="note" id="repNote"></div>
+      </div>
+    </section>
+
+    <section class="card"><h2>🛠 FAULTS</h2>
+      <div id="faultList"><div class="pad note">Connect the Google Sheet to see faults.</div></div>
+      <div class="btnrow"><button class="btn" id="loadFaults">Refresh</button></div>
+    </section>
+
+    <section class="card open"><h2>OPENING STEPS</h2>
+      <div id="edOpen"></div>
+      <div class="btnrow"><button class="btn" data-add="opening" data-t="i">+ Step</button><button class="btn" data-add="opening" data-t="h">+ Heading</button><button class="btn" data-add="opening" data-t="w">+ Red warning</button></div>
+    </section>
+
+    <section class="card"><h2>CHECK TIMES (toilets + fridges)</h2>
+      <div id="edSlots"></div>
+      <div class="btnrow"><button class="btn" id="addSlot">+ Time</button></div>
+    </section>
+
+    <section class="card close"><h2>CLOSING STEPS</h2>
+      <div id="edClose"></div>
+      <div class="btnrow"><button class="btn" data-add="closing" data-t="i">+ Step</button><button class="btn" data-add="closing" data-t="h">+ Heading</button><button class="btn" data-add="closing" data-t="w">+ Red warning</button></div>
+    </section>
+
+    <section class="card deep"><h2>🧽 DEEP CLEAN CYCLE</h2>
+      <div class="pad note">Pick an area, the first date, and how often it repeats. On those days it appears on the checklist. If a deep clean is missed, it keeps showing as <span class="red">OVERDUE</span> until it is done.</div>
+      <div id="edDeep"></div>
+      <div class="btnrow"><button class="btn" id="addDeep">+ Area</button><button class="btn" id="loadHist">Refresh history</button></div>
+      <div class="pad" style="padding-top:0"><b>Next 14 days</b><div id="deepPreview" class="note"></div></div>
+    </section>
+
+    <section class="card stock"><h2>📦 WEEKLY STOCK CHECK</h2>
+      <div class="pad"><label class="f">Day of the week</label>
+        <select id="stockDay"></select></div>
+      <div id="edStock"></div>
+      <div class="btnrow"><button class="btn" id="addStock">+ Item</button></div>
+    </section>
+
+    <section class="card"><h2>🔒 MASTER PIN</h2>
+      <div class="pad"><label class="f">Backup PIN to open Settings (leave empty for none)</label><input type="text" id="pinSet" inputmode="numeric"></div>
+    </section>
+
+    <section class="card"><h2>💾 SAVE / VERSIONS</h2>
+      <div class="pad note">Tip: write <b>**bold**</b> or <span class="red">!!red text!!</span> in any step. Saving creates a new version in Google Drive (Terminal Kingston Checklist Templates).</div>
+      <div class="btnrow"><button class="btn green" id="saveTpl">💾 Save as new version</button><button class="btn" id="undoTpl">↩ Discard changes</button><button class="btn redb" id="resetTpl">Reset steps to original</button></div>
+      <div class="pad" style="padding-top:0"><b>Saved versions in Drive</b> <button class="btn" id="loadVers" style="padding:4px 8px;font-size:12px">Refresh</button></div>
+      <div id="verList"><div class="pad note">Connect the Google Sheet to see versions.</div></div>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== OVERLAYS ===================== -->
+<div id="loginOv" class="overlay" hidden><div class="sheet">
+  <h3>👤 Who's working?</h3>
+  <div id="loginNames" class="names"></div>
+  <div id="loginPinBox" class="pad" hidden>
+    <label class="f">PIN for <b id="loginWho"></b></label>
+    <input type="password" id="loginPin" inputmode="numeric" maxlength="8" autocomplete="off">
+    <div class="btnrow" style="padding:10px 0 0"><button class="btn dark big" id="loginGo">Log in</button></div>
+  </div>
+  <div id="loginFree" class="pad" hidden>
+    <div class="note">No staff set up yet (a manager can add people in Settings). Type your name for now:</div>
+    <input type="text" id="loginName" placeholder="Your full name" style="margin-top:8px">
+    <div class="btnrow" style="padding:10px 0 0"><button class="btn dark big" id="loginFreeGo">Continue</button></div>
+  </div>
+</div></div>
+
+<div id="handOv" class="overlay" hidden><div class="sheet">
+  <h3>📝 Handover from the last shift</h3>
+  <div class="pad"><div id="handTxt" style="font-size:18px;line-height:1.4;white-space:pre-wrap"></div>
+    <div class="note" id="handMeta" style="margin-top:8px"></div>
+    <div class="btnrow" style="padding:14px 0 0"><button class="btn green big" id="handOk">✓ Read it</button></div></div>
+</div></div>
+
+<div id="faultOv" class="overlay" hidden><div class="sheet">
+  <h3>🛠 Report a fault</h3>
+  <div class="pad">
+    <label class="f">Where?</label><input type="text" id="fWhere" placeholder="e.g. Toilet 2, Fridge 1, downstairs lights">
+    <label class="f">What's wrong?</label><textarea id="fWhat" placeholder="Describe the problem"></textarea>
+    <label class="f">How urgent?</label>
+    <div class="yn"><div class="tg" data-u="Low">Low</div><div class="tg" data-u="Medium">Medium</div><div class="tg" data-u="URGENT">URGENT</div></div>
+    <div class="photo"><label class="btn">📷 Add photo<input type="file" accept="image/*" capture="environment" id="fPhoto"></label><img id="fPrev" hidden></div>
+    <div class="btnrow" style="padding:14px 0 0"><button class="btn green big" id="fSend">Send to manager</button><button class="btn big" id="fCancel">Cancel</button></div>
+  </div>
+</div></div>
+
+<div id="alarm" hidden>
+  <div class="ic" id="alIc">🔔</div><h2 id="alTitle"></h2><p id="alSub"></p>
+  <div class="btns"><button class="go" id="alGo">Go to it</button><button class="sn" id="alSnooze">Snooze 5 min</button></div>
+</div>
+<div class="foot" id="liveFoot">
+  <button class="b1" id="sendBtn">Save &amp; send</button>
+  <button class="b2" id="finishBtn">Finish shift + PDF</button>
+</div>
+
+<script>
+/* ===================== DEFAULT TEMPLATE ===================== */
+// Step types: h = heading, i = tick step, w = red warning, bins = automatic bin step
+// photo:true = needs a photo to tick. alarm:"HH:MM" = cockpit alarm at that time.
+const DEFAULT_TEMPLATE = {
+  version: 0, savedAt: "", pin: "",
+  staff: [],   // {id, name, role:"staff"|"manager", pinHash}
+  opening: [
+    {t:"h", id:"oh1", text:"Staff room"},
+    {t:"i", id:"o1", text:"Check in on **Crew Planner**"},
+    {t:"i", id:"o2", text:"Fan speed controllers ON (2 blue panels, red switch)"},
+    {t:"i", id:"o3", text:"Extractors ON (2 white units, black switch). !!Never touch the red and yellow switch!!"},
+    {t:"i", id:"o4", text:"Staff room thermostat ON"},
+    {t:"i", id:"o5", text:"First aid kit stocked"},
+    {t:"i", id:"o6", text:"CCTV working"},
+    {t:"h", id:"oh2", text:"Upstairs"},
+    {t:"i", id:"o7", text:"Bar thermostat ON"},
+    {t:"i", id:"o8", text:"Chairs DOWN"},
+    {t:"i", id:"o9", text:"Lights ON"},
+    {t:"h", id:"oh3", text:"Downstairs"},
+    {t:"i", id:"o10", text:"Take keys, lights ON first (it is dark)"},
+    {t:"i", id:"o11", text:"Chairs DOWN"},
+    {t:"i", id:"o12", text:"Display lights ON"},
+    {t:"i", id:"o13", text:"PDQs ON (upstairs stays on overnight)"},
+    {t:"h", id:"oh4", text:"Final checks"},
+    {t:"i", id:"o14", text:"Fire exits clear and unlocked"},
+    {t:"i", id:"o15", text:"Back bin area: clear leaves"},
+    {t:"i", id:"o16", text:"Fridge and freezer temps + all fridge doors closed (fill the first check slot)"},
+    {t:"i", id:"o17", text:"Toilets: clean, flushing, OK. Sign the first slot on each toilet sheet"},
+    {t:"i", id:"o18", text:"**10:50 automatic door ON, doors OPEN**", alarm:"10:50"},
+  ],
+  slots: ["11:00","13:00","15:00","17:00","19:00","21:00"],
+  closing: [
+    {t:"h", id:"ch1", text:"Vendors"},
+    {t:"i", id:"c1", text:"Ask each vendor what time they are closing", alarm:"19:00"},
+    {t:"i", id:"c2", text:"Start cleaning **60 min before** they close (write the time above)"},
+    {t:"h", id:"ch2", text:"Downstairs first (closes first)"},
+    {t:"i", id:"c3", text:"Chairs UP on tables"},
+    {t:"i", id:"c4", text:"Clear area"},
+    {t:"i", id:"c5", text:"Mop floors"},
+    {t:"h", id:"ch3", text:"Then upstairs"},
+    {t:"i", id:"c6", text:"Chairs UP on tables"},
+    {t:"i", id:"c7", text:"Clean floors"},
+    {t:"i", id:"c8", text:"Mop floors"},
+    {t:"i", id:"c9", text:"Last vendor **stops serving**: automatic door OFF, close door by hand"},
+    {t:"h", id:"ch4", text:"Staff room (straight after the door) 📷 photo of each switch"},
+    {t:"i", id:"c10", text:"Fan speed controllers OFF (2 blue panels, red switch)", photo:true},
+    {t:"i", id:"c11", text:"Extractors OFF (2 white units, black switch)", photo:true},
+    {t:"i", id:"c12", text:"Staff room thermostat OFF", photo:true},
+    {t:"h", id:"ch5", text:"Switch off 📷 photo of each"},
+    {t:"i", id:"c13", text:"Bar thermostat OFF", photo:true},
+    {t:"i", id:"c14", text:"Downstairs lights OFF", photo:true},
+    {t:"i", id:"c15", text:"Downstairs displays OFF", photo:true},
+    {t:"i", id:"c16", text:"Stall boilers OFF (switches at the TOP, use a stool)", photo:true},
+    {t:"w", id:"cw1", text:"!! MAKE SURE YOU ARE STANDING PROPERLY AND STEADY ON THE STOOL BEFORE REACHING UP !!"},
+    {t:"h", id:"ch6", text:"Bins and lock up"},
+    {t:"i", id:"c17", text:"All bins emptied into bin bags, bags into the big communal bins. !!CLOSE THE LIDS on the communal bins. NO rubbish left exposed (attracts rats and pests)!!"},
+    {t:"bins", id:"c18", text:"Bin night step (automatic: Sunday food, Thursday general waste)", alarm:"22:00"},
+    {t:"i", id:"c19", text:"Check **all fridges and the freezer are closed**"},
+    {t:"i", id:"c20", text:"Walk round: no one left inside, toilets empty"},
+    {t:"i", id:"c21", text:"All doors and windows locked"},
+    {t:"i", id:"c22", text:"Top floor lights OFF"},
+    {t:"i", id:"c23", text:"**LAST: Crew Planner shift end**"},
+  ],
+  deep: [
+    {id:"d1", area:"Fridges: empty, wipe inside, clean door seals", start:"2026-11-30", repeat:"weekly", photo:true, alarm:""},
+    {id:"d2", area:"Extractor filters", start:"2026-12-01", repeat:"monthly", photo:true, alarm:""},
+  ],
+  stock: {day: 1, items: ["Toilet roll","Hand soap","Paper towels / blue roll","Bin bags","Cleaning chemicals","Mop heads","First aid kit"]},
+};
+
+/* ===================== HELPERS ===================== */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const nowHM = () => { const d=new Date(); return pad(d.getHours())+":"+pad(d.getMinutes()); };
+const isoOf = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const todayISO = () => isoOf(new Date());
+const parseISO = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const addDays = (iso, n) => { const d = parseISO(iso); d.setDate(d.getDate()+n); return isoOf(d); };
+const esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/!!(.+?)!!/g,'<span class="red">$1</span>');
+const plain = s => String(s??"").replace(/\*\*|!!/g,"").replace(/📷.*$/,"").trim();
+const clone = o => JSON.parse(JSON.stringify(o));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); } catch(e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { return false; } };
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+async function sha(s){
+  try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("tk:"+s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+  catch(e) { let h=0; for (const c of "tk:"+s) h=(h*31+c.charCodeAt(0))|0; return "x"+h; }
+}
+
+let SCRIPT_URL = lsGet("tk-script-url", "");
+try { const q = new URLSearchParams(location.search).get("connect"); if (q) { SCRIPT_URL = q; lsSet("tk-script-url", q); history.replaceState(null,"",location.pathname); } } catch(e) {}
+let TPL = Object.assign(clone(DEFAULT_TEMPLATE), lsGet("tk-template", {}) || {});
+let USER = lsGet("tk-user", null);   // {name, role}
+let HIST = lsGet("tk-history", {rows:[], deep:{}});
+
+async function post(body){
+  const r = await fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)});
+  return r.json();
+}
+async function get(params){ const r = await fetch(SCRIPT_URL + "?" + new URLSearchParams(params)); return r.json(); }
+
+/* ---------- offline outbox (notes, faults, fixes): kept on the iPad until sent ---------- */
+function queue(job){ const q = lsGet("tk-outbox", []); q.push(job); lsSet("tk-outbox", q); flushOutbox(); }
+let flushing = false;
+async function flushOutbox(){
+  if (!SCRIPT_URL || flushing || !navigator.onLine) return;
+  flushing = true;
+  try {
+    let q = lsGet("tk-outbox", []);
+    while (q.length) { const r = await post(q[0]); if (!r.ok) break; q.shift(); lsSet("tk-outbox", q); }
+  } catch(e) {} finally { flushing = false; netStatus(); }
+}
+function netStatus(){
+  const n = lsGet("tk-outbox", []).length + Object.keys(lsGet("tk-pending-photos", {})).length;
+  $("netTxt").textContent = (navigator.onLine ? "🟢 Online" : "🔴 Offline") + (n ? ` · ${n} waiting to send` : "");
+}
+window.addEventListener("online", () => { netStatus(); flushOutbox(); sync(); });
+window.addEventListener("offline", netStatus);
+
+/* ===================== DAY STATE ===================== */
+let S = null;
+let pendingPhotos = lsGet("tk-pending-photos", {});
+function blank(date){ return {date, name:"", started:"", finished:"", ticks:{}, by:{}, photos:{}, slots:{}, stock:{}, lastVendor:"", stoppedAt:"", closedEarly:"", earlyReason:"",
+  notes:"", cleanStart:"", vendorClose:"", handover:"", dayNotes:[], edits:[], staffOn:[], snooze:{}, summary:""}; }
+function load(date){ S = Object.assign(blank(date), lsGet("tk-checklist-"+date, {}) || {}); }
+function persist(){ lsSet("tk-checklist-"+S.date, S); }
+const weekday = iso => parseISO(iso).getDay();
+const dayName = iso => DAYS[weekday(iso)];
+function binInfo(){
+  const w = weekday(S.date);
+  if (w===0) return {night:true, text:"BIN NIGHT: put the <u>FOOD</u> bin out (Monday collection)"};
+  if (w===4) return {night:true, text:"BIN NIGHT: put the <u>GENERAL WASTE</u> bins out (Friday collection)"};
+  return {night:false, text:"Bins tonight: <b>NO</b>, don't put bins out"};
+}
+function deepDue(d, iso){
+  if (!d.area || !d.start) return false;
+  const a = parseISO(d.start), b = parseISO(iso), diff = Math.round((b-a)/86400000);
+  if (diff < 0) return false;
+  return {once: diff===0, daily: true, weekly: diff%7===0, fortnightly: diff%14===0, "4weeks": diff%28===0, monthly: a.getDate()===b.getDate()}[d.repeat] || false;
+}
+/* deep clean history: last done, and overdue if the last due date was missed */
+function deepStatus(d, today){
+  const done = (HIST.deep[d.area] || []).slice().sort();
+  const last = done.filter(x => x < today).pop() || "";
+  let lastDue = "";
+  for (let k=1; k<=62; k++){ const iso = addDays(today, -k); if (iso < d.start) break; if (deepDue(d, iso)) { lastDue = iso; break; } }
+  const overdue = !!lastDue && !(last && last >= lastDue);
+  return {last, lastDue, overdue};
+}
+function deepRows(){
+  const rows = [];
+  TPL.deep.forEach(d => {
+    if (!d.area) return;
+    if (deepDue(d, S.date)) rows.push({t:"i", id:d.id, text:d.area, photo:!!d.photo, alarm:d.alarm||"", label:"Deep clean: "+d.area, deep:d.area});
+    else { const st = deepStatus(d, S.date);
+      if (st.overdue) rows.push({t:"i", id:d.id, html:`<span class="red">⚠️ OVERDUE (was due ${st.lastDue}):</span> ${esc(d.area)}`, text:d.area, photo:!!d.photo, label:"Deep clean: "+d.area, deep:d.area}); }
+  });
+  return rows;
+}
+const stockDay = () => weekday(S.date) === Number(TPL.stock.day);
+function liveRows(list){
+  return list.map(it => {
+    if (it.t!=="bins") return it;
+    const b = binInfo();
+    return b.night ? {...it, t:"i", html: '<span class="red">'+b.text+'</span><br><span class="red">!! BRAKES ON! Or bins roll onto the road, flip and spill !!</span> 📷 photo of bins out', photo:true, label:"Bins", bin:true}
+                   : {...it, t:"i", html: b.text, photo:false, label:"Bins", bin:true, alarm:""};
+  });
+}
+function allTickRows(){ return [...liveRows(TPL.opening), ...deepRows(), ...liveRows(TPL.closing)].filter(i => i.t==="i"); }
+
+/* ===================== LOGIN ===================== */
+function showWho(){
+  $("whoTxt").innerHTML = USER ? `👤 <b>${esc(USER.name)}</b>${USER.role==="manager"?" (manager)":""}` : "👤 Not logged in";
+}
+let loginPick = null;
+function openLogin(){
+  loginPick = null; $("loginPin").value = ""; $("loginPinBox").hidden = true;
+  const staff = TPL.staff.filter(s => s.name);
+  $("loginFree").hidden = !!staff.length; $("loginNames").hidden = !staff.length;
+  $("loginNames").innerHTML = staff.map(s => `<button data-sid="${s.id}">${esc(s.name)}</button>`).join("");
+  $("loginNames").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    $("loginNames").querySelectorAll("button").forEach(x => x.classList.toggle("sel", x===b));
+    loginPick = TPL.staff.find(s => s.id===b.dataset.sid); $("loginWho").textContent = loginPick.name;
+    $("loginPinBox").hidden = false; setTimeout(() => $("loginPin").focus(), 50); }));
+  $("loginOv").hidden = false;
+}
+async function doLogin(){
+  if (!loginPick) return;
+  if (loginPick.pinHash && await sha($("loginPin").value.trim()) !== loginPick.pinHash) { alert("Wrong PIN"); $("loginPin").value=""; return; }
+  setUser({name: loginPick.name, role: loginPick.role||"staff"});
+}
+function setUser(u){
+  USER = u; lsSet("tk-user", USER); $("loginOv").hidden = true; showWho();
+  if (!S.name) { S.name = USER.name; if (!S.started) S.started = nowHM(); }
+  if (!S.staffOn.includes(USER.name)) S.staffOn.push(USER.name);
+  persist(); renderLive(); checkHandover();
+}
+function needUser(){ if (USER) return true; openLogin(); return false; }
+
+/* ===================== EDIT-AFTER-FINISH FLAG ===================== */
+let warnedLock = false;
+function guard(what){
+  if (!S.finished) return true;
+  if (!warnedLock && !confirm("This shift is already FINISHED.\nIf you change it, the change is flagged red for the owners.\n\nContinue?")) return false;
+  warnedLock = true;
+  const last = S.edits[S.edits.length-1];
+  if (!last || last.what !== what) S.edits.push({at: nowHM(), by: USER ? USER.name : "?", what});
+  return true;
+}
+
+/* ===================== LIVE RENDER ===================== */
+function renderList(el, list){
+  el.innerHTML = ""; let n = 0;
+  list.forEach(it => {
+    if (it.t==="h"){ const g=document.createElement("div"); g.className="grp"; g.innerHTML=fmt(it.text); el.appendChild(g); return; }
+    if (it.t==="w"){ const w=document.createElement("div"); w.className="warnbox"; w.innerHTML=fmt(it.text.replace(/!!/g,"")); el.appendChild(w); return; }
+    n++;
+    const id = it.id, html = it.html || fmt(it.text);
+    const row = document.createElement("div"); row.id = "it-"+id;
+    row.className = "item"+(S.ticks[id]?" done":"")+(it.photo?" locked":"");
+    row.innerHTML = `<div class="box">${S.ticks[id]?"✓":""}</div><div class="txt">${n}. ${html}
+      ${it.alarm?`<span class="note"> ⏰ ${it.alarm}</span>`:""}
+      ${S.ticks[id]?`<div class="when">Done ${S.ticks[id]}${S.by[id]?" by "+esc(S.by[id]):""}</div>`:""}
+      ${it.photo?photoUI(id):""}</div>`;
+    if (!it.photo) row.addEventListener("click", () => toggle(id, it));
+    el.appendChild(row);
+  });
+  el.querySelectorAll("input[type=file]").forEach(inp => inp.addEventListener("change", onPhoto));
+}
+function photoUI(id){
+  const p = S.photos[id], pend = pendingPhotos[id];
+  const st = p ? "✅ Photo saved" : pend ? (SCRIPT_URL?"⏳ Waiting to upload…":"📱 Saved on iPad, not sent") : "Photo needed to tick";
+  return `<div class="photo"><label class="btn">📷 ${p||pend?"Retake":"Take photo"}<input type="file" accept="image/*" capture="environment" data-id="${id}"></label>${pend?`<img src="${pend}">`:""}<span class="ps">${st}</span></div>`;
+}
+function renderSlots(){
+  const el = $("slots"); el.innerHTML = "";
+  TPL.slots.forEach(t => {
+    const v = S.slots[t] || {};
+    const bad = (k, lim) => v[k]!==undefined && v[k]!=="" && +v[k]>lim;
+    const d = document.createElement("div"); d.className = "slot"; d.id = "slot-"+t.replace(":","");
+    d.innerHTML = `<div class="t">${t}<small>${v.at?"Checked "+v.at+" by "+esc(v.by||""):""}</small></div>
+      <div class="toggles"><div class="tg ${v.toilets?"on":""}" data-s="${t}" data-k="toilets">🚻 Toilets OK</div><div class="tg ${v.doors?"on":""}" data-s="${t}" data-k="doors">🧊 Fridge doors closed</div></div>
+      <div class="temps">
+        <div><label class="f">Fridge 1 °C</label><input type="number" inputmode="decimal" step="0.1" data-s="${t}" data-k="f1" value="${v.f1??""}" class="${bad("f1",5)?"bad":""}"></div>
+        <div><label class="f">Fridge 2 °C</label><input type="number" inputmode="decimal" step="0.1" data-s="${t}" data-k="f2" value="${v.f2??""}" class="${bad("f2",5)?"bad":""}"></div>
+        <div><label class="f">Freezer °C</label><input type="number" inputmode="decimal" step="0.1" data-s="${t}" data-k="fz" value="${v.fz??""}" class="${bad("fz",-18)?"bad":""}"></div>
+      </div>
+      ${(bad("f1",5)||bad("f2",5)||bad("fz",-18))?`<div class="alert">⚠️ Out of range: recheck in 15 min and tell the manager.</div>`:""}`;
+    el.appendChild(d);
+  });
+  el.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => { if(!needUser() || !guard(`${b.dataset.s} ${b.dataset.k}`))return; const s=slot(b.dataset.s); s[b.dataset.k]=!s[b.dataset.k]; stamp(b.dataset.s); changed(); renderLive(); }));
+  el.querySelectorAll("input").forEach(i => i.addEventListener("change", () => { if(!needUser() || !guard(`${i.dataset.s} temperature`)){renderSlots();return;} slot(i.dataset.s)[i.dataset.k]=i.value; stamp(i.dataset.s); changed(); renderLive(); }));
+}
+const slot = t => S.slots[t] = S.slots[t] || {};
+function stamp(t){ const s=slot(t); s.at=nowHM(); s.by=USER.name; }
+function renderStock(){
+  const on = stockDay(); $("stockCard").hidden = !on; if (!on) return;
+  const el = $("stockList"); el.innerHTML = "";
+  TPL.stock.items.filter(Boolean).forEach(name => {
+    const v = S.stock[name] || "";
+    const r = document.createElement("div"); r.className = "stk";
+    r.innerHTML = `<div>${esc(name)}</div><div class="toggles">${["OK","LOW","OUT"].map(o => `<div class="tg ${o==="LOW"?"low":o==="OUT"?"out":""} ${v===o?"on":""}" data-v="${o}">${o}</div>`).join("")}</div>`;
+    r.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => { if(!needUser() || !guard("stock "+name))return; S.stock[name] = b.dataset.v; changed(); renderLive(); }));
+    el.appendChild(r);
+  });
+}
+function renderLive(){
+  showWho();
+  $("date").value = S.date; $("day").value = dayName(S.date);
+  ["name","started","finished","lastVendor","stoppedAt","earlyReason","notes","cleanStart","vendorClose","handover"].forEach(k => $(k).value = S[k]||"");
+  document.querySelectorAll("[data-yn]").forEach(b => b.classList.toggle("on", S[b.dataset.yn]===b.dataset.v));
+  const b = binInfo(); $("binBanner").hidden = !b.night; $("binBanner").innerHTML = "🗑️ TONIGHT: " + b.text.replace("BIN NIGHT: ","").toUpperCase();
+  renderList($("openList"), liveRows(TPL.opening));
+  const dr = deepRows(); $("deepCard").hidden = !dr.length; renderList($("deepList"), dr);
+  renderStock();
+  renderList($("closeList"), liveRows(TPL.closing)); renderSlots(); progress();
+  $("setupMsg").hidden = !!SCRIPT_URL;
+  $("lockedMsg").hidden = !S.finished;
+  renderNotes(); netStatus();
+}
+function progress(){
+  const rows = allTickRows(); const items = TPL.stock.items.filter(Boolean);
+  const done = rows.filter(i => S.ticks[i.id]).length + TPL.slots.filter(t => (S.slots[t]||{}).at).length + (stockDay() ? items.filter(n => S.stock[n]).length : 0);
+  const total = rows.length + TPL.slots.length + (stockDay() ? items.length : 0);
+  const pc = total ? Math.round(done/total*100) : 0;
+  $("prog").style.width = pc+"%"; $("progTxt").textContent = `${pc}% done (${done}/${total})`;
+  return pc;
+}
+
+/* ===================== LIVE ACTIONS ===================== */
+function toggle(id, it){
+  if(!needUser() || !guard("tick: "+plain(it.label||it.text)))return;
+  if (S.ticks[id]) { delete S.ticks[id]; delete S.by[id]; } else { S.ticks[id]=nowHM(); S.by[id]=USER.name; }
+  changed(); renderLive();
+}
+function onPhoto(e){
+  const id = e.target.dataset.id, file = e.target.files[0]; if (!file || !needUser() || !guard("photo "+id)) return;
+  compress(file).then(url => {
+    pendingPhotos[id] = url; if (!lsSet("tk-pending-photos", pendingPhotos)) alert("iPad storage is full: keep the app open until the photo uploads.");
+    S.ticks[id] = nowHM(); S.by[id] = USER.name; changed(); renderLive(); uploadPhoto(id); });
+}
+function compress(file, max=1280, q=0.6){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const sc=Math.min(1, max/Math.max(img.width,img.height)); const c=document.createElement("canvas");
+      c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg",q)); };
+    img.onerror = rej; img.src = url;
+  });
+}
+async function uploadPhoto(id){
+  if (!SCRIPT_URL || !pendingPhotos[id] || !navigator.onLine) return;
+  try { const r = await post({action:"photo", date:S.date, key:id, name:USER?USER.name:"", data:pendingPhotos[id]});
+        if (r.ok){ S.photos[id]=r.url; delete pendingPhotos[id]; lsSet("tk-pending-photos", pendingPhotos); persist(); renderLive(); } }
+  catch(e){}
+}
+function missedList(){
+  const out = allTickRows().filter(i => !S.ticks[i.id]).map(i => i.label || plain(i.text));
+  TPL.slots.forEach(t => { if (!(S.slots[t]||{}).at) out.push(`${t} toilet + fridge check`); });
+  return out;
+}
+function record(){
+  const rec = {"Sheet ID":"TK-"+S.date, "Date":S.date, "Day":dayName(S.date), "Name":S.name, "Staff on shift":S.staffOn.join(", "),
+               "Time started":S.started, "Time finished":S.finished, "Completion %":progress(), "Missed steps":missedList().join(" | "),
+               "Edited after finish": S.edits.length ? "⚠️ YES: " + S.edits.map(e => `${e.at} ${e.by}: ${e.what}`).join(" | ") : "",
+               "Template version":TPL.version||0, "Last update":new Date().toLocaleString("en-GB")};
+  const add = (prefix, rows) => { let n=0; rows.forEach(it => { if (it.t!=="i") return; n++;
+      const label = it.label || plain(it.text); const v = S.ticks[it.id] ? `✓ ${S.ticks[it.id]}${S.by[it.id]?" "+S.by[it.id]:""}` : "";
+      if (it.deep) rec[label] = v; else rec[`${prefix} ${n}. ${label}`] = v;
+      if (it.photo) rec[`Photo: ${label}`] = S.photos[it.id]||""; }); };
+  add("Opening", liveRows(TPL.opening));
+  TPL.slots.forEach(t => { const v=S.slots[t]||{}; rec[`${t} Toilets OK`]=v.toilets?"✓":""; rec[`${t} Fridge 1 °C`]=v.f1??""; rec[`${t} Fridge 2 °C`]=v.f2??"";
+    rec[`${t} Freezer °C`]=v.fz??""; rec[`${t} Doors closed`]=v.doors?"✓":""; rec[`${t} Checked by`]=v.at?`${v.by} ${v.at}`:""; });
+  add("Deep", deepRows());
+  if (stockDay()) { TPL.stock.items.filter(Boolean).forEach(n => rec["Stock: "+n] = S.stock[n]||"");
+    rec["Need to order"] = TPL.stock.items.filter(n => S.stock[n]==="LOW"||S.stock[n]==="OUT").map(n => `${n} (${S.stock[n]})`).join(", "); }
+  rec["Last vendor"]=S.lastVendor; rec["Stopped serving at"]=S.stoppedAt; rec["Closed early?"]=S.closedEarly; rec["Early reason"]=S.earlyReason;
+  rec["Incidents"]=S.notes; rec["Vendors closing at"]=S.vendorClose; rec["Cleaning started"]=S.cleanStart;
+  add("Closing", liveRows(TPL.closing));
+  rec["Handover note"]=S.handover;
+  rec["Day notes"]=S.dayNotes.map(n => `${n.at} ${n.by}: ${n.text}`).join("\n");
+  return rec;
+}
+let timer=null;
+function changed(){ persist(); progress(); try{ tick(); }catch(e){} clearTimeout(timer); timer=setTimeout(sync, 2500); }
+const setSync = t => $("syncTxt").textContent = t;
+async function sync(){
+  netStatus();
+  if (!SCRIPT_URL){ setSync("📱 Saved on this iPad"); return; }
+  if (!S || !S.name) return;
+  if (!navigator.onLine){ setSync("🔴 Offline: saved on iPad"); return; }
+  Object.keys(pendingPhotos).forEach(uploadPhoto); flushOutbox();
+  setSync("⏳ Sending…");
+  try { const r = await post({action:"record", record:record()}); setSync(r.ok ? "✅ Sent to sheet "+nowHM() : "⚠️ Not sent: "+(r.error||"")); }
+  catch(e){ setSync("⚠️ No signal, saved on iPad"); }
+}
+async function finishShift(){
+  if (!needUser()) return;
+  const missing = missedList().length;
+  if (!S.finished && missing && !confirm(`${missing} items are not done. Finish anyway?`)) return;
+  if (!S.finished) S.finished = nowHM();
+  persist(); renderLive();
+  if (!SCRIPT_URL){ alert("Shift saved on this iPad. The PDF and owner summary need the Google Sheet connected in Settings."); return; }
+  if (!navigator.onLine){ alert("No internet. Everything is saved. Tap Finish shift again when the iPad is back online."); return; }
+  setSync("⏳ Making PDF and summary…");
+  try { await flushOutbox();
+        const r = await post({action:"finish", record:record()});
+        if (r.ok){ S.pdf=r.pdf; S.summary=r.summary||""; persist(); renderNotes(); setSync("✅ PDF saved to Drive "+nowHM());
+                   if (confirm("Shift finished. PDF and owner summary saved.\nDon't forget: Crew Planner shift end.\n\nOpen the PDF now?")) window.open(r.pdf,"_blank");
+                   USER = null; lsSet("tk-user", null); showWho(); }
+        else setSync("⚠️ PDF failed: "+(r.error||"")); }
+  catch(e){ setSync("⚠️ No signal: tap Finish shift again later"); }
+}
+
+/* ===================== HANDOVER ===================== */
+async function checkHandover(){
+  let h = null;
+  if (SCRIPT_URL && navigator.onLine) { try { const r = await get({action:"handover", before:S.date}); if (r.ok && r.note) h = r; } catch(e) {} }
+  if (!h) { const prev = lsGet("tk-checklist-"+addDays(S.date,-1), null); if (prev && prev.handover) h = {note: prev.handover, date: prev.date, name: prev.name}; }
+  if (!h || !h.note) return;
+  const key = "tk-hand-ack-" + h.date + "-" + S.date;
+  if (lsGet(key, false)) return;
+  $("handTxt").textContent = h.note; $("handMeta").textContent = `From ${h.name||"last shift"} on ${h.date}`;
+  $("handOv").hidden = false; $("handOk").onclick = () => { lsSet(key, true); $("handOv").hidden = true; };
+}
+
+/* ===================== NOTES (type or record) ===================== */
+function renderNotes(){
+  const list = S.dayNotes || [];
+  $("noteList").innerHTML = list.length ? list.slice().reverse().map(n => `<div class="nt"><b>${n.at} ${esc(n.by)}</b><br>${esc(n.text)}</div>`).join("") : `<div class="pad note">No notes yet.</div>`;
+  $("summaryOut").innerHTML = S.summary ? esc(S.summary).replace(/\n/g,"<br>") : "The summary is made when you tap Finish shift + PDF.";
+}
+function addNote(){
+  const text = $("noteIn").value.trim(); if (!text) return;
+  if (!needUser() || !guard("note")) return;
+  const n = {at: nowHM(), by: USER.name, text};
+  S.dayNotes.push(n); $("noteIn").value = ""; changed(); renderNotes();
+  queue({action:"note", date:S.date, time:n.at, name:n.by, text});
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recOn = false;
+function toggleRec(){
+  if (!SR) { $("recHint").textContent = "Recording isn't available here. Tap the text box, then tap the 🎤 on the iPad keyboard to dictate."; $("noteIn").focus(); return; }
+  if (recOn) { rec.stop(); return; }
+  rec = new SR(); rec.lang = "en-GB"; rec.continuous = true; rec.interimResults = true;
+  const base = $("noteIn").value ? $("noteIn").value.trim() + " " : "";
+  rec.onresult = e => { let t = ""; for (const r of e.results) t += r[0].transcript; $("noteIn").value = base + t; };
+  rec.onend = () => { recOn = false; $("recBtn").classList.remove("rec"); $("recBtn").textContent = "🎤 Record"; };
+  rec.onerror = e => { $("recHint").textContent = "Recording stopped (" + e.error + "). You can also use the 🎤 on the iPad keyboard."; };
+  rec.start(); recOn = true; $("recBtn").classList.add("rec"); $("recBtn").textContent = "⏹ Stop"; $("recHint").textContent = "Listening… speak now, then tap Stop and ➕ Add note.";
+}
+
+/* ===================== FAULTS ===================== */
+let faultPhoto = "", faultUrg = "";
+function openFault(){ if (!needUser()) return; faultPhoto=""; faultUrg=""; $("fWhere").value=""; $("fWhat").value=""; $("fPrev").hidden=true;
+  document.querySelectorAll("[data-u]").forEach(b => b.classList.remove("on")); $("faultOv").hidden = false; }
+function sendFault(){
+  const where = $("fWhere").value.trim(), what = $("fWhat").value.trim();
+  if (!where || !what || !faultUrg) { alert("Please fill in where, what's wrong and how urgent."); return; }
+  queue({action:"fault", date:S.date, time:nowHM(), name:USER.name, where, what, urgency:faultUrg, photo:faultPhoto});
+  S.dayNotes.push({at: nowHM(), by: USER.name, text: `🛠 FAULT (${faultUrg}) ${where}: ${what}`}); changed(); renderNotes();
+  $("faultOv").hidden = true;
+  alert(SCRIPT_URL ? "Fault sent to the manager." : "Fault saved on this iPad. It will send once the Google Sheet is connected.");
+}
+
+/* ===================== COCKPIT ===================== */
+const toMin = hm => { const [h,m]=hm.split(":").map(Number); return h*60+m; };
+const fromMin = n => pad(Math.floor(n/60))+":"+pad(n%60);
+function reminders(){
+  const list = [];
+  allTickRows().forEach(it => { if (it.alarm && (!it.bin || binInfo().night))
+    list.push({id:it.id, time:it.alarm, ic: it.bin?"🗑️":"⏰", title: it.bin ? "BIN NIGHT" : plain(it.label||it.text).toUpperCase(),
+               sub: it.bin ? binInfo().text.replace(/<[^>]+>/g,"")+". BRAKES ON! Close the communal bin lids." : "Time to do this step now.",
+               done:()=>S.ticks[it.id], go:"it-"+it.id}); });
+  TPL.slots.forEach(t => list.push({id:"slot"+t, time:t, ic:"🚻🧊", title:"TOILET + FRIDGE CHECK", sub:`${t} check: toilets clean and flushing, fridge and freezer temperatures, fridge doors closed.`, done:()=>(S.slots[t]||{}).at, go:"slot-"+t.replace(":","")}));
+  if (S.vendorClose){ const m = toMin(S.vendorClose)-60; if (m>0) list.push({id:"clean", time:fromMin(m), ic:"🧹", title:"START CLEANING", sub:"Vendors close in 60 minutes. Downstairs first: chairs up, clear, mop.", done:()=>S.cleanStart, go:"cleanStart"}); }
+  return list.sort((a,b)=>toMin(a.time)-toMin(b.time));
+}
+let cockpitOn=false, audioCtx=null, current=null, beepTimer=null;
+function beep(){
+  if (!audioCtx) return;
+  [0,0.35,0.7].forEach(dl => { const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type="square"; o.frequency.value=880;
+    g.gain.value=0.25; o.connect(g); g.connect(audioCtx.destination); o.start(audioCtx.currentTime+dl); o.stop(audioCtx.currentTime+dl+0.22); });
+}
+async function keepAwake(){ try{ if ("wakeLock" in navigator) await navigator.wakeLock.request("screen"); }catch(e){} }
+document.addEventListener("visibilitychange", () => { if (cockpitOn && document.visibilityState==="visible") { keepAwake(); tick(); } });
+function startCockpit(){
+  try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); }catch(e){}
+  cockpitOn = true; keepAwake(); beep(); $("cockpitBtn").textContent="✓ Cockpit ON"; tick();
+}
+function showAlarm(r){ current=r; $("alIc").textContent=r.ic; $("alTitle").textContent=r.title; $("alSub").textContent=r.sub; $("alarm").hidden=false; beep(); clearInterval(beepTimer); beepTimer=setInterval(beep,4000); }
+function hideAlarm(){ $("alarm").hidden=true; clearInterval(beepTimer); current=null; }
+function tick(){
+  if (!S) return;
+  const nm = new Date().getHours()*60 + new Date().getMinutes();
+  const list = reminders();
+  const due = S.date===todayISO() && !S.finished ? list.find(r => !r.done() && nm>=toMin(r.time) && !(S.snooze[r.id] && Date.now()<S.snooze[r.id])) : null;
+  const next = list.find(r => !r.done() && toMin(r.time)>nm);
+  $("nextTxt").textContent = !cockpitOn ? "⏰ Reminders off: tap Start cockpit" : due ? `🔴 NOW: ${due.title}` : next ? `⏰ Next: ${next.time} ${next.title}` : "✅ No more reminders today";
+  if (!cockpitOn || $("live").hidden) return;
+  if (due && (!current || current.id!==due.id)) showAlarm(due);
+  if (current && current.done()) hideAlarm();
+}
+function snoozeCurrent(){ S.snooze[current.id]=Date.now()+5*60000; persist(); }
+
+/* ===================== SETTINGS ===================== */
+let DRAFT = null, unlocked = false;
+const BADGE = {h:['h','HEADING'], i:['','STEP'], w:['w','RED WARNING'], bins:['s','AUTOMATIC BIN STEP']};
+function edRow(list, it, idx){
+  const r = document.createElement("div"); r.className = "er";
+  const [cls, lab] = BADGE[it.t];
+  const opts = it.t==="i" ? `<div class="opts"><label><input type="checkbox" data-f="photo" ${it.photo?"checked":""}> 📷 Photo needed</label>
+      <label>⏰ Alarm <input type="time" data-f="alarm" value="${it.alarm||""}"></label></div>`
+    : it.t==="bins" ? `<div class="opts"><label>⏰ Alarm on bin nights <input type="time" data-f="alarm" value="${it.alarm||""}"></label></div>` : "";
+  r.innerHTML = `<div class="mv"><button data-mv="-1">▲</button><button data-mv="1">▼</button></div>
+    <div><span class="badge ${cls}">${lab}</span>${it.t==="bins" ? `<div class="note">${esc(it.text)}</div>` : `<input type="text" data-f="text" value="${esc(it.text)}">`}${opts}</div>
+    <button class="x" title="Remove">✕</button>`;
+  r.querySelectorAll("[data-f]").forEach(inp => inp.addEventListener("input", () => { it[inp.dataset.f] = inp.type==="checkbox" ? inp.checked : inp.value; }));
+  r.querySelectorAll("[data-mv]").forEach(b => b.addEventListener("click", () => { const j = idx + Number(b.dataset.mv); if (j<0 || j>=list.length) return; [list[idx], list[j]] = [list[j], list[idx]]; renderEditor(); }));
+  r.querySelector(".x").addEventListener("click", () => { if (confirm("Remove this?")) { list.splice(idx,1); renderEditor(); } });
+  return r;
+}
+function renderEditor(){
+  [["edOpen","opening"],["edClose","closing"]].forEach(([el, k]) => { const box=$(el); box.innerHTML=""; DRAFT[k].forEach((it,i) => box.appendChild(edRow(DRAFT[k], it, i))); });
+  const sl = $("edSlots"); sl.innerHTML = "";
+  DRAFT.slots.forEach((t,i) => { const r=document.createElement("div"); r.className="er";
+    r.innerHTML = `<div></div><div><input type="time" value="${t}"></div><button class="x">✕</button>`;
+    r.querySelector("input").addEventListener("change", e => { DRAFT.slots[i]=e.target.value; DRAFT.slots.sort(); renderEditor(); });
+    r.querySelector(".x").addEventListener("click", () => { DRAFT.slots.splice(i,1); renderEditor(); }); sl.appendChild(r); });
+  // staff
+  const st = $("edStaff"); st.innerHTML = "";
+  DRAFT.staff.forEach((p,i) => { const r=document.createElement("div"); r.className="er";
+    r.innerHTML = `<div></div><div><input type="text" data-f="name" value="${esc(p.name)}" placeholder="Full name">
+      <div class="opts"><label>Role <select data-f="role"><option value="staff" ${p.role!=="manager"?"selected":""}>Staff</option><option value="manager" ${p.role==="manager"?"selected":""}>Manager</option></select></label>
+      <label>PIN <input type="tel" data-pin maxlength="8" placeholder="${p.pinHash?"•••• (set)":"new PIN"}" style="width:110px"></label>
+      ${p.pinHash?'<span class="flag ok">PIN set</span>':'<span class="flag">No PIN</span>'}</div></div><button class="x">✕</button>`;
+    r.querySelectorAll("[data-f]").forEach(inp => inp.addEventListener("input", () => { p[inp.dataset.f] = inp.value; }));
+    r.querySelector("[data-pin]").addEventListener("change", async e => { const v=e.target.value.trim(); if (!/^\d{4,8}$/.test(v)) { alert("PIN must be 4 to 8 numbers"); e.target.value=""; return; } p.pinHash = await sha(v); renderEditor(); });
+    r.querySelector(".x").addEventListener("click", () => { if (confirm("Remove "+(p.name||"this person")+"?")) { DRAFT.staff.splice(i,1); renderEditor(); } }); st.appendChild(r); });
+  // deep clean with history
+  const dp = $("edDeep"); dp.innerHTML = "";
+  DRAFT.deep.forEach((d,i) => { const r=document.createElement("div"); r.className="er"; const s = d.area ? deepStatus(d, todayISO()) : {};
+    r.innerHTML = `<div></div><div><input type="text" data-f="area" value="${esc(d.area)}" placeholder="Area, e.g. Behind the bar fridges">
+      <div class="opts"><label>Start <input type="date" data-f="start" value="${d.start||""}"></label>
+      <label>Repeat <select data-f="repeat">${[["once","Once only"],["daily","Every day"],["weekly","Every week"],["fortnightly","Every 2 weeks"],["4weeks","Every 4 weeks"],["monthly","Every month (same date)"]]
+        .map(([v,l])=>`<option value="${v}" ${d.repeat===v?"selected":""}>${l}</option>`).join("")}</select></label>
+      <label><input type="checkbox" data-f="photo" ${d.photo?"checked":""}> 📷 Photo</label>
+      <label>⏰ <input type="time" data-f="alarm" value="${d.alarm||""}"></label></div>
+      <div class="opts">Last done: <b>${s.last||"never"}</b> ${s.overdue?`<span class="flag">⚠️ OVERDUE: missed ${s.lastDue}</span>`:(d.area?'<span class="flag ok">On track</span>':"")}</div></div><button class="x">✕</button>`;
+    r.querySelectorAll("[data-f]").forEach(inp => inp.addEventListener("input", () => { d[inp.dataset.f] = inp.type==="checkbox" ? inp.checked : inp.value; previewDeep(); }));
+    r.querySelector(".x").addEventListener("click", () => { if (confirm("Remove this area?")) { DRAFT.deep.splice(i,1); renderEditor(); } }); dp.appendChild(r); });
+  previewDeep();
+  // stock
+  $("stockDay").innerHTML = DAYS.map((d,i) => `<option value="${i}" ${Number(DRAFT.stock.day)===i?"selected":""}>${d}</option>`).join("");
+  const sk = $("edStock"); sk.innerHTML = "";
+  DRAFT.stock.items.forEach((n,i) => { const r=document.createElement("div"); r.className="er";
+    r.innerHTML = `<div></div><div><input type="text" value="${esc(n)}" placeholder="Item"></div><button class="x">✕</button>`;
+    r.querySelector("input").addEventListener("input", e => { DRAFT.stock.items[i] = e.target.value; });
+    r.querySelector(".x").addEventListener("click", () => { DRAFT.stock.items.splice(i,1); renderEditor(); }); sk.appendChild(r); });
+  $("pinSet").value = DRAFT.pin || "";
+  $("tplInfo").textContent = `Template v${TPL.version||0}` + (TPL.savedAt ? ` · saved ${TPL.savedAt}` : " · original");
+}
+function previewDeep(){
+  const out = []; const t = todayISO();
+  for (let k=0; k<14; k++){ const iso=addDays(t,k); const due = DRAFT.deep.filter(x => deepDue(x, iso)).map(x => esc(x.area));
+    if (due.length) out.push(`<b>${parseISO(iso).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}:</b> ${due.join(", ")}`); }
+  $("deepPreview").innerHTML = out.length ? out.join("<br>") : "Nothing planned in the next 14 days.";
+}
+function showView(v){
+  ["live","notesView","settings"].forEach(x => $(x).hidden = x!==v);
+  $("liveHead").hidden = v==="settings"; $("setHead").hidden = v!=="settings"; $("liveFoot").hidden = v!=="live";
+  $("tabLive").classList.toggle("on", v==="live"); $("tabNotes").classList.toggle("on", v==="notesView"); $("tabSet").classList.toggle("on", v==="settings");
+  window.scrollTo(0,0);
+}
+function leaveSettings(){
+  if (DRAFT && JSON.stringify(DRAFT)!==JSON.stringify(TPL) && !confirm("You have unsaved changes in Settings. Leave without saving?")) return false;
+  DRAFT = null; return true;
+}
+function openSettings(){
+  showView("settings");
+  const managers = TPL.staff.some(s => s.role==="manager");
+  unlocked = unlocked || (USER && USER.role==="manager") || (!TPL.pin && !managers);
+  $("lockCard").hidden = unlocked; $("setBody").hidden = !unlocked;
+  if (unlocked) { DRAFT = DRAFT || clone(TPL); $("urlIn").value = SCRIPT_URL; $("monthIn").value = todayISO().slice(0,7); renderEditor(); loadVersions(); loadFaults(); loadHistory(); }
+}
+function openLive(){ if (!$("settings").hidden && !leaveSettings()) return; unlocked = false; showView("live"); renderLive(); tick(); }
+function openNotes(){ if (!$("settings").hidden && !leaveSettings()) return; unlocked = false; showView("notesView"); renderNotes(); }
+async function saveTemplate(){
+  if (!DRAFT.staff.some(s => s.role==="manager") && !$("pinSet").value.trim() && DRAFT.staff.length && !confirm("No manager and no master PIN: anyone can open Settings. Save anyway?")) return;
+  DRAFT.pin = $("pinSet").value.trim(); DRAFT.stock.day = Number($("stockDay").value);
+  DRAFT.slots = DRAFT.slots.filter(Boolean); DRAFT.stock.items = DRAFT.stock.items.filter(Boolean); DRAFT.staff = DRAFT.staff.filter(s => s.name);
+  DRAFT.staff.forEach(s => s.id = s.id || uid("p"));
+  DRAFT.version = (TPL.version||0) + 1; DRAFT.savedAt = new Date().toLocaleString("en-GB");
+  TPL = clone(DRAFT); lsSet("tk-template", TPL); $("setSync").textContent = "💾 Saved on iPad"; renderEditor();
+  if (!SCRIPT_URL){ alert(`Saved as version ${TPL.version} on this iPad.\nConnect the Google Sheet to also save versions in Drive.`); return; }
+  $("setSync").textContent = "⏳ Saving to Drive…";
+  try { const r = await post({action:"template", template:TPL});
+        if (r.ok){ $("setSync").textContent = "✅ Saved to Drive"; alert(`Saved: ${r.name}\nAll iPads will load this version.`); loadVersions(); }
+        else $("setSync").textContent = "⚠️ "+(r.error||"Drive save failed"); }
+  catch(e){ $("setSync").textContent = "⚠️ No signal: saved on iPad only"; }
+}
+async function loadVersions(){
+  if (!SCRIPT_URL) return;
+  $("verList").innerHTML = `<div class="pad note">Loading…</div>`;
+  try { const r = await get({action:"versions"});
+        if (!r.ok || !r.versions.length){ $("verList").innerHTML = `<div class="pad note">No versions saved yet.</div>`; return; }
+        $("verList").innerHTML = r.versions.map(v => `<div class="ver"><span>${esc(v.name)}</span><button class="btn" data-vid="${v.id}">Load</button></div>`).join("");
+        $("verList").querySelectorAll("[data-vid]").forEach(b => b.addEventListener("click", async () => {
+          if (!confirm("Load this version into the editor? (Tap Save as new version afterwards to make it live.)")) return;
+          const x = await get({action:"load", id:b.dataset.vid}); if (x.ok){ DRAFT = Object.assign(clone(DEFAULT_TEMPLATE), x.template); DRAFT.version = TPL.version; renderEditor(); } })); }
+  catch(e){ $("verList").innerHTML = `<div class="pad note">Could not load versions.</div>`; }
+}
+async function loadFaults(){
+  if (!SCRIPT_URL) return;
+  try { const r = await get({action:"faults"});
+        if (!r.ok) throw 0;
+        $("faultList").innerHTML = r.faults.length ? r.faults.map(f => `<div class="lst"><div class="m"><span class="flag ${f.status==="FIXED"?"ok":""}">${esc(f.status)}</span> <b>${esc(f.where)}</b> (${esc(f.urgency)})<br>${esc(f.what)}<div class="note">${esc(f.date)} ${esc(f.time)} by ${esc(f.name)}${f.photo?` · <a href="${esc(f.photo)}" target="_blank">photo</a>`:""}</div></div>
+          ${f.status!=="FIXED"?`<button class="btn green" data-fix="${esc(f.id)}">Mark fixed</button>`:""}</div>`).join("") : `<div class="pad note">No faults reported. 🎉</div>`;
+        $("faultList").querySelectorAll("[data-fix]").forEach(b => b.addEventListener("click", () => { queue({action:"fix", id:b.dataset.fix, name:USER?USER.name:"Manager", date:todayISO()}); b.replaceWith(Object.assign(document.createElement("span"),{className:"flag ok",textContent:"FIXED"})); })); }
+  catch(e){ $("faultList").innerHTML = `<div class="pad note">Could not load faults.</div>`; }
+}
+async function loadHistory(){
+  if (!SCRIPT_URL || !navigator.onLine) return;
+  try { const r = await get({action:"history"}); if (r.ok){ HIST = {rows:r.rows, deep:r.deep}; lsSet("tk-history", HIST); if (DRAFT && !$("settings").hidden) renderEditor(); else if (S) renderLive(); } } catch(e) {}
+}
+async function pullLatestTemplate(){
+  if (!SCRIPT_URL || !navigator.onLine) return;
+  try { const r = await get({action:"template"});
+        if (r.ok && r.template && (r.template.version||0) > (TPL.version||0)) { TPL = Object.assign(clone(DEFAULT_TEMPLATE), r.template); lsSet("tk-template", TPL); if ($("settings").hidden) renderLive(); } }
+  catch(e){}
+}
+async function saveUrl(){
+  const v = $("urlIn").value.trim();
+  if (v && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(v)) { $("urlNote").textContent = "⚠️ It must start with https://script.google.com/macros/s/ and end with /exec"; return; }
+  SCRIPT_URL = v; lsSet("tk-script-url", v);
+  if (!v){ $("urlNote").textContent = "Disconnected."; return; }
+  $("urlNote").textContent = "⏳ Testing…";
+  try { const r = await get({}); if (r.ok){ $("urlNote").textContent = "✅ Connected"; loadVersions(); loadFaults(); loadHistory(); pullLatestTemplate(); flushOutbox(); } else throw 0; }
+  catch(e){ $("urlNote").textContent = "⚠️ Could not reach it. Check it was deployed with access: Anyone."; }
+}
+async function report(action, extra){
+  if (!SCRIPT_URL) { $("repNote").textContent = "Connect the Google Sheet first."; return; }
+  $("repNote").textContent = "⏳ Working… (can take up to a minute)";
+  try { const r = await post({action, ...extra});
+        if (r.ok) { $("repNote").innerHTML = r.url ? `✅ Done: <a href="${esc(r.url)}" target="_blank">open</a>` : "✅ Dashboard updated in the Google Sheet."; }
+        else $("repNote").textContent = "⚠️ " + (r.error||"Failed"); }
+  catch(e){ $("repNote").textContent = "⚠️ No signal."; }
+}
+
+/* ===================== WIRE UP ===================== */
+function init(date){ load(date); renderLive(); }
+$("date").addEventListener("change", e => init(e.target.value || todayISO()));
+["started","lastVendor","stoppedAt","earlyReason","notes","cleanStart","vendorClose","handover"].forEach(k => $(k).addEventListener("input", e => {
+  if (!needUser() || !guard("changed "+k)) { e.target.value = S[k]||""; return; } S[k]=e.target.value; changed(); }));
+document.querySelectorAll("[data-yn]").forEach(b => b.addEventListener("click", () => { if (!needUser() || !guard("closed early")) return; S[b.dataset.yn]=b.dataset.v; changed(); renderLive(); }));
+$("sendBtn").addEventListener("click", sync);
+$("finishBtn").addEventListener("click", finishShift);
+$("cockpitBtn").addEventListener("click", startCockpit);
+$("faultBtn").addEventListener("click", openFault);
+$("fCancel").addEventListener("click", () => $("faultOv").hidden = true);
+$("fSend").addEventListener("click", sendFault);
+document.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", () => { faultUrg=b.dataset.u; document.querySelectorAll("[data-u]").forEach(x => x.classList.toggle("on", x===b)); }));
+$("fPhoto").addEventListener("change", e => { const f=e.target.files[0]; if (f) compress(f, 1024, 0.55).then(u => { faultPhoto=u; $("fPrev").src=u; $("fPrev").hidden=false; }); });
+$("alSnooze").addEventListener("click", () => { snoozeCurrent(); hideAlarm(); tick(); });
+$("alGo").addEventListener("click", () => { const go=current.go; snoozeCurrent(); hideAlarm(); const el=$(go); if (el){ el.scrollIntoView({behavior:"smooth",block:"center"}); if (el.focus) el.focus(); } });
+$("tabLive").addEventListener("click", openLive);
+$("tabNotes").addEventListener("click", openNotes);
+$("tabSet").addEventListener("click", openSettings);
+$("switchBtn").addEventListener("click", openLogin);
+$("loginGo").addEventListener("click", doLogin);
+$("loginPin").addEventListener("keydown", e => { if (e.key==="Enter") doLogin(); });
+$("loginFreeGo").addEventListener("click", () => { const n=$("loginName").value.trim(); if (n) setUser({name:n, role:"staff"}); });
+$("pinGo").addEventListener("click", () => { if (TPL.pin && $("pinIn").value.trim()===String(TPL.pin)) { unlocked=true; $("pinIn").value=""; openSettings(); } else alert("Wrong PIN"); });
+$("recBtn").addEventListener("click", toggleRec);
+$("addNoteBtn").addEventListener("click", addNote);
+document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => {
+  const t = b.dataset.t, list = DRAFT[b.dataset.add];
+  list.push({t, id:uid(t==="h"?"h":t==="w"?"w":"s"), text: t==="h"?"New heading":t==="w"?"!! New warning !!":"New step", photo:false, alarm:""});
+  renderEditor(); const box = $(b.dataset.add==="opening"?"edOpen":"edClose"); const last = box.lastElementChild; if (last){ last.scrollIntoView({block:"center"}); const i=last.querySelector("input[type=text]"); if(i){i.focus(); i.select();} } }));
+$("addSlot").addEventListener("click", () => { DRAFT.slots.push("12:00"); DRAFT.slots.sort(); renderEditor(); });
+$("addDeep").addEventListener("click", () => { DRAFT.deep.push({id:uid("d"), area:"", start:todayISO(), repeat:"weekly", photo:false, alarm:""}); renderEditor(); });
+$("addStaff").addEventListener("click", () => { DRAFT.staff.push({id:uid("p"), name:"", role:"staff", pinHash:""}); renderEditor(); const l=$("edStaff").lastElementChild; if (l) l.querySelector("input").focus(); });
+$("addStock").addEventListener("click", () => { DRAFT.stock.items.push(""); renderEditor(); const l=$("edStock").lastElementChild; if (l) l.querySelector("input").focus(); });
+$("stockDay").addEventListener("change", e => DRAFT.stock.day = Number(e.target.value));
+$("saveTpl").addEventListener("click", saveTemplate);
+$("undoTpl").addEventListener("click", () => { if (confirm("Discard all unsaved changes?")) { DRAFT = clone(TPL); renderEditor(); } });
+$("resetTpl").addEventListener("click", () => { if (confirm("Put the original opening/closing steps and check times back into the editor? (Staff, deep clean and stock stay.) Tap Save afterwards to make it live.")) {
+  const o = clone(DEFAULT_TEMPLATE); DRAFT.opening=o.opening; DRAFT.closing=o.closing; DRAFT.slots=o.slots; renderEditor(); } });
+$("urlSave").addEventListener("click", saveUrl);
+$("loadVers").addEventListener("click", loadVersions);
+$("loadFaults").addEventListener("click", loadFaults);
+$("loadHist").addEventListener("click", loadHistory);
+$("dashBtn").addEventListener("click", () => report("dashboard", {}));
+$("monthBtn").addEventListener("click", () => report("monthly", {month: $("monthIn").value}));
+setInterval(tick, 20000);
+setInterval(() => { pullLatestTemplate(); flushOutbox(); Object.keys(pendingPhotos).forEach(uploadPhoto); }, 5*60000);
+
+init(todayISO());
+if (!SR) $("recHint").textContent = "Tip: you can also tap the text box and use the 🎤 on the iPad keyboard.";
+if (!USER) openLogin(); else { if (!S.name) setUser(USER); else checkHandover(); }
+tick(); pullLatestTemplate(); loadHistory(); flushOutbox();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
