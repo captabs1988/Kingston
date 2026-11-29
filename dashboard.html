@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TK Dashboard">
+<meta name="theme-color" content="#1F3A5F">
+<title>Terminal Kingston Owner Dashboard</title>
+<style>
+  /* Owner dashboard: reads the same Google Sheet the checklist app writes to */
+  :root{color-scheme:light;--navy:#1F3A5F;--green:#2E7D32;--red:#C62828;--amber:#B26A00;--light:#E8EEF5;--bg:#F4F6F9;--ink:#191919;--muted:#666;--grid:#e6e9ee;
+        --s1:#257de0;--s2:#f47230;--s3:#00b894;--purple:#6A1B9A;--teal:#00695C}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+  header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
+  header h1{margin:0;font-size:18px} header .sub{font-size:12px;opacity:.85;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
+  header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer}
+  nav{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none} nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;padding:8px 12px;border:0;border-radius:8px;font-weight:800;font-size:13px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+  nav button.on{background:#fff;color:var(--navy)}
+  main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
+  .card{background:#fff;border-radius:12px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+  .card>h2{margin:0;padding:10px 14px;font-size:15px;color:#fff;background:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card.deep>h2{background:var(--purple)} .card.stock>h2{background:var(--teal)} .card.red>h2{background:var(--red)}
+  .pad{padding:12px 14px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+  .tile{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .tile .k{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+  .tile .v{font-size:32px;font-weight:900;margin-top:4px}
+  .tile .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .st{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+  .st.good{background:#E8F5E9;color:#1b5e20} .st.warn{background:#FFF3CD;color:#7a5b00} .st.bad{background:#FDECEA;color:#b71c1c} .st.grey{background:#eef1f4;color:#555}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+  th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;background:#fafbfc}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .scroll{overflow-x:auto}
+  .bar{height:8px;background:#eef1f4;border-radius:4px;overflow:hidden;min-width:70px} .bar i{display:block;height:100%;border-radius:4px 4px 4px 4px}
+  .muted{color:var(--muted)} .small{font-size:12px}
+  .btn{border:0;border-radius:8px;padding:9px 12px;font-weight:800;font-size:14px;cursor:pointer;background:var(--light);color:var(--navy)}
+  .btn.dark{background:var(--navy);color:#fff} .btn.green{background:var(--green);color:#fff} .btn.redb{background:#FDECEA;color:var(--red)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input,select,textarea{padding:9px;border:1px solid #c9d1db;border-radius:8px;font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+  .er{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 14px;border-top:1px solid var(--grid)}
+  .er .x{width:34px;height:32px;border:1px solid #c9d1db;border-radius:6px;background:#fff;color:var(--red);font-weight:800;cursor:pointer}
+  .seg{display:inline-flex;border:1px solid #c9d1db;border-radius:8px;overflow:hidden} .seg button{border:0;background:#fff;padding:6px 12px;font-weight:700;cursor:pointer;color:var(--ink)} .seg button.on{background:var(--navy);color:#fff}
+  /* charts */
+  .chart{position:relative} .chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:0 0 6px} .legend span{display:inline-flex;align-items:center;gap:6px} .legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+  .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #d6dbe1;border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;display:none;z-index:2}
+  .tip b{display:block;margin-bottom:3px}
+  .note{background:#FFF8E1;border:1px solid #F0C36D;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+  details summary{cursor:pointer;font-weight:700}
+  .sum{white-space:pre-wrap;font-size:13px;background:#fafbfc;border-radius:8px;padding:8px;margin-top:6px}
+  [hidden]{display:none!important}
+  @media (max-width:640px){ header h1{font-size:15px} .tile .v{font-size:26px} th,td{padding:7px 6px} main{padding:10px 8px 60px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>TERMINAL KINGSTON · OWNER DASHBOARD</h1>
+  <div class="sub"><span id="upd">Loading…</span><span><button id="refresh">↻ Refresh</button> <button id="shareBtn">🔗 Share link</button></span></div>
+  <nav id="nav">
+    <button data-v="ov" class="on">Overview</button><button data-v="temps">🌡️ Temperatures</button><button data-v="shifts">Shifts</button>
+    <button data-v="clean">🧽 Cleaning</button><button data-v="sup">📦 Supplies</button><button data-v="faults">🛠 Faults & notes</button><button data-v="backup">💾 Backup</button>
+  </nav>
+</header>
+
+<main>
+  <div id="connect" class="card" hidden><h2>🔗 Connect</h2><div class="pad">
+    Paste the checklist's Apps Script link (ends in /exec). Managers find it in the app: ⚙️ Settings > Google Sheet connection.
+    <div class="row" style="margin-top:8px"><input id="urlIn" style="flex:1;min-width:240px" placeholder="https://script.google.com/macros/s/.../exec"><button class="btn dark" id="urlGo">Connect</button></div>
+    <div id="urlNote" class="small muted" style="margin-top:6px"></div></div></div>
+
+  <!-- OVERVIEW -->
+  <section data-view="ov">
+    <div class="tiles" id="kpis"></div>
+    <div class="card"><h2>Today <span id="todayDate" class="small"></span></h2><div class="pad" id="today"></div></div>
+    <div class="card"><h2>Last 14 days: completion</h2><div class="pad"><div class="chart" id="chComp"></div></div></div>
+    <div class="card red"><h2>Most missed steps (last 30 days)</h2><div class="pad" id="missed"></div></div>
+  </section>
+
+  <!-- TEMPERATURES -->
+  <section data-view="temps" hidden>
+    <div class="row" style="margin-bottom:10px"><span class="seg" id="rangeSeg"><button data-r="7" class="on">7 days</button><button data-r="14">14 days</button><button data-r="30">30 days</button></span>
+      <button class="btn" id="tblToggle">Show table</button></div>
+    <div class="card"><h2>Fridges (limit 5°C, legal max 8°C)</h2><div class="pad"><div class="legend" id="lgFr"></div><div class="chart" id="chFr"></div></div></div>
+    <div class="card"><h2>Freezer (limit -18°C or colder)</h2><div class="pad"><div class="chart" id="chFz"></div></div></div>
+    <div class="card" id="tblCard" hidden><h2>All readings</h2><div class="scroll"><table id="tblTemps"></table></div></div>
+  </section>
+
+  <!-- SHIFTS -->
+  <section data-view="shifts" hidden>
+    <div class="card"><h2>Shifts (newest first)</h2><div class="scroll"><table id="tblShifts"></table></div></div>
+  </section>
+
+  <!-- CLEANING -->
+  <section data-view="clean" hidden>
+    <div class="card deep"><h2>🧽 Cleaning schedule <button class="btn" id="editClean">✏️ Edit</button></h2>
+      <div class="scroll"><table id="tblClean"></table></div></div>
+    <div class="card deep" id="cleanEdit" hidden><h2>Edit areas</h2>
+      <div id="cleanRows"></div>
+      <div class="row pad"><button class="btn" id="addArea">+ Area</button><button class="btn green" id="saveClean">💾 Save (new version)</button><button class="btn" id="cancelClean">Cancel</button></div></div>
+  </section>
+
+  <!-- SUPPLIES -->
+  <section data-view="sup" hidden>
+    <div class="card stock"><h2>📦 Supplies <button class="btn" id="editSup">✏️ Edit</button></h2>
+      <div class="pad small muted" id="supInfo"></div>
+      <div class="scroll"><table id="tblSup"></table></div></div>
+    <div class="card stock" id="supEdit" hidden><h2>Edit supplies</h2>
+      <div class="pad row">Check day <select id="supDay"></select></div>
+      <div id="supRows"></div>
+      <div class="row pad"><button class="btn" id="addSup">+ Item</button><button class="btn green" id="saveSup">💾 Save (new version)</button><button class="btn" id="cancelSup">Cancel</button></div></div>
+  </section>
+
+  <!-- FAULTS & NOTES -->
+  <section data-view="faults" hidden>
+    <div class="card red"><h2>🛠 Faults</h2><div class="scroll"><table id="tblFaults"></table></div></div>
+    <div class="card"><h2>🎙 Staff notes and owner summaries</h2><div id="notesBox"></div></div>
+  </section>
+
+  <!-- BACKUP -->
+  <section data-view="backup" hidden>
+    <div class="card"><h2>💾 Backup</h2><div class="pad">
+      <p>The Google Sheet is the backup. Download a copy any time and keep it safe.</p>
+      <div class="row"><a class="btn dark" id="dlBtn" target="_blank">⬇️ Download backup (.xlsx)</a><a class="btn" id="sheetBtn" target="_blank">Open Google Sheet</a></div>
+      <p class="small muted">The download needs a Google account that can open the Sheet.</p>
+    </div></div>
+    <div class="card red"><h2>♻️ Restore from a backup</h2><div class="pad">
+      <p>If data was deleted, pick a backup .xlsx you downloaded earlier. Missing days, notes and faults are put back into the Sheet, and the iPad and iPhone pick the days back up automatically. Nothing that is already there is overwritten.</p>
+      <div class="row"><input type="file" id="restoreFile" accept=".xlsx,.xls"><button class="btn green" id="restoreBtn">Restore</button></div>
+      <div id="restoreOut" class="small" style="margin-top:8px"></div>
+    </div></div>
+  </section>
+
+  <div id="pinBox" class="card" hidden><h2>🔒 Manager PIN</h2><div class="pad">
+    <div class="row"><select id="pinWho"></select><input type="password" id="pinIn" inputmode="numeric" placeholder="PIN" style="width:120px"><button class="btn dark" id="pinGo">Unlock</button><button class="btn" id="pinCancel">Cancel</button></div>
+  </div></div>
+</main>
+
+<script>
+/* ============ helpers ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const pad = n => String(n).padStart(2,"0");
+const isoOf = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const todayISO = () => isoOf(new Date());
+const parseISO = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (iso, n) => { const d = parseISO(iso); d.setDate(d.getDate()+n); return isoOf(d); };
+const fmtDate = iso => iso ? parseISO(iso).toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"}) : "";
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); } catch(e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+const num = v => { const n = parseFloat(v); return isNaN(n) ? null : n; };
+async function sha(s){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("tk:"+s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+
+let URL_ = lsGet("tk-script-url", "");
+try { const q = new URLSearchParams(location.search).get("connect"); if (q) { URL_ = q; lsSet("tk-script-url", q); history.replaceState(null, "", location.pathname); } } catch(e) {}
+let D = lsGet("tk-dash-cache", null);
+async function get(params){ const r = await fetch(URL_ + "?" + new URLSearchParams(params)); return r.json(); }
+async function post(body){ const r = await fetch(URL_, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)}); return r.json(); }
+
+/* ============ load ============ */
+async function load(){
+  if (!URL_) { $("connect").hidden = false; $("upd").textContent = "Not connected"; return; }
+  $("upd").textContent = "Loading…";
+  try { const r = await get({action:"dashboard"}); if (!r.ok) throw new Error(r.error||"error"); D = r; lsSet("tk-dash-cache", D); render(); $("upd").textContent = "Updated " + r.updated; }
+  catch(e) { $("upd").textContent = D ? "⚠️ Offline: showing saved copy" : "⚠️ Could not load: " + e.message; if (D) render(); }
+}
+
+/* ============ data shaping ============ */
+const ROWS = () => (D && D.rows || []).filter(r => r.Date);
+function slotTimes(r){ return Object.keys(r).map(k => (k.match(/^(\d\d:\d\d) Toilets OK$/)||[])[1]).filter(Boolean).sort(); }
+function readings(days){
+  const from = addDays(todayISO(), -days+1), out = [];
+  ROWS().filter(r => r.Date >= from).forEach(r => slotTimes(r).forEach(t => {
+    const fz = num(r[t+" Freezer °C"]), f1 = num(r[t+" Fridge 1 °C"]), f2 = num(r[t+" Fridge 2 °C"]);
+    if (fz===null && f1===null && f2===null) return;
+    out.push({date:r.Date, time:t, x: parseISO(r.Date).getTime() + (+t.slice(0,2)*60 + +t.slice(3))*60000, fz, f1, f2, by: r[t+" Checked by"]||""});
+  }));
+  return out.sort((a,b) => a.x-b.x);
+}
+const comp = r => num(r["Completion %"]);
+const statusOf = pc => pc===null ? ["grey","No data"] : pc>=100 ? ["good","✓ "+pc+"%"] : pc>=90 ? ["warn","▲ "+pc+"%"] : ["bad","✕ "+pc+"%"];
+
+/* ============ SVG line chart with crosshair tooltip ============ */
+function lineChart(el, pts, series, limit, opts={}){
+  const W = Math.max(320, el.clientWidth || 700), H = opts.h || 240, m = {l:40, r:74, t:12, b:28};
+  if (!pts.length) { el.innerHTML = `<div class="muted small">No readings in this period.</div>`; return; }
+  const xs = pts.map(p => p.x), x0 = Math.min(...xs), x1 = Math.max(...xs) || x0+1;
+  const vals = pts.flatMap(p => series.map(s => p[s.key])).filter(v => v!==null).concat([limit]);
+  let y0 = Math.floor(Math.min(...vals) - 1), y1 = Math.ceil(Math.max(...vals) + 1);
+  const X = x => m.l + (x1===x0 ? (W-m.l-m.r)/2 : (x-x0)/(x1-x0)*(W-m.l-m.r)), Y = v => m.t + (y1-v)/(y1-y0)*(H-m.t-m.b);
+  const step = Math.max(1, Math.ceil((y1-y0)/6));
+  let g = "";
+  for (let v = Math.ceil(y0/step)*step; v <= y1; v += step) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e9ee"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#666">${v}°</text>`;
+  const days = [...new Set(pts.map(p => p.date))]; const every = Math.ceil(days.length/7);
+  days.forEach((d,i) => { if (i % every) return; const x = X(parseISO(d).getTime() + 11*3600000); if (x < m.l || x > W-m.r) return; g += `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11" fill="#666">${fmtDate(d)}</text>`; });
+  g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(limit)}" y2="${Y(limit)}" stroke="#555" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${W-m.r+6}" y="${Y(limit)+4}" font-size="11" fill="#555">limit ${limit}°</text>`;
+  const ends = [];
+  series.forEach(s => {
+    const ps = pts.filter(p => p[s.key]!==null);
+    if (!ps.length) return;
+    g += `<path d="${ps.map((p,i) => (i?"L":"M")+X(p.x).toFixed(1)+","+Y(p[s.key]).toFixed(1)).join("")}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    ps.forEach(p => { const bad = s.bad(p[s.key]); g += `<circle cx="${X(p.x)}" cy="${Y(p[s.key])}" r="${bad?5:3}" fill="${bad?"#C62828":s.color}" stroke="#fff" stroke-width="2"/>`; });
+    const lp = ps[ps.length-1]; ends.push({x: X(lp.x)+8, y: Y(lp[s.key])+4, t: `${s.name} ${lp[s.key]}°`});
+  });
+  ends.sort((a,b) => a.y-b.y).forEach((e,i,arr) => { if (i && e.y - arr[i-1].y < 15) e.y = arr[i-1].y + 15; g += `<text x="${e.x}" y="${e.y}" font-size="12" font-weight="700" fill="#191919">${esc(e.t)}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label||"chart")}">${g}<line id="xh" y1="${m.t}" y2="${H-m.b}" stroke="#999" stroke-width="1" visibility="hidden"/><rect x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent" class="hit"/></svg><div class="tip"></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = svg.querySelector("#xh");
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left, vx = sx * W / r.width;
+    let best = pts[0]; pts.forEach(p => { if (Math.abs(X(p.x)-vx) < Math.abs(X(best.x)-vx)) best = p; });
+    xh.setAttribute("x1", X(best.x)); xh.setAttribute("x2", X(best.x)); xh.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${fmtDate(best.date)} ${best.time}</b>` + series.map(s => `<div><span style="display:inline-block;width:10px;height:3px;background:${s.color};margin-right:6px;vertical-align:middle"></span>${s.name}: <b>${best[s.key]===null?"–":best[s.key]+"°"}</b>${best[s.key]!==null && s.bad(best[s.key]) ? " ⚠️" : ""}</div>`).join("") + (best.by ? `<div class="muted">${esc(best.by)}</div>` : "");
+    tip.style.display = "block"; const px = X(best.x) * r.width / W; tip.style.left = Math.min(px + 12, r.width - tip.offsetWidth - 4) + "px"; tip.style.top = "8px";
+  };
+  const leave = () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); };
+  svg.addEventListener("mousemove", move); svg.addEventListener("touchmove", move, {passive:true}); svg.addEventListener("mouseleave", leave); svg.addEventListener("touchend", () => setTimeout(leave, 1500));
+}
+function barChart(el, data){   // completion %, one bar per day
+  const W = Math.max(320, el.clientWidth || 700), H = 200, m = {l:36, r:10, t:10, b:28};
+  if (!data.length) { el.innerHTML = `<div class="muted small">No shifts yet.</div>`; return; }
+  const bw = (W-m.l-m.r)/data.length, Y = v => m.t + (100-v)/100*(H-m.t-m.b);
+  let g = "";
+  [0,50,100].forEach(v => g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e9ee"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#666">${v}%</text>`);
+  data.forEach((d,i) => { const x = m.l + i*bw + 1, w = Math.max(2, bw-2), v = d.pc ?? 0, h = Y(0)-Y(v);
+    g += `<path d="M${x},${Y(0)} v${-Math.max(0,h-4)} q0,-4 4,-4 h${Math.max(0,w-8)} q4,0 4,4 v${Math.max(0,h-4)} z" fill="#257de0"><title>${fmtDate(d.date)}: ${d.pc===null?"no data":d.pc+"%"} ${esc(d.lead||"")}</title></path>`;
+    if (data.length <= 14 || i % 2 === 0) g += `<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="#666">${parseISO(d.date).getDate()}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Completion per day">${g}</svg>`;
+}
+
+/* ============ views ============ */
+let RANGE = 7;
+function render(){
+  if (!D) return;
+  $("connect").hidden = true;
+  renderOverview(); renderTemps(); renderShifts(); renderClean(); renderSup(); renderFaults();
+  $("dlBtn").href = D.backupUrl; $("sheetBtn").href = D.sheetUrl;
+}
+function renderOverview(){
+  const rows = ROWS(), today = rows.find(r => r.Date === todayISO());
+  const last7 = rows.filter(r => r.Date >= addDays(todayISO(), -6)), avg = last7.length ? Math.round(last7.reduce((a,r) => a + (comp(r)||0), 0) / last7.length) : null;
+  const full7 = last7.filter(r => comp(r) >= 100).length;
+  const warm = readings(7).filter(p => (p.f1!==null && p.f1>5) || (p.f2!==null && p.f2>5) || (p.fz!==null && p.fz>-18)).length;
+  const openF = (D.faults||[]).filter(f => f.status === "OPEN"), urgent = openF.filter(f => f.urgency === "URGENT").length;
+  const cl = cleanStatus(), overdue = cl.filter(c => c.overdue).length;
+  const sup = supplyStatus(), need = sup.items.filter(i => i.status === "LOW" || i.status === "OUT").length;
+  const tile = (k, v, s, st) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${st ? `<span class="st ${st[0]}">${st[1]}</span> ` : ""}${s||""}</div></div>`;
+  $("kpis").innerHTML =
+    tile("Today", today && comp(today)!==null ? comp(today)+"%" : "–", today ? esc(today.Name||"") : "no shift yet", today ? statusOf(comp(today)) : null) +
+    tile("Last 7 days", avg===null ? "–" : avg+"%", `${full7} of ${last7.length} days 100%`) +
+    tile("Warm readings", warm, "last 7 days", warm ? ["bad","⚠️ check"] : ["good","✓ all OK"]) +
+    tile("Open faults", openF.length, urgent ? `${urgent} urgent` : "", openF.length ? ["warn","▲ open"] : ["good","✓ none"]) +
+    tile("Deep cleans", overdue, "overdue", overdue ? ["bad","⚠️ overdue"] : ["good","✓ on track"]) +
+    tile("Need to order", need, sup.date ? "from " + fmtDate(sup.date) : "no check yet", need ? ["warn","▲ order"] : ["good","✓ stocked"]);
+  $("todayDate").textContent = fmtDate(todayISO());
+  if (!today) { $("today").innerHTML = `<span class="muted">No checklist started today yet.</span>`; }
+  else {
+    const cps = Object.keys(today).filter(k => k.startsWith("Checkpoint ")).sort();
+    $("today").innerHTML = `<div class="row" style="margin-bottom:8px"><b>${esc(today.Name)}</b><span class="muted">${esc(today["Staff on shift"]||"")}</span><span class="muted">started ${esc(today["Time started"]||"")}${today["Time finished"] ? " · finished "+esc(today["Time finished"]) : ""}</span>${today["Edited after finish"] ? '<span class="st bad">⚠️ edited after finish</span>' : ""}</div>` +
+      (cps.length ? `<div class="scroll"><table><tr><th>Checkpoint</th><th>Status</th></tr>${cps.map(k => `<tr><td>${esc(k.replace("Checkpoint ",""))}</td><td>${today[k] ? `<span class="st good">${esc(today[k])}</span>` : (k.slice(11,16) <= new Date().toTimeString().slice(0,5) ? '<span class="st bad">✕ not done</span>' : '<span class="st grey">later</span>')}</td></tr>`).join("")}</table></div>` : "") +
+      (today["Owner summary"] ? `<div class="sum">${esc(today["Owner summary"])}</div>` : "") +
+      (today.PDF ? `<p><a href="${esc(today.PDF)}" target="_blank">📄 Open today's PDF</a></p>` : "");
+  }
+  const days = []; for (let i = 13; i >= 0; i--) { const d = addDays(todayISO(), -i), r = rows.find(x => x.Date === d); days.push({date:d, pc: r ? comp(r) : null, lead: r ? r.Name : ""}); }
+  barChart($("chComp"), days);
+  const miss = {}; rows.filter(r => r.Date >= addDays(todayISO(), -29)).forEach(r => String(r["Missed steps"]||"").split(" | ").filter(Boolean).forEach(s => miss[s] = (miss[s]||0)+1));
+  const top = Object.entries(miss).sort((a,b) => b[1]-a[1]).slice(0, 10), mx = top.length ? top[0][1] : 1;
+  $("missed").innerHTML = top.length ? `<table>${top.map(([s,n]) => `<tr><td>${esc(s)}</td><td style="width:40%"><div class="bar"><i style="width:${n/mx*100}%;background:#257de0"></i></div></td><td class="num">${n}×</td></tr>`).join("")}</table>` : `<span class="muted">Nothing missed. 🎉</span>`;
+}
+function renderTemps(){
+  const pts = readings(RANGE);
+  $("lgFr").innerHTML = `<span><i style="background:var(--s1)"></i>Fridge 1</span><span><i style="background:var(--s2)"></i>Fridge 2</span><span><i style="background:#555;height:0;border-top:2px dashed #555"></i>Limit</span>`;
+  lineChart($("chFr"), pts.filter(p => p.f1!==null || p.f2!==null), [{key:"f1", name:"Fridge 1", color:"#257de0", bad:v => v>5}, {key:"f2", name:"Fridge 2", color:"#f47230", bad:v => v>5}], 5, {label:"Fridge temperatures"});
+  lineChart($("chFz"), pts.filter(p => p.fz!==null), [{key:"fz", name:"Freezer", color:"#00b894", bad:v => v>-18}], -18, {label:"Freezer temperatures", h:200});
+  const cell = (v, lim) => v===null ? `<td class="num muted">–</td>` : `<td class="num" ${v>lim ? 'style="color:#b71c1c;font-weight:800"' : ""}>${v}°${v>lim?" ⚠️":""}</td>`;
+  $("tblTemps").innerHTML = `<tr><th>Date</th><th>Time</th><th class="num">Freezer</th><th class="num">Fridge 1</th><th class="num">Fridge 2</th><th>Checked by</th></tr>` +
+    pts.slice().reverse().map(p => `<tr><td>${fmtDate(p.date)}</td><td>${p.time}</td>${cell(p.fz,-18)}${cell(p.f1,5)}${cell(p.f2,5)}<td class="small">${esc(p.by)}</td></tr>`).join("");
+}
+function renderShifts(){
+  const rows = ROWS().slice().reverse();
+  $("tblShifts").innerHTML = `<tr><th>Date</th><th>Shift lead / staff</th><th>Done</th><th>Missed</th><th>Flags</th><th>PDF</th></tr>` + rows.map(r => {
+    const pc = comp(r), st = statusOf(pc), missed = String(r["Missed steps"]||"").split(" | ").filter(Boolean);
+    return `<tr><td><b>${fmtDate(r.Date)}</b><div class="small muted">${esc(r["Time started"]||"")}–${esc(r["Time finished"]||"")}</div></td>
+      <td>${esc(r.Name||"")}<div class="small muted">${esc(r["Staff on shift"]||"")}</div></td>
+      <td><span class="st ${st[0]}">${st[1]}</span><div class="bar" style="margin-top:4px"><i style="width:${pc||0}%;background:#257de0"></i></div></td>
+      <td class="small">${missed.length ? `<details><summary>${missed.length} missed</summary>${missed.map(esc).join("<br>")}</details>` : "–"}
+        ${r["Owner summary"] ? `<details><summary>Summary</summary><div class="sum">${esc(r["Owner summary"])}</div></details>` : ""}</td>
+      <td>${r["Edited after finish"] ? `<span class="st bad" title="${esc(r["Edited after finish"])}">⚠️ edited</span>` : ""}${r.Incidents ? `<span class="st warn" title="${esc(r.Incidents)}">incident</span>` : ""}</td>
+      <td>${r.PDF ? `<a href="${esc(r.PDF)}" target="_blank">📄</a>` : ""}</td></tr>`; }).join("");
+}
+/* cleaning schedule: same rules as the app */
+function deepDue(d, iso){
+  if (!d.area || !d.start) return false;
+  const a = parseISO(d.start), b = parseISO(iso), diff = Math.round((b-a)/86400000); if (diff < 0) return false;
+  return {once: diff===0, daily: true, weekly: diff%7===0, fortnightly: diff%14===0, "4weeks": diff%28===0, monthly: a.getDate()===b.getDate()}[d.repeat] || false;
+}
+const REPEAT = {once:"Once only", daily:"Every day", weekly:"Every week", fortnightly:"Every 2 weeks", "4weeks":"Every 4 weeks", monthly:"Every month"};
+function cleanStatus(){
+  const tpl = (D && D.template) || {deep:[]}, hist = (D && D.history && D.history.deep) || {}, today = todayISO();
+  return (tpl.deep||[]).filter(d => d.area).map(d => {
+    const done = (hist[d.area]||[]).slice().sort(), last = done[done.length-1] || "";
+    let lastDue = "", next = ""; for (let k=0; k<=62; k++) { const iso = addDays(today, -k); if (iso < d.start) break; if (deepDue(d, iso)) { lastDue = iso; break; } }
+    for (let k=0; k<=62; k++) { const iso = addDays(today, k); if (deepDue(d, iso) && iso >= today) { next = iso; break; } }
+    const overdue = !!lastDue && lastDue < today && !(last && last >= lastDue);
+    return {...d, last, lastDue, next, overdue, count: done.length};
+  });
+}
+function renderClean(){
+  const list = cleanStatus();
+  $("tblClean").innerHTML = `<tr><th>Area</th><th>How often</th><th>Last done</th><th>Next</th><th>Status</th></tr>` + (list.length ? list.map(c => `<tr><td><b>${esc(c.area)}</b>${c.photo?' <span class="small muted">📷</span>':""}</td><td>${REPEAT[c.repeat]||c.repeat}</td><td>${c.last ? fmtDate(c.last) : '<span class="muted">never</span>'}<div class="small muted">${c.count}× in total</div></td><td>${c.next ? fmtDate(c.next) : "–"}</td>
+    <td>${c.overdue ? `<span class="st bad">⚠️ Overdue since ${fmtDate(c.lastDue)}</span>` : '<span class="st good">✓ On track</span>'}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">No areas yet. Tap ✏️ Edit to add some.</td></tr>`);
+}
+/* supplies: latest supplies check from the sheet */
+function supplyStatus(){
+  const tpl = (D && D.template) || {stock:{items:[]}}, rows = ROWS();
+  const checks = rows.filter(r => Object.keys(r).some(k => k.startsWith("Stock: ") && r[k]));
+  const last = checks[checks.length-1];
+  const items = (tpl.stock && tpl.stock.items || []).map(n => {
+    const hist = checks.slice(-8).map(r => r["Stock: "+n]).filter(Boolean);
+    const lastOk = checks.slice().reverse().find(r => r["Stock: "+n]);
+    return {name:n, status: last ? (last["Stock: "+n]||"") : "", checked: lastOk ? lastOk.Date : "", lowCount: hist.filter(v => v!=="OK").length, info: (tpl.supplyInfo||{})[n] || {}};
+  });
+  return {date: last ? last.Date : "", day: tpl.stock ? tpl.stock.day : 1, items};
+}
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function renderSup(){
+  const s = supplyStatus();
+  $("supInfo").textContent = `Checked every ${DAYS[s.day]}. Latest check: ${s.date ? fmtDate(s.date) : "none yet"}.`;
+  const badge = v => v==="OK" ? '<span class="st good">✓ OK</span>' : v==="LOW" ? '<span class="st warn">▲ LOW</span>' : v==="OUT" ? '<span class="st bad">✕ OUT</span>' : '<span class="st grey">–</span>';
+  $("tblSup").innerHTML = `<tr><th>Item</th><th>Latest</th><th>Low/out (last 8 checks)</th><th>Supplier / notes</th></tr>` + (s.items.length ? s.items.map(i => `<tr><td><b>${esc(i.name)}</b></td><td>${badge(i.status)}${i.checked ? `<div class="small muted">${fmtDate(i.checked)}</div>` : ""}</td><td class="num">${i.lowCount}</td><td class="small">${esc(i.info.supplier||"")}${i.info.notes ? `<div class="muted">${esc(i.info.notes)}</div>` : ""}</td></tr>`).join("") : `<tr><td colspan="4" class="muted">No supplies yet.</td></tr>`);
+}
+function renderFaults(){
+  const f = D.faults || [];
+  $("tblFaults").innerHTML = `<tr><th>Status</th><th>Where / problem</th><th>Reported</th><th></th></tr>` + (f.length ? f.map(x => `<tr><td><span class="st ${x.status==="FIXED"?"good":x.urgency==="URGENT"?"bad":"warn"}">${x.status==="FIXED"?"✓ FIXED":(x.urgency==="URGENT"?"⚠️ URGENT":"▲ "+esc(x.urgency))}</span></td>
+    <td><b>${esc(x.where)}</b><div>${esc(x.what)}</div>${x.photo ? `<a class="small" href="${esc(x.photo)}" target="_blank">photo</a>` : ""}</td><td class="small">${fmtDate(x.date)} ${esc(x.time)}<div class="muted">${esc(x.name)}</div></td>
+    <td>${x.status!=="FIXED" ? `<button class="btn green" data-fix="${esc(x.id)}">Mark fixed</button>` : ""}</td></tr>`).join("") : `<tr><td colspan="4" class="muted">No faults reported. 🎉</td></tr>`);
+  $("tblFaults").querySelectorAll("[data-fix]").forEach(b => b.addEventListener("click", async () => { if (!await unlock()) return; b.disabled = true; await post({action:"fix", id:b.dataset.fix, name:MGR, date:todayISO()}); load(); }));
+  const byDay = {}; (D.notes||[]).forEach(n => (byDay[n.date] = byDay[n.date] || []).push(n));
+  ROWS().forEach(r => { if (r["Owner summary"]) (byDay[r.Date] = byDay[r.Date] || []).summary = r["Owner summary"]; });
+  const dates = Object.keys(byDay).sort().reverse().slice(0, 21);
+  $("notesBox").innerHTML = dates.length ? dates.map(d => `<div class="pad" style="border-top:1px solid var(--grid)"><b>${fmtDate(d)}</b>${byDay[d].summary ? `<div class="sum">${esc(byDay[d].summary)}</div>` : ""}${byDay[d].map(n => `<div class="small" style="margin-top:4px"><b>${esc(n.time)} ${esc(n.name)}:</b> ${esc(n.text)}</div>`).join("")}</div>`).join("") : `<div class="pad muted">No notes yet.</div>`;
+}
+
+/* ============ manager unlock (same PINs as the app) ============ */
+let MGR = lsGet("tk-dash-mgr", "");
+function unlock(){
+  return new Promise(res => {
+    if (MGR) return res(true);
+    const tpl = D.template || {}, managers = (tpl.staff||[]).filter(s => s.role==="manager");
+    if (!managers.length && !tpl.pin) { MGR = "Owner"; return res(true); }
+    $("pinWho").innerHTML = managers.map(s => `<option>${esc(s.name)}</option>`).join("") + (tpl.pin ? `<option value="__master">Master PIN</option>` : "");
+    $("pinBox").hidden = false; $("pinBox").scrollIntoView({behavior:"smooth"}); $("pinIn").value = ""; $("pinIn").focus();
+    $("pinGo").onclick = async () => {
+      const who = $("pinWho").value, pin = $("pinIn").value.trim();
+      const ok = who === "__master" ? pin === String(tpl.pin) : (managers.find(s => s.name===who) || {}).pinHash === await sha(pin);
+      if (!ok) { alert("Wrong PIN"); return; }
+      MGR = who === "__master" ? "Manager" : who; lsSet("tk-dash-mgr", MGR); $("pinBox").hidden = true; res(true);
+    };
+    $("pinCancel").onclick = () => { $("pinBox").hidden = true; res(false); };
+  });
+}
+async function saveTemplate(change){
+  const tpl = JSON.parse(JSON.stringify(D.template || {}));
+  if (!tpl.opening) { alert("Open the checklist app once and save the template in Settings first."); return false; }
+  change(tpl);
+  tpl.version = (tpl.version||0) + 1; tpl.savedAt = new Date().toLocaleString("en-GB") + " (dashboard, " + MGR + ")";
+  const r = await post({action:"template", template:tpl});
+  if (!r.ok) { alert("Not saved: " + (r.error||"")); return false; }
+  alert("Saved: " + r.name + "\nThe iPad and iPhone pick it up within 10 minutes.");
+  await load(); return true;
+}
+
+/* cleaning editor */
+let CL = null;
+function cleanEditor(){
+  $("cleanRows").innerHTML = "";
+  CL.forEach((d,i) => { const r = document.createElement("div"); r.className = "er";
+    r.innerHTML = `<div><input data-f="area" value="${esc(d.area)}" placeholder="Area" style="width:100%"><div class="row" style="margin-top:6px">
+      <label class="small">First date <input type="date" data-f="start" value="${d.start||""}"></label>
+      <select data-f="repeat">${Object.entries(REPEAT).map(([v,l]) => `<option value="${v}" ${d.repeat===v?"selected":""}>${l}</option>`).join("")}</select>
+      <label class="small"><input type="checkbox" data-f="photo" ${d.photo?"checked":""}> 📷 photo needed</label></div></div><button class="x">✕</button>`;
+    r.querySelectorAll("[data-f]").forEach(inp => inp.addEventListener("input", () => d[inp.dataset.f] = inp.type==="checkbox" ? inp.checked : inp.value));
+    r.querySelector(".x").onclick = () => { if (confirm("Remove this area?")) { CL.splice(i,1); cleanEditor(); } };
+    $("cleanRows").appendChild(r); });
+}
+/* supplies editor */
+let SU = null;
+function supEditor(){
+  $("supDay").innerHTML = DAYS.map((d,i) => `<option value="${i}" ${Number(SU.day)===i?"selected":""}>${d}</option>`).join("");
+  $("supRows").innerHTML = "";
+  SU.items.forEach((it,i) => { const r = document.createElement("div"); r.className = "er";
+    r.innerHTML = `<div class="row"><input data-f="name" value="${esc(it.name)}" placeholder="Item" style="flex:2;min-width:150px"><input data-f="supplier" value="${esc(it.supplier||"")}" placeholder="Supplier" style="flex:1;min-width:120px"><input data-f="notes" value="${esc(it.notes||"")}" placeholder="Notes (e.g. order 2 boxes)" style="flex:2;min-width:150px"></div><button class="x">✕</button>`;
+    r.querySelectorAll("[data-f]").forEach(inp => inp.addEventListener("input", () => it[inp.dataset.f] = inp.value));
+    r.querySelector(".x").onclick = () => { SU.items.splice(i,1); supEditor(); };
+    $("supRows").appendChild(r); });
+}
+
+/* ============ restore ============ */
+function loadXLSX(){ return new Promise((res, rej) => { if (window.XLSX) return res(); const s = document.createElement("script"); s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"; s.onload = res; s.onerror = () => rej(new Error("Could not load the Excel reader (needs internet).")); document.head.appendChild(s); }); }
+async function doRestore(){
+  const f = $("restoreFile").files[0]; if (!f) { alert("Pick the backup .xlsx file first."); return; }
+  if (!await unlock()) return;
+  if (!confirm("Put back missing days, notes and faults from this backup? Nothing already in the Sheet is overwritten.")) return;
+  $("restoreOut").textContent = "⏳ Reading the file…";
+  try {
+    await loadXLSX();
+    const wb = XLSX.read(await f.arrayBuffer(), {type:"array"});
+    const tabs = {};
+    ["Daily Checklist","App State","Faults","Notes"].forEach(n => { if (wb.Sheets[n]) tabs[n] = XLSX.utils.sheet_to_json(wb.Sheets[n], {header:1, raw:false, defval:""}); });
+    if (!Object.keys(tabs).length) throw new Error("This file has none of the checklist tabs (Daily Checklist, App State, Faults, Notes).");
+    $("restoreOut").textContent = "⏳ Sending to the Sheet… (" + Object.entries(tabs).map(([n,v]) => `${n}: ${v.length-1} rows`).join(", ") + ")";
+    const r = await post({action:"restore", tabs});
+    if (!r.ok) throw new Error(r.error||"restore failed");
+    $("restoreOut").innerHTML = "✅ Restored. " + Object.entries(r.result).map(([n,v]) => `<b>${esc(n)}</b>: ${v.added} added${v.filled!==undefined ? `, ${v.filled} empty cells filled` : ""}`).join(" · ");
+    load();
+  } catch(e) { $("restoreOut").textContent = "⚠️ " + e.message; }
+}
+
+/* ============ wire up ============ */
+$("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("on", x===b));
+  document.querySelectorAll("[data-view]").forEach(s => s.hidden = s.dataset.view !== b.dataset.v);
+  if (b.dataset.v === "temps") renderTemps(); if (b.dataset.v === "ov") renderOverview(); });
+$("rangeSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; RANGE = +b.dataset.r; $("rangeSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b)); renderTemps(); });
+$("tblToggle").onclick = () => { $("tblCard").hidden = !$("tblCard").hidden; $("tblToggle").textContent = $("tblCard").hidden ? "Show table" : "Hide table"; };
+$("refresh").onclick = load;
+$("shareBtn").onclick = async () => { const link = location.origin + location.pathname + "?connect=" + encodeURIComponent(URL_);
+  try { await navigator.clipboard.writeText(link); alert("Link copied. Send it to the owners: it opens this dashboard already connected."); } catch(e) { prompt("Copy this link for the owners:", link); } };
+$("urlGo").onclick = async () => { const v = $("urlIn").value.trim(); if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(v)) { $("urlNote").textContent = "It must start with https://script.google.com/macros/s/ and end with /exec"; return; }
+  URL_ = v; lsSet("tk-script-url", v); load(); };
+$("editClean").onclick = async () => { if (!D || !await unlock()) return; CL = JSON.parse(JSON.stringify((D.template||{}).deep || [])); $("cleanEdit").hidden = false; cleanEditor(); $("cleanEdit").scrollIntoView({behavior:"smooth"}); };
+$("addArea").onclick = () => { CL.push({id:"d"+Date.now().toString(36), area:"", start:todayISO(), repeat:"weekly", photo:false}); cleanEditor(); };
+$("cancelClean").onclick = () => $("cleanEdit").hidden = true;
+$("saveClean").onclick = async () => { if (await saveTemplate(t => t.deep = CL.filter(d => d.area))) $("cleanEdit").hidden = true; };
+$("editSup").onclick = async () => { if (!D || !await unlock()) return; const t = D.template || {}; const info = t.supplyInfo || {};
+  SU = {day: (t.stock||{}).day ?? 1, items: ((t.stock||{}).items||[]).map(n => ({name:n, supplier:(info[n]||{}).supplier||"", notes:(info[n]||{}).notes||""}))}; $("supEdit").hidden = false; supEditor(); $("supEdit").scrollIntoView({behavior:"smooth"}); };
+$("addSup").onclick = () => { SU.items.push({name:"", supplier:"", notes:""}); supEditor(); };
+$("supDay").onchange = e => SU.day = +e.target.value;
+$("cancelSup").onclick = () => $("supEdit").hidden = true;
+$("saveSup").onclick = async () => { const items = SU.items.filter(i => i.name.trim());
+  if (await saveTemplate(t => { t.stock = {day: SU.day, items: items.map(i => i.name.trim())}; t.supplyInfo = {}; items.forEach(i => t.supplyInfo[i.name.trim()] = {supplier:i.supplier, notes:i.notes}); })) $("supEdit").hidden = true; };
+$("restoreBtn").onclick = doRestore;
+window.addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(render, 250); });
+if (D) render();
+load();
+setInterval(() => { if (document.visibilityState === "visible") load(); }, 5*60000);
+</script>
+</body>
+</html>
