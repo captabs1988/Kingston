@@ -29,7 +29,7 @@
   .cockpit button{background:var(--amber);color:#1b1f24;border:0;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;cursor:pointer}
   .cockpit button.flt{background:#fff;color:var(--red)}
   .cockpit .next{flex:1;min-width:150px}
-  main{max-width:820px;margin:0 auto;padding:12px 12px 120px}
+  main{max-width:820px;margin:0 auto;padding:12px 12px 60px}
   .card{background:#fff;border-radius:12px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
   .card>h2{margin:0;padding:10px 14px;font-size:15px;color:#fff;background:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px}
   .card>h2 .btn{padding:5px 10px;font-size:12px}
@@ -146,14 +146,25 @@
   #board .tile.done{background:#1f5130} #board .tile.due{background:#B26A00;animation:glow 1.6s infinite alternate} #board .tile.miss{background:#7a1f1f}
   .rec{background:var(--red)!important;color:#fff!important;animation:blink 1s infinite}
   @keyframes blink{50%{opacity:.6}}
+  .amonth{border-top:1px solid #eef1f4;padding:10px 14px} .amonth summary{cursor:pointer;font-weight:800;font-size:15px} .amonth summary a{font-size:12px;font-weight:600;margin-left:6px}
+  .arow{padding:9px 4px;border-bottom:1px solid #f0f2f5;font-size:15px} .arow a{color:#1F3A5F;text-decoration:none;font-weight:600}
+  .secs{display:flex;gap:6px;margin-top:8px}
+  .secs button{flex:1;padding:8px 4px;border:0;border-radius:10px;font-weight:800;font-size:14px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;line-height:1.15}
+  .secs button small{display:block;font-size:11px;font-weight:700;opacity:.85}
+  .secs button.on{background:var(--amber);color:#1b1f24}
+  .savebar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px} .savebar .btn{flex:1;min-width:150px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b1f24;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  .lg{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:8px 14px;border-top:1px solid #eef1f4;font-size:14px} .lg .tm{font-weight:800;color:var(--navy)} .lg .ev{font-weight:700} .lg .dt{color:var(--muted);font-size:13px}
+  .arow{display:flex;justify-content:space-between;align-items:center;gap:8px}
   [hidden]{display:none!important}
   /* ===== PHONE STYLE (iPhone, or forced in Settings) ===== */
   body.phone header.top{padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
   body.phone header.top h1{font-size:15px}
   body.phone header.top .sub{display:none}
-  body.phone .tabs button{font-size:13px;padding:7px 4px}
+  body.phone .tabs button{font-size:12px;padding:7px 3px}
   body.phone .cockpit .next{flex-basis:100%;order:-1}
-  body.phone main{padding:8px 8px 110px}
+  body.phone main{padding:8px 8px 50px}
+  body.phone .secs button{font-size:12px}
   body.phone .card{margin:10px 0;border-radius:10px}
   body.phone .pad{padding:10px}
   body.phone .item{padding:12px 10px;gap:10px}
@@ -173,20 +184,25 @@
   <h1>TERMINAL KINGSTON DAILY CHECKLIST</h1>
   <div class="sub">Unit 2, 2A Clarence Street, Kingston upon Thames KT1 1PB · Opens 11:00 · Licensed till 23:00</div>
   <div class="who"><span id="whoTxt">Not logged in</span><span><span id="netTxt"></span> <button id="switchBtn">👤 Switch</button></span></div>
-  <div class="tabs"><button id="tabLive" class="on">✅ Checklist</button><button id="tabNotes">🎙 Notes</button><button id="tabSet">⚙️ Settings</button></div>
+  <div class="tabs"><button id="tabLive" class="on">✅ Checklist</button><button id="tabNotes">🎙 Notes</button><button id="tabMgr">🔒 Manager</button></div>
   <div id="liveHead">
     <div class="bar"><i id="prog"></i></div>
     <div class="status"><span id="progTxt">0% done</span><span id="syncTxt">Not sent yet</span></div>
-    <div class="cockpit"><span class="next" id="nextTxt">⏰ Checkpoints off on this device</span><button class="flt" id="faultBtn">🛠 Fault</button><button id="cockpitBtn">▶ Cockpit</button></div>
+    <div class="cockpit"><span class="next" id="nextTxt">⏰ Flashes off on this device</span><button class="flt" id="faultBtn">🛠 Fault</button><button id="cockpitBtn">▶ Cockpit</button></div>
+    <div class="secs" id="secs"><button data-sec="open">🌅 Opening<small id="pcOpen"></small></button><button data-sec="live">☀️ Live day<small id="pcLive"></small></button><button data-sec="close">🌙 Closing<small id="pcClose"></small></button></div>
   </div>
-  <div id="setHead" class="status" hidden><span id="tplInfo"></span><span id="setSync"></span></div>
+  <div id="setHead" hidden>
+    <div class="status"><span id="tplInfo"></span><span id="setSync"></span></div>
+    <div class="secs" id="mgrNav"><button data-m="arch">📁 Archive</button><button data-m="logs">📜 Logs</button><button data-m="flash">⚡ Flashes</button><button data-m="set">⚙️ Settings</button></div>
+  </div>
 </header>
 
-<!-- ===================== LIVE ===================== -->
+<!-- ===================== CHECKLIST: OPENING / LIVE DAY / CLOSING ===================== -->
 <main id="live">
-  <div id="setupMsg" class="setup" hidden>⚙️ <b>Not connected to Google Sheets yet.</b> Everything is saved on this device only. A manager can connect it in <b>Settings</b>.</div>
-  <div id="lockedMsg" class="banner amber" hidden>🔒 This shift is FINISHED. Any change now is <b>flagged red</b> for the owners.</div>
+  <div id="setupMsg" class="setup" hidden>⚙️ <b>Not connected to Google Sheets yet.</b> Everything is saved on this device only. A manager can connect it in <b>🔒 Manager > Settings</b>.</div>
+  <div id="lockedMsg" class="banner amber" hidden>🔒 This day's report is FILED. Any change now is <b>flagged red</b> and logged. (A manager can reopen it from the Archive.)</div>
 
+  <div id="secOpen">
   <section class="card"><h2>SHIFT DETAILS</h2>
     <div class="pad">
       <div class="row2">
@@ -200,35 +216,46 @@
       </div>
     </div>
   </section>
-
-  <div id="binBanner" class="banner" hidden></div>
-
-  <section class="card cp"><h2>⏰ TODAY'S CHECKPOINTS <button class="btn" id="cpEditBtn">✏️ Edit today</button></h2>
-    <div id="cpList"></div>
-    <div id="cpEdit" hidden>
-      <div class="pad note">Change today's checkpoints only. Tomorrow goes back to the normal list (managers can change the normal list in Settings).</div>
-      <div id="cpEdRows"></div>
-      <div class="btnrow"><button class="btn" id="cpAdd">+ Checkpoint</button><button class="btn green" id="cpSave">💾 Save for today</button><button class="btn" id="cpCancel">Cancel</button><button class="btn redb" id="cpReset">Back to normal list</button></div>
-    </div>
-    <div class="pad note" id="devLine"></div>
-  </section>
-
   <section class="card open"><h2>OPENING (complete before 10:50)</h2><div id="openList"></div>
     <div class="pad note">Allergen questions: direct the customer to the individual stall.</div>
   </section>
+  <div class="savebar"><button class="btn green big" data-save="Opening">💾 Save opening</button></div>
+  </div>
 
-  <section class="card deep" id="deepCard" hidden><h2>🧽 DEEP CLEAN TODAY</h2><div id="deepList"></div></section>
-
-  <section class="card stock" id="stockCard" hidden><h2>📦 WEEKLY SUPPLIES CHECK</h2>
-    <div class="pad note">Tap OK, LOW or OUT for each item. LOW and OUT go on the "Need to order" list for the owners.</div>
-    <div id="stockList"></div>
+  <div id="secLive" hidden>
+  <div id="binBanner" class="banner" hidden></div>
+  <section class="card cp"><h2>⚡ TODAY'S FLASHES</h2>
+    <div id="cpList"></div>
+    <div class="pad note" id="devLine"></div>
   </section>
-
   <section class="card"><h2>🌡️ TOILET AND FRIDGE CHECKS</h2>
     <div class="pad note"><b>Limits:</b> Freezer -18°C or colder · Fridges 5°C or below (legal max 8°C). Scroll each dial to the reading, or tap the number. Out of range? Recheck in 15 min and tell the manager.</div>
     <div id="slots"></div>
   </section>
+  <section class="card deep" id="deepCard" hidden><h2>🧽 DEEP CLEAN TODAY</h2><div id="deepList"></div></section>
+  <section class="card stock" id="stockCard" hidden><h2>📦 WEEKLY SUPPLIES CHECK</h2>
+    <div class="pad note">Tap OK, LOW or OUT for each item. LOW and OUT go on the "Need to order" list for the owners.</div>
+    <div id="stockList"></div>
+  </section>
+  <section class="card"><h2>INCIDENTS</h2>
+    <div class="pad"><textarea id="incidents" placeholder="Refusals, accidents, breakages, complaints"></textarea>
+      <div class="note">For general notes during the day, use the 🎙 Notes tab.</div></div>
+  </section>
+  <div class="rule"><b>STAFFING RULE:</b> Always 1 staff upstairs and 1 staff downstairs. If the upstairs staff goes for a toilet or rest break, the downstairs staff moves up to cover until they are back. <span class="red">Never leave the upper floor (main floor) empty.</span></div>
+  <div class="savebar"><button class="btn green big" data-save="Live day">💾 Save live day</button></div>
+  </div>
 
+  <div id="secClose" hidden>
+  <div id="binBanner2" class="banner" hidden></div>
+  <section class="card close"><h2>CLOSING</h2>
+    <div class="pad"><div class="row2">
+      <div><label class="f">Vendors closing at (latest)</label><input type="time" id="vendorClose"></div>
+      <div><label class="f">Cleaning started at</label><input type="time" id="cleanStart"></div></div>
+      <div class="note">Enter the vendors' closing time and you get a "Start cleaning" checkpoint 60 min before.</div></div>
+    <div id="closeList"></div>
+    <div class="pad"><label class="f"><b>📝 Handover note for the next shift</b> (pops up when the next person logs in)</label>
+      <textarea id="handover" placeholder="e.g. Fridge 2 door seal loose, delivery coming at 10:00"></textarea></div>
+  </section>
   <section class="card"><h2>LAST VENDOR TO STOP SERVING</h2>
     <div class="pad">
       <div class="row2">
@@ -240,23 +267,10 @@
       <label class="f">Reason (if early)</label><input type="text" id="earlyReason">
     </div>
   </section>
-
-  <section class="card"><h2>INCIDENTS</h2>
-    <div class="pad"><textarea id="incidents" placeholder="Refusals, accidents, breakages, complaints"></textarea>
-      <div class="note">For general notes during the day, use the 🎙 Notes tab.</div></div>
-  </section>
-
-  <section class="card close"><h2>CLOSING</h2>
-    <div class="pad"><div class="row2">
-      <div><label class="f">Vendors closing at (latest)</label><input type="time" id="vendorClose"></div>
-      <div><label class="f">Cleaning started at</label><input type="time" id="cleanStart"></div></div>
-      <div class="note">Enter the vendors' closing time and you get a "Start cleaning" checkpoint 60 min before.</div></div>
-    <div id="closeList"></div>
-    <div class="pad"><label class="f"><b>📝 Handover note for the next shift</b> (pops up when the next person logs in)</label>
-      <textarea id="handover" placeholder="e.g. Fridge 2 door seal loose, delivery coming at 10:00"></textarea></div>
-  </section>
-
-  <div class="rule"><b>STAFFING RULE:</b> Always 1 staff upstairs and 1 staff downstairs. If the upstairs staff goes for a toilet or rest break, the downstairs staff moves up to cover until they are back. <span class="red">Never leave the upper floor (main floor) empty.</span></div>
+  <div class="savebar"><button class="btn green big" data-save="Closing">💾 Save</button>
+    <button class="btn dark big" id="finishBtn">📁 File final report to Drive</button></div>
+  <div class="pad note" style="text-align:center">Filing makes the PDF, saves it in Google Drive and locks the day. Everything is logged.</div>
+  </div>
 </main>
 
 <!-- ===================== NOTES ===================== -->
@@ -278,9 +292,47 @@
   </section>
 </main>
 
-<!-- ===================== SETTINGS ===================== -->
-<main id="settings" hidden>
-  <section class="card"><h2>📱 THIS DEVICE</h2>
+<!-- ===================== MANAGER (private, code 6069) ===================== -->
+<main id="mgr" hidden>
+  <section class="card" id="lockCard"><h2>🔒 MANAGER ONLY</h2>
+    <div class="pad">Enter the manager code, or log in as a manager (👤 Switch).
+      <label class="f">Manager code</label><input type="password" id="pinIn" inputmode="numeric" autocomplete="off">
+      <div class="btnrow" style="padding:10px 0 0"><button class="btn dark big" id="pinGo">Unlock</button></div></div>
+  </section>
+
+  <div id="mArch" hidden>
+  <section class="card"><h2>📁 ARCHIVE: PAST DAY REPORTS <button class="btn" id="archRefresh">↻ Refresh</button></h2>
+    <div class="pad" style="padding-bottom:0"><label class="f" style="margin-top:0">Find a day</label><input type="date" id="archFind"></div>
+    <div id="archBox"><div class="pad note">Loading…</div></div></section>
+
+  </div>
+
+  <div id="mLogs" hidden>
+  <section class="card"><h2>📜 LOGS: EVERYTHING THAT HAPPENED <button class="btn" id="logRefresh">↻ Refresh</button></h2>
+    <div class="pad" style="padding-bottom:0"><div class="row2"><div><label class="f" style="margin-top:0">Day</label><input type="date" id="logDate"></div>
+      <div><label class="f" style="margin-top:0">Search</label><input type="text" id="logFind" placeholder="name, step, temperature…"></div></div></div>
+    <div id="logBox"><div class="pad note">Loading…</div></div>
+  </section>
+  </div>
+
+  <div id="mFlash" hidden>
+  <section class="card cp"><h2>⚡ TODAY ONLY</h2>
+    <div class="pad note">Change today's flashes without changing every day. Tomorrow goes back to the normal list.</div>
+    <div id="cpEdRows"></div>
+    <div class="btnrow"><button class="btn" id="cpAdd">+ Flash</button><button class="btn green" id="cpSave">💾 Save for today</button><button class="btn redb" id="cpReset">Back to normal list</button></div>
+  </section>
+  <section class="card cp"><h2>⚡ EVERY DAY (NORMAL LIST)</h2>
+    <div class="pad note">Each flash covers the screen at its time with its name and checklist. "Switch to" moves the app to that section when the flash is done.</div>
+    <div id="edCps"></div>
+    <div class="btnrow"><button class="btn" id="addCp">+ Flash</button><button class="btn green" id="saveFlash">💾 Save (new version)</button></div>
+  </section>
+  <section class="card"><h2>🔔 FLASHES ON EACH DEVICE</h2>
+    <div class="pad"><div id="devList2" class="note">Connect the Google Sheet to see all devices.</div></div>
+  </section>
+  </div>
+
+  <div id="mSet" hidden>
+<section class="card"><h2>📱 THIS DEVICE</h2>
     <div class="pad">
       <label class="f">Device name (shown to other devices)</label><input type="text" id="devName">
       <label class="f">Screen style</label>
@@ -289,14 +341,6 @@
       <div id="devList" class="note">Connect the Google Sheet to see all devices.</div>
     </div>
   </section>
-
-  <section class="card" id="lockCard"><h2>🔒 MANAGER ONLY</h2>
-    <div class="pad">Log in as a <b>manager</b> (👤 Switch), or enter the master PIN.
-      <label class="f">Master PIN</label><input type="password" id="pinIn" inputmode="numeric">
-      <div class="btnrow" style="padding:10px 0 0"><button class="btn dark" id="pinGo">Unlock</button></div></div>
-  </section>
-
-  <div id="setBody" hidden>
     <section class="card"><h2>🔗 GOOGLE SHEET CONNECTION</h2>
       <div class="pad">
         <label class="f">Apps Script web app link (ends in /exec)</label>
@@ -326,11 +370,7 @@
       <div class="btnrow"><button class="btn" id="loadFaults">Refresh</button></div>
     </section>
 
-    <section class="card cp"><h2>⏰ NORMAL DAILY CHECKPOINTS</h2>
-      <div class="pad note">The checkpoints every day starts with. Each one covers the screen at its time with its list. Staff can still change today's list on the Checklist tab.</div>
-      <div id="edCps"></div>
-      <div class="btnrow"><button class="btn" id="addCp">+ Checkpoint</button></div>
-    </section>
+    
 
     <section class="card open"><h2>OPENING STEPS</h2>
       <div id="edOpen"></div>
@@ -360,8 +400,8 @@
       <div class="btnrow"><button class="btn" id="addStock">+ Item</button></div>
     </section>
 
-    <section class="card"><h2>🔒 MASTER PIN</h2>
-      <div class="pad"><label class="f">Backup PIN to open Settings (leave empty for none)</label><input type="text" id="pinSet" inputmode="numeric"></div>
+    <section class="card"><h2>🔒 MANAGER CODE</h2>
+      <div class="pad"><label class="f">Code that opens the 🔒 Manager area (Archive, Logs, Flashes, Settings)</label><input type="text" id="pinSet" inputmode="numeric" placeholder="6069"></div>
     </section>
 
     <section class="card"><h2>💾 SAVE / VERSIONS</h2>
@@ -371,6 +411,7 @@
       <div id="verList"><div class="pad note">Connect the Google Sheet to see versions.</div></div>
     </section>
   </div>
+
 </main>
 
 <!-- ===================== OVERLAYS ===================== -->
@@ -423,15 +464,12 @@
   <div class="btns"><button class="go" id="cpDone">✓ All done</button><button class="sn" id="cpSnooze">Snooze 5 min</button><button class="sn" id="cpLater">Close</button></div>
 </div>
 
-<div class="foot" id="liveFoot">
-  <button class="b1" id="sendBtn">Save &amp; send</button>
-  <button class="b2" id="finishBtn">Finish shift + PDF</button>
-</div>
+
 
 <script>
 /* ===================== DEFAULT TEMPLATE ===================== */
 const DEFAULT_TEMPLATE = {
-  version: 0, savedAt: "", pin: "",
+  version: 0, savedAt: "", pin: "6069",
   staff: [],   // {id, name, role:"staff"|"manager", pinHash}
   opening: [
     {t:"h", id:"oh1", text:"Staff room"},
@@ -475,11 +513,11 @@ const DEFAULT_TEMPLATE = {
     {t:"i", id:"c10", text:"Fan speed controllers OFF (2 blue panels, red switch)", photo:true},
     {t:"i", id:"c11", text:"Extractors OFF (2 white units, black switch)", photo:true},
     {t:"i", id:"c12", text:"Staff room thermostat OFF", photo:true},
-    {t:"h", id:"ch5", text:"Switch off 📷 photo of each"},
+    {t:"h", id:"ch5", text:"Switch off (📷 photo where asked)"},
     {t:"i", id:"c13", text:"Bar thermostat OFF", photo:true},
     {t:"i", id:"c14", text:"Downstairs lights OFF", photo:true},
     {t:"i", id:"c15", text:"Downstairs displays OFF", photo:true},
-    {t:"i", id:"c16", text:"Stall boilers OFF (switches at the TOP, use a stool)", photo:true},
+    {t:"i", id:"c16", text:"Stall boilers OFF (switches at the TOP, use a stool)"},
     {t:"w", id:"cw1", text:"!! MAKE SURE YOU ARE STANDING PROPERLY AND STEADY ON THE STOOL BEFORE REACHING UP !!"},
     {t:"h", id:"ch6", text:"Bins and lock up"},
     {t:"i", id:"c17", text:"All bins emptied into bin bags, bags into the big communal bins. !!CLOSE THE LIDS on the communal bins. NO rubbish left exposed (attracts rats and pests)!!"},
@@ -492,8 +530,8 @@ const DEFAULT_TEMPLATE = {
   ],
   // Major checkpoints: each one covers the screen at its time. slot = it also closes itself when that temperature slot is filled in.
   checkpoints: [
-    {id:"k1", time:"10:30", title:"Opening check", items:["Staff room switches ON","Chairs down, lights on (both floors)","Fire exits clear"]},
-    {id:"k2", time:"10:50", title:"Open the doors", items:["Automatic door ON","Doors OPEN"]},
+    {id:"k1", time:"10:30", title:"Opening check", items:["Staff room switches ON","Chairs down, lights on (both floors)","Fire exits clear"], go:"open"},
+    {id:"k2", time:"10:58", title:"OPEN: main door + flap", items:["Open the main door","Turn the flap to OPEN"], go:"live"},
     {id:"k3", time:"11:00", title:"Toilet + fridge check", items:["Toilets clean and flushing","Freezer, Fridge 1, Fridge 2 temps","Fridge doors closed"], slot:"11:00"},
     {id:"k4", time:"13:00", title:"Toilet + fridge check", items:["Toilets clean and flushing","Freezer, Fridge 1, Fridge 2 temps","Fridge doors closed"], slot:"13:00"},
     {id:"k5", time:"15:00", title:"Toilet + fridge check", items:["Toilets clean and flushing","Freezer, Fridge 1, Fridge 2 temps","Fridge doors closed"], slot:"15:00"},
@@ -538,6 +576,14 @@ async function sha(s){
 let SCRIPT_URL = lsGet("tk-script-url", "");
 try { const q = new URLSearchParams(location.search).get("connect"); if (q) { SCRIPT_URL = q; lsSet("tk-script-url", q); history.replaceState(null,"",location.pathname); } } catch(e) {}
 let TPL = Object.assign(clone(DEFAULT_TEMPLATE), lsGet("tk-template", {}) || {});
+function migrate(T){   // bring older saved templates up to date
+  (T.closing||[]).forEach(it => { if (it.id==="c16") { it.photo = false; } if (it.id==="ch5") it.text = "Switch off (📷 photo where asked)"; });
+  if (!T.mig4) { (T.checkpoints||[]).forEach(c => { if (c.id==="k2" && c.time==="10:50") Object.assign(c, {time:"10:58", title:"OPEN: main door + flap", items:["Open the main door","Turn the flap to OPEN"], go:"live"}); if (c.id==="k1" && !c.go) c.go = "open"; }); T.mig4 = true; }
+  if (!T.pin) T.pin = "6069";
+  return T;
+}
+TPL = migrate(TPL);
+const MGR_CODE = () => String(TPL.pin || "6069");
 let USER = lsGet("tk-user", null);
 let HIST = lsGet("tk-history", {rows:[], deep:{}});
 let DEVICES = lsGet("tk-devices", {});
@@ -575,6 +621,19 @@ function netStatus(){
 }
 window.addEventListener("online", () => { netStatus(); flushOutbox(); syncNow(); });
 window.addEventListener("offline", netStatus);
+
+/* ===================== LOGS (private, every event with time) ===================== */
+function logEv(event, detail){
+  const d = new Date();
+  const e = {day: S ? S.date : todayISO(), date: todayISO(), time: pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds()), who: USER ? USER.name : "-", device: DEVICE.name, event, detail: String(detail||"")};
+  const buf = lsGet("tk-logbuf", []); buf.push(e); lsSet("tk-logbuf", buf.slice(-2000));
+  const all = lsGet("tk-log-local", []); all.push(e); lsSet("tk-log-local", all.slice(-1500));
+}
+async function flushLogs(){
+  if (!SCRIPT_URL || !navigator.onLine) return;
+  const buf = lsGet("tk-logbuf", []); if (!buf.length) return;
+  try { const r = await post({action:"logs", entries: buf}); if (r.ok) { const now = lsGet("tk-logbuf", []); lsSet("tk-logbuf", now.slice(buf.length)); } } catch(e) {}
+}
 
 /* ===================== SHARED DAY STATE ===================== */
 // Every value is stored as key -> {v, t (time changed), d (device)}. iPad and iPhone merge by newest change,
@@ -630,7 +689,7 @@ function liveRows(list){
   return list.map(it => {
     if (it.t!=="bins") return it;
     const b = binInfo();
-    return b.night ? {...it, t:"i", html: '<span class="red">'+b.text+'</span><br><span class="red">!! BRAKES ON! Or bins roll onto the road, flip and spill !!</span> 📷 photo of bins out', photo:true, label:"Bins", bin:true}
+    return b.night ? {...it, t:"i", html: '<span class="red">'+b.text+'</span><br><span class="red">!! BRAKES ON! Or bins roll onto the road, flip and spill !!</span>', photo:false, label:"Bins", bin:true}
                    : {...it, t:"i", html: b.text, photo:false, label:"Bins", bin:true};
   });
 }
@@ -657,7 +716,7 @@ async function doLogin(){
   setUser({name: loginPick.name, role: loginPick.role||"staff"});
 }
 function setUser(u){
-  USER = u; lsSet("tk-user", USER); $("loginOv").hidden = true; showWho();
+  USER = u; lsSet("tk-user", USER); $("loginOv").hidden = true; showWho(); logEv("Logged in", USER.role);
   if (!g("lead")) { p("lead", USER.name); if (!g("started")) p("started", nowHM()); }
   if (!g("staff:"+USER.name)) p("staff:"+USER.name, true);
   renderLive(); checkHandover(); syncSoon();
@@ -670,6 +729,7 @@ function guard(what){
   if (!S.local.warned && !confirm("This shift is already FINISHED.\nIf you change it, the change is flagged red for the owners.\n\nContinue?")) return false;
   S.local.warned = true;
   p("e:"+uid("x"), {at: nowHM(), by: USER ? USER.name : "?", what});
+  logEv("⚠️ Changed after filing", what);
   return true;
 }
 
@@ -694,7 +754,7 @@ function wheel(cfg, slotTime){
     const v = vals[Math.max(0, Math.min(vals.length-1, i))];
     if (!needUser() || !guard(`${slotTime} ${cfg.label} temperature`)) return;
     if (String(g(key,"")) === String(v)) return;
-    p(key, v); stamp(slotTime); lastWheel = Date.now();
+    p(key, v); stamp(slotTime); lastWheel = Date.now(); logEv("Temperature", `${slotTime} ${cfg.label.replace("🧊 ","")} = ${v}°C${v > cfg.limit ? " ⚠️ OUT OF RANGE" : ""}`);
     wrap.className = "wheelwrap set" + (v > cfg.limit ? " bad" : "");
     updateSlotHead(slotTime); progress(); syncSoon();
   };
@@ -755,7 +815,7 @@ function renderSlots(){
   });
   el.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => {
     if(!needUser() || !guard(`${b.dataset.s} ${b.dataset.k}`)) return;
-    const k = `s:${b.dataset.s}:${b.dataset.k}`; p(k, !g(k)); stamp(b.dataset.s); b.classList.toggle("on", !!g(k)); updateSlotHead(b.dataset.s); progress(); syncSoon(); }));
+    const k = `s:${b.dataset.s}:${b.dataset.k}`; p(k, !g(k)); stamp(b.dataset.s); logEv(g(k) ? "Ticked" : "Unticked", `${b.dataset.s} ${b.dataset.k==="toilets" ? "Toilets OK" : "Fridge doors closed"}`); b.classList.toggle("on", !!g(k)); updateSlotHead(b.dataset.s); progress(); syncSoon(); }));
 }
 function stamp(t){ p(`s:${t}:at`, {at: nowHM(), by: USER ? USER.name : ""}); }
 function renderStock(){
@@ -765,10 +825,34 @@ function renderStock(){
     const v = g("st:"+name, "");
     const r = document.createElement("div"); r.className = "stk";
     r.innerHTML = `<div>${esc(name)}</div><div class="toggles">${["OK","LOW","OUT"].map(o => `<div class="tg ${o==="LOW"?"low":o==="OUT"?"out":""} ${v===o?"on":""}" data-v="${o}">${o}</div>`).join("")}</div>`;
-    r.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => { if(!needUser() || !guard("supplies "+name))return; p("st:"+name, b.dataset.v); renderStock(); progress(); syncSoon(); }));
+    r.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => { if(!needUser() || !guard("supplies "+name))return; p("st:"+name, b.dataset.v); logEv("Supplies", `${name}: ${b.dataset.v}`); renderStock(); progress(); syncSoon(); }));
     el.appendChild(r);
   });
 }
+/* three sections: Opening, Live day, Closing */
+let SEC = null;
+function autoSec(){
+  if (S.date !== todayISO()) return "open";
+  const nm = new Date().getHours()*60 + new Date().getMinutes();
+  const vc = g("f:vendorClose",""), closeAt = vc ? toMin(vc) - 60 : 22*60;
+  if (nm >= closeAt || g("f:cleanStart","")) return "close";
+  if (nm >= toMin("10:58") || g("cp:k2")) return "live";
+  return "open";
+}
+function showSec(s){
+  SEC = s || SEC || autoSec(); lsSet("tk-sec", {date: S.date, sec: SEC});
+  $("secOpen").hidden = SEC!=="open"; $("secLive").hidden = SEC!=="live"; $("secClose").hidden = SEC!=="close";
+  document.querySelectorAll("[data-sec]").forEach(b => b.classList.toggle("on", b.dataset.sec===SEC));
+  window.scrollTo(0,0);
+}
+function secPct(){
+  const pc = (d,n) => n ? Math.round(d/n*100)+"%" : "–";
+  const op = liveRows(TPL.opening).filter(i => i.t==="i"), cl = liveRows(TPL.closing).filter(i => i.t==="i"), dp = deepRows(), items = stockDay() ? TPL.stock.items.filter(Boolean) : [], cps = todayCps();
+  $("pcOpen").textContent = pc(op.filter(i => tick(i.id)).length, op.length);
+  $("pcLive").textContent = pc(TPL.slots.filter(t => g(`s:${t}:at`)).length + dp.filter(i => tick(i.id)).length + items.filter(n => g("st:"+n)).length + cps.filter(c => cpDone(c)).length, TPL.slots.length + dp.length + items.length + cps.length);
+  $("pcClose").textContent = pc(cl.filter(i => tick(i.id)).length, cl.length);
+}
+function toast(msg){ const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 const FIELDS = ["lastVendor","stoppedAt","earlyReason","incidents","cleanStart","vendorClose","handover"];
 function renderLive(){
   if (!S) return;
@@ -777,7 +861,7 @@ function renderLive(){
   $("lead").value = g("lead",""); $("started").value = g("started",""); $("finished").value = g("finished","");
   FIELDS.forEach(k => { if (document.activeElement !== $(k)) $(k).value = g("f:"+k, ""); });
   document.querySelectorAll("[data-yn]").forEach(b => b.classList.toggle("on", g("f:"+b.dataset.yn)===b.dataset.v));
-  const b = binInfo(); $("binBanner").hidden = !b.night; $("binBanner").innerHTML = "🗑️ TONIGHT: " + b.text.replace("BIN NIGHT: ","").toUpperCase();
+  const b = binInfo(); ["binBanner","binBanner2"].forEach(id => { $(id).hidden = !b.night; $(id).innerHTML = "🗑️ TONIGHT: " + b.text.replace("BIN NIGHT: ","").toUpperCase(); });
   renderCps();
   renderList($("openList"), liveRows(TPL.opening));
   const dr = deepRows(); $("deepCard").hidden = !dr.length; renderList($("deepList"), dr);
@@ -795,6 +879,7 @@ function progress(){
   const total = rows.length + TPL.slots.length + (stockDay() ? items.length : 0) + cps.length;
   const pc = total ? Math.round(done/total*100) : 0;
   $("prog").style.width = pc+"%"; $("progTxt").textContent = `${pc}% done (${done}/${total})`;
+  try { secPct(); } catch(e) {}
   return pc;
 }
 
@@ -802,13 +887,14 @@ function progress(){
 function toggle(id, it){
   if(!needUser() || !guard("tick: "+plain(it.label||it.text)))return;
   p("t:"+id, tick(id) ? null : {at: nowHM(), by: USER.name});
+  logEv(tick(id) ? "Ticked" : "Unticked", plain(it.label||it.text));
   renderLive(); syncSoon();
 }
 function onPhoto(e){
   const id = e.target.dataset.id, file = e.target.files[0]; if (!file || !needUser() || !guard("photo "+id)) return;
   compress(file).then(url => {
     pendingPhotos[S.date+"|"+id] = url; if (!lsSet("tk-pending-photos", pendingPhotos)) alert("Device storage is full: keep the app open until the photo uploads.");
-    p("t:"+id, {at: nowHM(), by: USER.name}); renderLive(); uploadPhoto(S.date+"|"+id); syncSoon(); });
+    p("t:"+id, {at: nowHM(), by: USER.name}); logEv("Photo taken", id); renderLive(); uploadPhoto(S.date+"|"+id); syncSoon(); });
 }
 function compress(file, max=1280, q=0.6){
   return new Promise((res, rej) => {
@@ -842,7 +928,7 @@ function record(){
   const rec = {"Sheet ID":"TK-"+S.date, "Date":S.date, "Day":dayName(S.date), "Name":g("lead",""), "Staff on shift":staffOn().join(", "),
                "Time started":g("started",""), "Time finished":g("finished",""), "Completion %":progress(), "Missed steps":missedList().join(" | "),
                "Edited after finish": ed.length ? "⚠️ YES: " + ed.map(e => `${e.at} ${e.by}: ${e.what}`).join(" | ") : "",
-               "Template version":TPL.version||0, "Last update":new Date().toLocaleString("en-GB")};
+               "Template version":TPL.version||0, "Reopened": keysWith("ro:").map(k => g(k)).map(x => `${x.at} by ${x.by}`).join(" | "), "Last update":new Date().toLocaleString("en-GB")};
   const tv = id => { const t = tick(id); return t ? `✓ ${t.at}${t.by?" "+t.by:""}` : ""; };
   const add = (prefix, rows) => { let n=0; rows.forEach(it => { if (it.t!=="i") return; n++;
       const label = it.label || plain(it.text);
@@ -876,7 +962,7 @@ async function syncNow(){
   if (syncing) { syncSoon(); return; }
   syncing = true;
   try {
-    Object.keys(pendingPhotos).forEach(uploadPhoto); flushOutbox();
+    Object.keys(pendingPhotos).forEach(uploadPhoto); flushOutbox(); flushLogs();
     const sentDirty = dirty; dirty = false;
     const r = await post({action:"state", date:S.date, kv:S.kv, device:DEVICE});
     if (r.ok) {
@@ -892,8 +978,9 @@ async function syncNow(){
 async function finishShift(){
   if (!needUser()) return;
   const missing = missedList().length;
-  if (!finished() && missing && !confirm(`${missing} items are not done. Finish anyway?`)) return;
+  if (!confirm((missing ? `${missing} items are not done.\n\n` : "") + "File the final report to Google Drive now?\nThe day will be locked (a manager can reopen it from the Archive).")) return;
   if (!finished()) p("finished", nowHM());
+  logEv("📁 Final report filed", `${progress()}% done, ${missing} missed`);
   renderLive();
   if (!SCRIPT_URL){ alert("Shift saved on this device. The PDF and owner summary need the Google Sheet connected in Settings."); return; }
   if (!navigator.onLine){ alert("No internet. Everything is saved. Tap Finish shift again when you're back online."); return; }
@@ -901,7 +988,8 @@ async function finishShift(){
   try { await flushOutbox(); await syncNow();
         const r = await post({action:"finish", record:record()});
         if (r.ok){ p("pdf", r.pdf); p("summary", r.summary||""); renderNotes(); syncSoon(); setSync("✅ PDF saved to Drive "+nowHM());
-                   if (confirm("Shift finished. PDF and owner summary saved.\nDon't forget: Crew Planner shift end.\n\nOpen the PDF now?")) window.open(r.pdf,"_blank");
+                   logEv("PDF saved to Drive", r.pdf);
+                   if (confirm("Final report filed in Google Drive.\nDon't forget: Crew Planner shift end.\n\nOpen the PDF now?")) window.open(r.pdf,"_blank");
                    USER = null; lsSet("tk-user", null); showWho(); }
         else setSync("⚠️ PDF failed: "+(r.error||"")); }
   catch(e){ setSync("⚠️ No signal: tap Finish shift again later"); }
@@ -930,7 +1018,7 @@ function addNote(){
   const text = $("noteIn").value.trim(); if (!text) return;
   if (!needUser() || !guard("note")) return;
   const n = {at: nowHM(), by: USER.name, text};
-  p("n:"+uid("n"), n); $("noteIn").value = ""; renderNotes(); syncSoon();
+  p("n:"+uid("n"), n); $("noteIn").value = ""; renderNotes(); syncSoon(); logEv("Note added", text);
   queue({action:"note", date:S.date, time:n.at, name:n.by, text});
 }
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -954,6 +1042,7 @@ function sendFault(){
   const where = $("fWhere").value.trim(), what = $("fWhat").value.trim();
   if (!where || !what || !faultUrg) { alert("Please fill in where, what's wrong and how urgent."); return; }
   queue({action:"fault", date:S.date, time:nowHM(), name:USER.name, where, what, urgency:faultUrg, photo:faultPhoto});
+  logEv("Fault reported", `${faultUrg} ${where}: ${what}`);
   p("n:"+uid("n"), {at: nowHM(), by: USER.name, text: `🛠 FAULT (${faultUrg}) ${where}: ${what}`}); renderNotes(); syncSoon();
   $("faultOv").hidden = true;
   alert(SCRIPT_URL ? "Fault sent to the manager." : "Fault saved on this device. It will send once the Google Sheet is connected.");
@@ -1003,7 +1092,8 @@ function cpEditor(box, list, onChange){
     r.innerHTML = `<div></div><div><div class="opts" style="margin-top:0"><label>⏰ <input type="time" data-f="time" value="${c.time||""}"></label></div>
       <input type="text" data-f="title" value="${esc(c.title||"")}" placeholder="Title, e.g. Toilet + fridge check" style="margin-top:6px">
       <textarea data-f="items" placeholder="One thing to check per line">${esc((c.items||[]).join("\n"))}</textarea>
-      <div class="opts"><label>Closes itself when this temperature slot is filled <select data-f="slot"><option value="">No</option>${TPL.slots.map(s => `<option ${c.slot===s?"selected":""}>${s}</option>`).join("")}</select></label></div></div>
+      <div class="opts"><label>Closes itself when this temperature slot is filled <select data-f="slot"><option value="">No</option>${TPL.slots.map(s => `<option ${c.slot===s?"selected":""}>${s}</option>`).join("")}</select></label>
+      <label>Switch to <select data-f="go"><option value="">Stay</option>${[["open","🌅 Opening"],["live","☀️ Live day"],["close","🌙 Closing"]].map(([v,l]) => `<option value="${v}" ${c.go===v?"selected":""}>${l}</option>`).join("")}</select></label></div></div>
       <button class="x">✕</button>`;
     r.querySelectorAll("[data-f]").forEach(inp => inp.addEventListener("input", () => {
       c[inp.dataset.f] = inp.dataset.f==="items" ? inp.value.split("\n").map(s => s.trim()).filter(Boolean) : inp.value; if (onChange) onChange(); }));
@@ -1011,8 +1101,7 @@ function cpEditor(box, list, onChange){
     box.appendChild(r);
   });
 }
-function openCpEdit(){ if (!needUser()) return; CPD = clone(g("cps", null) || TPL.checkpoints); $("cpEdit").hidden = false; $("cpEditBtn").hidden = true; cpEditor($("cpEdRows"), CPD); }
-function closeCpEdit(){ CPD = null; $("cpEdit").hidden = true; $("cpEditBtn").hidden = false; }
+function openCpEdit(){ CPD = clone(g("cps", null) || TPL.checkpoints); cpEditor($("cpEdRows"), CPD); }
 
 /* full-screen checkpoint */
 let cpCurrent = null, chimeTimer = null;
@@ -1028,7 +1117,7 @@ function showCp(c, alerting){
   $("cpScreen").hidden = false; $("cpScreen").classList.toggle("pulse", !!alerting);
   $("cpSnooze").hidden = !alerting;
   clearInterval(chimeTimer);
-  if (alerting) { chime(); chimeTimer = setInterval(chime, 30000); }
+  if (alerting) { chime(); chimeTimer = setInterval(chime, 30000); logEv("Flash shown", `${c.time} ${c.title}`); }
 }
 function hideCp(){ $("cpScreen").hidden = true; clearInterval(chimeTimer); cpCurrent = null; }
 let audioCtx = null;
@@ -1044,20 +1133,26 @@ const alertsOn = () => { const d = DEVICES[DEVICE.id]; return d ? d.alerts !== f
 function renderDevLine(){
   const list = Object.values(DEVICES).filter(d => d.name);
   const mine = alertsOn();
-  $("devLine").innerHTML = `🔔 Checkpoint alerts on this ${esc(DEVICE.name)}: <b>${mine?"ON":"OFF"}</b>` +
+  $("devLine").innerHTML = `⚡ Flashes on this ${esc(DEVICE.name)}: <b>${mine?"ON":"OFF"}</b>` +
     (list.length > 1 ? " · " + list.filter(d => d.id!==DEVICE.id).map(d => `${esc(d.name)}: <b>${d.alerts!==false?"ON":"OFF"}</b>`).join(" · ") : "") + " · change in ⚙️ Settings";
 }
 function renderDevices(){
   renderDevLine();
   const list = Object.values(DEVICES).filter(d => d.name);
-  if (!list.length) { $("devList").innerHTML = `<div class="toggles"><div class="tg ${alertsOn()?"on":""}" id="localOn">🔔 Alerts ON here</div><div class="tg off ${!alertsOn()?"on":""}" id="localOff">🔕 OFF here</div></div>`;
-    $("localOn").onclick = () => { lsSet("tk-alerts-local", true); renderDevices(); }; $("localOff").onclick = () => { lsSet("tk-alerts-local", false); renderDevices(); }; return; }
-  $("devList").innerHTML = list.sort((a,b) => (b.id===DEVICE.id) - (a.id===DEVICE.id)).map(d => `<div class="stk"><div><b>${esc(d.name)}</b>${d.id===DEVICE.id?" (this device)":""}<div class="note">last seen ${esc(d.seen||"")}</div></div>
-    <div class="toggles"><div class="tg ${d.alerts!==false?"on":""}" data-dev="${d.id}" data-a="1">🔔 ON</div><div class="tg off ${d.alerts===false?"on":""}" data-dev="${d.id}" data-a="0">🔕 OFF</div></div></div>`).join("");
-  $("devList").querySelectorAll("[data-dev]").forEach(b => b.addEventListener("click", async () => {
-    const on = b.dataset.a==="1"; DEVICES[b.dataset.dev].alerts = on; lsSet("tk-devices", DEVICES); renderDevices();
-    try { const r = await post({action:"device", id:b.dataset.dev, alerts:on}); if (r.ok && r.devices) { DEVICES = r.devices; lsSet("tk-devices", DEVICES); renderDevices(); } } catch(e) {}
-  }));
+  ["devList","devList2"].forEach(cid => {
+    const box = $(cid); if (!box) return;
+    if (!list.length) {
+      box.innerHTML = `<div class="toggles"><div class="tg ${alertsOn()?"on":""}" data-local="1">🔔 Flashes ON here</div><div class="tg off ${!alertsOn()?"on":""}" data-local="0">🔕 OFF here</div></div>`;
+      box.querySelectorAll("[data-local]").forEach(b => b.onclick = () => { lsSet("tk-alerts-local", b.dataset.local==="1"); logEv("Device flashes " + (b.dataset.local==="1" ? "ON" : "OFF"), DEVICE.name); renderDevices(); });
+      return;
+    }
+    box.innerHTML = list.slice().sort((a,b) => (b.id===DEVICE.id) - (a.id===DEVICE.id)).map(d => `<div class="stk"><div><b>${esc(d.name)}</b>${d.id===DEVICE.id?" (this device)":""}<div class="note">last seen ${esc(d.seen||"")}</div></div>
+      <div class="toggles"><div class="tg ${d.alerts!==false?"on":""}" data-dev="${d.id}" data-a="1">🔔 ON</div><div class="tg off ${d.alerts===false?"on":""}" data-dev="${d.id}" data-a="0">🔕 OFF</div></div></div>`).join("");
+    box.querySelectorAll("[data-dev]").forEach(b => b.addEventListener("click", async () => {
+      const on = b.dataset.a==="1"; DEVICES[b.dataset.dev].alerts = on; logEv("Device flashes " + (on ? "ON" : "OFF"), DEVICES[b.dataset.dev].name); lsSet("tk-devices", DEVICES); renderDevices();
+      try { const r = await post({action:"device", id:b.dataset.dev, alerts:on}); if (r.ok && r.devices) { DEVICES = r.devices; lsSet("tk-devices", DEVICES); renderDevices(); } } catch(e) {}
+    }));
+  });
 }
 /* cockpit board: the whole day on one screen */
 let cockpitOn = false;
@@ -1081,17 +1176,75 @@ function tick2(){
   const isToday = S.date===todayISO() && !finished();
   const due = isToday ? list.find(c => !cpDone(c) && nm >= toMin(c.time) && nm < toMin(c.time)+120 && !(S.local.snooze[c.id] && Date.now() < S.local.snooze[c.id])) : null;
   const next = isToday ? list.find(c => !cpDone(c) && toMin(c.time) > nm) : null;
-  $("nextTxt").textContent = !alertsOn() ? `🔕 Alerts off on this ${DEVICE.name}` + (next ? ` · next ${next.time} ${next.title}` : "")
+  $("nextTxt").textContent = !alertsOn() ? `🔕 Flashes off on this ${DEVICE.name}` + (next ? ` · next ${next.time} ${next.title}` : "")
     : due ? `🔴 NOW: ${due.time} ${due.title}` : next ? `⏰ Next: ${next.time} ${next.title}` : "✅ No more checkpoints today";
   renderBoard();
   if (cpCurrent && cpDone(cpCurrent) && !$("cpScreen").hidden) hideCp();
-  if (due && alertsOn() && $("cpScreen").hidden && $("settings").hidden) showCp(due, true);
+  if (due && alertsOn() && $("cpScreen").hidden && $("mgr").hidden) showCp(due, true);
 }
 function cpFinish(){
   const c = cpCurrent; if (!c) return;
   if (!needUser()) return;
-  if (c.slot && !g(`s:${c.slot}:at`)) { hideCp(); $("board").hidden = true; showView("live"); const el = $("slot-"+c.slot.replace(":","")); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); S.local.snooze[c.id] = Date.now()+10*60000; persist(); return; }
-  p("cp:"+c.id, {at: nowHM(), by: USER.name}); hideCp(); renderLive(); syncSoon();
+  if (c.slot && !g(`s:${c.slot}:at`)) { logEv("Flash opened temperatures", `${c.time} ${c.title}`); hideCp(); $("board").hidden = true; showView("live"); showSec("live"); const el = $("slot-"+c.slot.replace(":","")); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); S.local.snooze[c.id] = Date.now()+10*60000; persist(); return; }
+  p("cp:"+c.id, {at: nowHM(), by: USER.name}); logEv("Flash done", `${c.time} ${c.title}`); hideCp(); renderLive(); syncSoon();
+  if (c.go) { showView("live"); showSec(c.go); }
+}
+
+
+/* ===================== ARCHIVE (daily PDFs saved in Google Drive) ===================== */
+let ARCH = null;
+async function loadArchive(force){
+  const box = $("archBox");
+  if (!SCRIPT_URL) { box.innerHTML = `<div class="pad note">Connect the Google Sheet first.</div>`; return; }
+  if (ARCH && !force) return renderArchive();
+  box.innerHTML = `<div class="pad note">⏳ Loading from Google Drive…</div>`;
+  try { const r = await get({action:"archive"}); if (!r.ok) throw new Error(r.error||"error"); ARCH = r; renderArchive(); }
+  catch(e) { box.innerHTML = `<div class="pad note">⚠️ Could not load the archive (${esc(e.message)}). Check the internet, then tap Refresh.</div>`; }
+}
+function renderArchive(){
+  const q = ($("archFind").value || "").trim();
+  const box = $("archBox"), A = ARCH;
+  const total = A.months.reduce((n,m) => n + m.files.length, 0);
+  let html = `<div class="pad" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn dark" href="${esc(A.rootUrl)}" target="_blank">📁 Daily PDFs folder</a><a class="btn" href="${esc(A.reportsUrl)}" target="_blank">📁 Monthly reports</a><a class="btn" href="${esc(A.photosUrl)}" target="_blank">📁 Photos</a></div>`;
+  if (A.reports.length && !q) html += `<div class="pad" style="padding-top:0"><b>📊 Monthly food safety reports</b>${A.reports.map(r => `<div class="arow"><a href="${esc(r.url)}" target="_blank">📄 ${esc(r.name)}</a></div>`).join("")}</div>`;
+  let shown = 0;
+  A.months.forEach(m => {
+    const files = m.files.filter(f => !q || f.date === q || f.name.toLowerCase().includes(q.toLowerCase()));
+    if (!files.length) return; shown += files.length;
+    html += `<details class="amonth" ${shown === files.length ? "open" : ""}><summary>📅 ${esc(m.month)} <span class="muted">(${files.length} day${files.length===1?"":"s"})</span> <a href="${esc(m.url)}" target="_blank" onclick="event.stopPropagation()">open folder</a></summary>` +
+      files.map(f => `<div class="arow"><a href="${esc(f.url)}" target="_blank">📄 ${f.date ? esc(parseISO(f.date).toLocaleDateString("en-GB",{weekday:"long", day:"numeric", month:"long", year:"numeric"})) : esc(f.name)}</a>${f.date ? `<button class="btn" data-reopen="${f.date}">✏️ Reopen</button>` : ""}</div>`).join("") + `</details>`;
+  });
+  if (!shown) html += `<div class="pad note">${total ? "No report for that date. Days only appear here after Finish shift + PDF was tapped." : "No daily PDFs yet. They appear here after the first Finish shift + PDF."}</div>`;
+  box.innerHTML = html;
+  box.querySelectorAll("[data-reopen]").forEach(b => b.addEventListener("click", () => reopenDay(b.dataset.reopen)));
+}
+/* reopen a filed day to fix it: logged, then file the report again (the PDF is replaced) */
+async function reopenDay(date){
+  if (!confirm(`Reopen ${date} to edit it?\n\nThe reopening and every change are written to the Logs. When you're done, tap 📁 File final report again: the PDF in Drive is replaced.`)) return;
+  if (!$("mgr").hidden && !leaveSettings()) return;
+  lockMgr(); load(date); await syncNow();
+  p("finished", null); p("ro:"+uid("r"), {at: nowHM()+" "+todayISO(), by: USER ? USER.name : "Manager"});
+  logEv("✏️ Report reopened", date);
+  $("date").value = date; showView("live"); renderLive(); showSec("close"); syncSoon();
+  toast("✏️ " + date + " reopened for editing");
+}
+/* ===================== LOGS VIEW ===================== */
+let LOGS = [];
+async function loadLogs(){
+  const day = $("logDate").value || S.date;
+  const local = lsGet("tk-log-local", []).filter(e => e.day===day || e.date===day);
+  $("logBox").innerHTML = `<div class="pad note">⏳ Loading…</div>`;
+  let server = [];
+  if (SCRIPT_URL && navigator.onLine) { try { const r = await get({action:"logs", date:day}); if (r.ok) server = r.logs; } catch(e) {} }
+  const seen = {}; LOGS = [...server, ...local].filter(e => { const k = [e.date,e.time,e.who,e.event,e.detail].join("|"); if (seen[k]) return false; seen[k] = 1; return true; })
+    .sort((a,b) => (a.date+a.time) < (b.date+b.time) ? 1 : -1);
+  renderLogs();
+}
+function renderLogs(){
+  const q = ($("logFind").value||"").toLowerCase();
+  const list = LOGS.filter(e => !q || [e.who,e.event,e.detail,e.device].join(" ").toLowerCase().includes(q));
+  $("logBox").innerHTML = list.length ? list.map(e => `<div class="lg"><div class="tm">${esc(e.time)}</div><div><span class="ev">${esc(e.event)}</span> <span class="dt">${esc(e.detail)}</span><div class="note">${esc(e.who)} · ${esc(e.device)}${e.day && e.day!==e.date ? " · for "+esc(e.day) : ""}</div></div></div>`).join("")
+    : `<div class="pad note">No events for this day.</div>`;
 }
 
 /* ===================== SETTINGS ===================== */
@@ -1153,33 +1306,44 @@ function previewDeep(){
   $("deepPreview").innerHTML = out.length ? out.join("<br>") : "Nothing planned in the next 14 days.";
 }
 function showView(v){
-  ["live","notesView","settings"].forEach(x => $(x).hidden = x!==v);
-  $("liveHead").hidden = v==="settings"; $("setHead").hidden = v!=="settings"; $("liveFoot").hidden = v!=="live";
-  $("tabLive").classList.toggle("on", v==="live"); $("tabNotes").classList.toggle("on", v==="notesView"); $("tabSet").classList.toggle("on", v==="settings");
+  ["live","notesView","mgr"].forEach(x => $(x).hidden = x!==v);
+  $("liveHead").hidden = v==="mgr"; $("setHead").hidden = v!=="mgr";
+  $("tabLive").classList.toggle("on", v==="live"); $("tabNotes").classList.toggle("on", v==="notesView"); $("tabMgr").classList.toggle("on", v==="mgr");
   window.scrollTo(0,0);
 }
 function leaveSettings(){
   if (DRAFT && JSON.stringify(DRAFT)!==JSON.stringify(TPL) && !confirm("You have unsaved changes in Settings. Leave without saving?")) return false;
   DRAFT = null; return true;
 }
-function openSettings(){
-  showView("settings");
-  $("devName").value = DEVICE.name; applyLayout(); renderDevices();
-  const managers = TPL.staff.some(s => s.role==="manager");
-  unlocked = unlocked || (USER && USER.role==="manager") || (!TPL.pin && !managers);
-  $("lockCard").hidden = unlocked; $("setBody").hidden = !unlocked;
-  if (unlocked) { DRAFT = DRAFT || clone(TPL); $("urlIn").value = SCRIPT_URL; $("monthIn").value = todayISO().slice(0,7); renderEditor(); loadVersions(); loadFaults(); loadHistory(); }
+let MPANEL = "arch";
+function openMgr(){
+  showView("mgr");
+  unlocked = unlocked || (USER && USER.role==="manager");
+  $("lockCard").hidden = unlocked; $("mgrNav").hidden = !unlocked;
+  ["mArch","mLogs","mFlash","mSet"].forEach(x => $(x).hidden = true);
+  if (unlocked) { DRAFT = DRAFT || clone(TPL); showMgr(MPANEL); }
+  else setTimeout(() => $("pinIn").focus(), 100);
 }
-function openLive(){ if (!$("settings").hidden && !leaveSettings()) return; unlocked = false; showView("live"); renderLive(); }
-function openNotes(){ if (!$("settings").hidden && !leaveSettings()) return; unlocked = false; showView("notesView"); renderNotes(); }
+function showMgr(m){
+  MPANEL = m;
+  ({arch:"mArch", logs:"mLogs", flash:"mFlash", set:"mSet"}); ["arch","logs","flash","set"].forEach(x => $({arch:"mArch",logs:"mLogs",flash:"mFlash",set:"mSet"}[x]).hidden = x!==m);
+  document.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on", b.dataset.m===m));
+  if (m==="arch") loadArchive(false);
+  if (m==="logs") { if (!$("logDate").value) $("logDate").value = S.date; loadLogs(); }
+  if (m==="flash") { renderEditor(); openCpEdit(); renderDevices(); }
+  if (m==="set") { $("devName").value = DEVICE.name; applyLayout(); renderDevices(); $("urlIn").value = SCRIPT_URL; $("monthIn").value = todayISO().slice(0,7); renderEditor(); loadVersions(); loadFaults(); loadHistory(); }
+  window.scrollTo(0,0);
+}
+function lockMgr(){ unlocked = false; DRAFT = null; }
+function openLive(){ if (!$("mgr").hidden && !leaveSettings()) return; lockMgr(); showView("live"); renderLive(); showSec(SEC); }
+function openNotes(){ if (!$("mgr").hidden && !leaveSettings()) return; lockMgr(); showView("notesView"); renderNotes(); }
 async function saveTemplate(){
-  if (!DRAFT.staff.some(s => s.role==="manager") && !$("pinSet").value.trim() && DRAFT.staff.length && !confirm("No manager and no master PIN: anyone can open Settings. Save anyway?")) return;
-  DRAFT.pin = $("pinSet").value.trim(); DRAFT.stock.day = Number($("stockDay").value);
+  DRAFT.pin = $("pinSet").value.trim() || "6069"; DRAFT.stock.day = Number($("stockDay").value);
   DRAFT.slots = DRAFT.slots.filter(Boolean); DRAFT.stock.items = DRAFT.stock.items.filter(Boolean); DRAFT.staff = DRAFT.staff.filter(s => s.name);
   DRAFT.checkpoints = DRAFT.checkpoints.filter(c => c.time && c.title).map(c => ({...c, id: c.id || uid("k")}));
   DRAFT.staff.forEach(s => s.id = s.id || uid("p"));
   DRAFT.version = (TPL.version||0) + 1; DRAFT.savedAt = new Date().toLocaleString("en-GB");
-  TPL = clone(DRAFT); lsSet("tk-template", TPL); $("setSync").textContent = "💾 Saved on device"; renderEditor();
+  TPL = clone(DRAFT); lsSet("tk-template", TPL); $("setSync").textContent = "💾 Saved on device"; renderEditor(); logEv("Settings saved", "template v" + TPL.version);
   if (!SCRIPT_URL){ alert(`Saved as version ${TPL.version} on this device.\nConnect the Google Sheet to share it with the other devices.`); return; }
   $("setSync").textContent = "⏳ Saving to Drive…";
   try { const r = await post({action:"template", template:TPL});
@@ -1208,12 +1372,12 @@ async function loadFaults(){
 }
 async function loadHistory(){
   if (!SCRIPT_URL || !navigator.onLine) return;
-  try { const r = await get({action:"history"}); if (r.ok){ HIST = {rows:r.rows, deep:r.deep}; lsSet("tk-history", HIST); if (DRAFT && !$("settings").hidden) renderEditor(); else if (S) renderLive(); } } catch(e) {}
+  try { const r = await get({action:"history"}); if (r.ok){ HIST = {rows:r.rows, deep:r.deep}; lsSet("tk-history", HIST); if (DRAFT && !$("mgr").hidden) renderEditor(); else if (S) renderLive(); } } catch(e) {}
 }
 async function pullLatestTemplate(){
   if (!SCRIPT_URL || !navigator.onLine) return;
   try { const r = await get({action:"template"});
-        if (r.ok && r.template && (r.template.version||0) > (TPL.version||0)) { TPL = Object.assign(clone(DEFAULT_TEMPLATE), r.template); lsSet("tk-template", TPL); if ($("settings").hidden) renderLive(); } }
+        if (r.ok && r.template && (r.template.version||0) > (TPL.version||0)) { TPL = migrate(Object.assign(clone(DEFAULT_TEMPLATE), r.template)); lsSet("tk-template", TPL); if ($("mgr").hidden) renderLive(); } }
   catch(e){}
 }
 async function saveUrl(){
@@ -1235,23 +1399,24 @@ async function report(action, extra){
 }
 
 /* ===================== WIRE UP ===================== */
-function init(date){ load(date); renderLive(); syncSoon(); }
+function init(date){ load(date); const s = lsGet("tk-sec", null); SEC = s && s.date===date ? s.sec : autoSec(); renderLive(); showSec(SEC); syncSoon(); }
 $("date").addEventListener("change", e => init(e.target.value || todayISO()));
+FIELDS.concat(["started"]).forEach(k => $(k).addEventListener("change", e => logEv("Changed", `${k} = ${e.target.value}`)));
 $("started").addEventListener("input", e => { if (!needUser() || !guard("start time")) { e.target.value = g("started",""); return; } p("started", e.target.value); syncSoon(); });
 FIELDS.forEach(k => $(k).addEventListener("input", e => { if (!needUser() || !guard("changed "+k)) { e.target.value = g("f:"+k,""); return; } p("f:"+k, e.target.value); syncSoon(); if (k==="vendorClose"||k==="cleanStart") renderCps(); }));
-document.querySelectorAll("[data-yn]").forEach(b => b.addEventListener("click", () => { if (!needUser() || !guard("closed early")) return; p("f:"+b.dataset.yn, b.dataset.v); renderLive(); syncSoon(); }));
-$("sendBtn").addEventListener("click", syncNow);
+document.querySelectorAll("[data-yn]").forEach(b => b.addEventListener("click", () => { if (!needUser() || !guard("closed early")) return; p("f:"+b.dataset.yn, b.dataset.v); logEv("Closed early?", b.dataset.v); renderLive(); syncSoon(); }));
+document.querySelectorAll("[data-sec]").forEach(b => b.addEventListener("click", () => showSec(b.dataset.sec)));
+document.querySelectorAll("[data-save]").forEach(b => b.addEventListener("click", async () => { if (!needUser()) return; logEv("💾 Saved", b.dataset.save); await syncNow(); toast(SCRIPT_URL ? "💾 Saved and sent" : "💾 Saved on this device"); }));
 $("finishBtn").addEventListener("click", finishShift);
 $("cockpitBtn").addEventListener("click", openBoard);
 $("boardClose").addEventListener("click", () => $("board").hidden = true);
 $("cpDone").addEventListener("click", cpFinish);
-$("cpSnooze").addEventListener("click", () => { if (cpCurrent) { S.local.snooze[cpCurrent.id] = Date.now()+5*60000; persist(); } hideCp(); tick2(); });
+$("cpSnooze").addEventListener("click", () => { if (cpCurrent) { S.local.snooze[cpCurrent.id] = Date.now()+5*60000; persist(); logEv("Flash snoozed", `${cpCurrent.time} ${cpCurrent.title}`); } hideCp(); tick2(); });
 $("cpLater").addEventListener("click", () => { if (cpCurrent && !$("cpSnooze").hidden) { S.local.snooze[cpCurrent.id] = Date.now()+5*60000; persist(); } hideCp(); });
-$("cpEditBtn").addEventListener("click", openCpEdit);
 $("cpAdd").addEventListener("click", () => { CPD.push({id:uid("k"), time:"12:00", title:"", items:[]}); cpEditor($("cpEdRows"), CPD); });
-$("cpCancel").addEventListener("click", closeCpEdit);
-$("cpSave").addEventListener("click", () => { if (!guard("today's checkpoints")) return; p("cps", CPD.filter(c => c.time && c.title)); closeCpEdit(); renderLive(); syncSoon(); });
-$("cpReset").addEventListener("click", () => { if (!confirm("Go back to the normal checkpoint list for today?")) return; p("cps", null); closeCpEdit(); renderLive(); syncSoon(); });
+$("cpSave").addEventListener("click", () => { p("cps", CPD.filter(c => c.time && c.title)); logEv("Today's flashes changed", CPD.map(c => c.time+" "+c.title).join(", ")); renderLive(); syncSoon(); toast("⚡ Saved for today"); });
+$("cpReset").addEventListener("click", () => { if (!confirm("Go back to the normal flash list for today?")) return; p("cps", null); logEv("Today's flashes reset", "normal list"); openCpEdit(); renderLive(); syncSoon(); });
+$("saveFlash").addEventListener("click", saveTemplate);
 $("faultBtn").addEventListener("click", openFault);
 $("fCancel").addEventListener("click", () => $("faultOv").hidden = true);
 $("fSend").addEventListener("click", sendFault);
@@ -1259,12 +1424,19 @@ document.querySelectorAll("[data-u]").forEach(b => b.addEventListener("click", (
 $("fPhoto").addEventListener("change", e => { const f=e.target.files[0]; if (f) compress(f, 1024, 0.55).then(u => { faultPhoto=u; $("fPrev").src=u; $("fPrev").hidden=false; }); });
 $("tabLive").addEventListener("click", openLive);
 $("tabNotes").addEventListener("click", openNotes);
-$("tabSet").addEventListener("click", openSettings);
+$("tabMgr").addEventListener("click", openMgr);
+document.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => showMgr(b.dataset.m)));
+$("logRefresh").addEventListener("click", loadLogs);
+$("logDate").addEventListener("change", loadLogs);
+$("logFind").addEventListener("input", renderLogs);
+$("archRefresh").addEventListener("click", () => loadArchive(true));
+$("archFind").addEventListener("input", () => { if (ARCH) renderArchive(); });
 $("switchBtn").addEventListener("click", openLogin);
 $("loginGo").addEventListener("click", doLogin);
 $("loginPin").addEventListener("keydown", e => { if (e.key==="Enter") doLogin(); });
 $("loginFreeGo").addEventListener("click", () => { const n=$("loginName").value.trim(); if (n) setUser({name:n, role:"staff"}); });
-$("pinGo").addEventListener("click", () => { if (TPL.pin && $("pinIn").value.trim()===String(TPL.pin)) { unlocked=true; $("pinIn").value=""; openSettings(); } else alert("Wrong PIN"); });
+$("pinGo").addEventListener("click", () => { if ($("pinIn").value.trim()===MGR_CODE()) { unlocked=true; $("pinIn").value=""; logEv("Manager area opened", "code"); openMgr(); } else { logEv("⚠️ Wrong manager code", ""); alert("Wrong code"); } });
+$("pinIn").addEventListener("keydown", e => { if (e.key==="Enter") $("pinGo").click(); });
 $("recBtn").addEventListener("click", toggleRec);
 $("addNoteBtn").addEventListener("click", addNote);
 $("devName").addEventListener("change", e => { DEVICE.name = e.target.value.trim() || DEVICE.name; lsSet("tk-device", DEVICE); showWho(); syncNow(); });
@@ -1289,6 +1461,7 @@ $("loadFaults").addEventListener("click", loadFaults);
 $("loadHist").addEventListener("click", loadHistory);
 $("dashBtn").addEventListener("click", () => report("dashboard", {}));
 $("dashOpen").addEventListener("click", () => window.open("dashboard.html", "_blank"));
+$("lockNow") && $("lockNow").addEventListener("click", () => { lockMgr(); openMgr(); });
 $("monthBtn").addEventListener("click", () => report("monthly", {month: $("monthIn").value}));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState==="visible") { if (cockpitOn) keepAwake(); if (S && S.date!==todayISO() && $("date").value===S.date && new Date().getHours() >= 6) init(todayISO()); tick2(); syncNow(); } });
 // first tap anywhere unlocks sound for checkpoint chimes (browsers only allow sound after a tap)
