@@ -135,7 +135,7 @@
   <section data-view="backup" hidden>
     <div class="card"><h2>💾 Backup</h2><div class="pad">
       <p>The Google Sheet is the backup. Download a copy any time and keep it safe.</p>
-      <div class="row"><a class="btn dark" id="dlBtn" target="_blank">⬇️ Download backup (.xlsx)</a><a class="btn" id="sheetBtn" target="_blank">Open Google Sheet</a></div>
+      <div class="row"><a class="btn dark" id="dlBtn" target="_blank">⬇️ Download backup (.xlsx)</a><a class="btn" id="sheetBtn" target="_blank">Open Google Sheet</a><a class="btn green" id="folderBtn" target="_blank" hidden>📁 Open everything (one folder)</a></div>
       <p class="small muted">The download needs a Google account that can open the Sheet.</p>
     </div></div>
     <div class="card red"><h2>♻️ Restore from a backup</h2><div class="pad">
@@ -247,7 +247,7 @@ function render(){
   if (!D) return;
   $("connect").hidden = true;
   renderOverview(); renderTemps(); renderShifts(); renderClean(); renderSup(); renderFaults();
-  $("dlBtn").href = D.backupUrl; $("sheetBtn").href = D.sheetUrl;
+  $("dlBtn").href = D.backupUrl; $("sheetBtn").href = D.sheetUrl; if (D.folderUrl) { $("folderBtn").href = D.folderUrl; $("folderBtn").hidden = false; }
 }
 function renderOverview(){
   const rows = ROWS(), today = rows.find(r => r.Date === todayISO());
@@ -444,7 +444,7 @@ function renderArchive(){
   const q = ($("archFind").value || "").trim();
   const box = $("archBox"), A = ARCH;
   const total = A.months.reduce((n,m) => n + m.files.length, 0);
-  let html = `<div class="pad" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn dark" href="${esc(A.rootUrl)}" target="_blank">📁 Daily PDFs folder</a><a class="btn" href="${esc(A.reportsUrl)}" target="_blank">📁 Monthly reports</a><a class="btn" href="${esc(A.photosUrl)}" target="_blank">📁 Photos</a></div>`;
+  let html = `<div class="pad" style="display:flex;gap:8px;flex-wrap:wrap">${A.allUrl ? `<a class="btn green" href="${esc(A.allUrl)}" target="_blank">📁 Open everything (one folder)</a>` : ""}<a class="btn dark" href="${esc(A.rootUrl)}" target="_blank">📁 Daily PDFs</a><a class="btn" href="${esc(A.reportsUrl)}" target="_blank">📁 Monthly reports</a><a class="btn" href="${esc(A.photosUrl)}" target="_blank">📁 Photos</a></div>`;
   if (A.reports.length && !q) html += `<div class="pad" style="padding-top:0"><b>📊 Monthly food safety reports</b>${A.reports.map(r => `<div class="arow"><a href="${esc(r.url)}" target="_blank">📄 ${esc(r.name)}</a></div>`).join("")}</div>`;
   let shown = 0;
   A.months.forEach(m => {
