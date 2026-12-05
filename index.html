@@ -738,12 +738,31 @@ function setUser(u){
 function needUser(){ if (USER) return true; openLogin(); return false; }
 
 /* ===================== EDIT-AFTER-FINISH FLAG ===================== */
+/* Every edit or deletion needs a reason. It goes to the Logs and the owners' Edit log. */
+let LAST_REASON = null;
+function askReason(kind, what, was, now){
+  if (LAST_REASON) { const r = LAST_REASON.r; logEditEv(kind, what, was, now, r); return r; }   // same tap already gave a reason (filed report)
+  const head = kind==="Delete" ? "🗑️ DELETING" : kind==="After filing" ? "⚠️ CHANGING A FILED REPORT" : "✏️ EDITING";
+  let r = "";
+  while (!r) {
+    r = prompt(`${head}: ${what}` + (was!==undefined ? `\nWas: ${was}   Now: ${now}` : "") + `\n\nWhy? (required, the owners will see this)`, "");
+    if (r === null) { toast("Not changed: a reason is needed"); return null; }
+    r = r.trim();
+  }
+  LAST_REASON = {r}; setTimeout(() => LAST_REASON = null, 0);      // only reused within this one tap
+  logEditEv(kind, what, was, now, r);
+  return r;
+}
+function logEditEv(kind, what, was, now, r){
+  const ev = kind==="Delete" ? "🗑️ Deleted" : kind==="After filing" ? "⚠️ Changed after filing" : kind==="Reopen" ? "✏️ Report reopened" : "✏️ Edited";
+  logEv(ev, `${what}` + (was!==undefined ? ` | was: ${was} | now: ${now}` : "") + ` | Reason: ${r}`);
+  p("ed:"+uid("x"), {at: nowHM(), by: USER ? USER.name : "?", kind: ev, what, was: was===undefined ? "" : String(was), now: now===undefined ? "" : String(now), reason: r});
+}
 function guard(what){
   if (!finished()) return true;
-  if (!S.local.warned && !confirm("This shift is already FINISHED.\nIf you change it, the change is flagged red for the owners.\n\nContinue?")) return false;
-  S.local.warned = true;
-  p("e:"+uid("x"), {at: nowHM(), by: USER ? USER.name : "?", what});
-  logEv("⚠️ Changed after filing", what);
+  const r = askReason("After filing", what);
+  if (r === null) return false;
+  p("e:"+uid("x"), {at: nowHM(), by: USER ? USER.name : "?", what: what + " (reason: " + r + ")"});
   return true;
 }
 
@@ -769,7 +788,9 @@ function wheel(cfg, slotTime){
   const pick = i => {
     const v = vals[Math.max(0, Math.min(vals.length-1, i))];
     if (!needUser() || !guard(`${slotTime} ${cfg.label} temperature`)) return;
-    if (String(g(key,"")) === String(v)) return;
+    const old = g(key,"");
+    if (String(old) === String(v)) return;
+    if (old !== "" && old !== null && askReason("Edit", `${slotTime} ${cfg.label.replace("🧊 ","")} temperature`, old+"°C", v+"°C") === null) { renderSlots(); return; }
     p(key, v); stamp(slotTime); lastWheel = Date.now(); logEv("Temperature", `${slotTime} ${cfg.label.replace("🧊 ","")} = ${v}°C${v > cfg.limit ? " ⚠️ OUT OF RANGE" : ""}`);
     wrap.className = "wheelwrap set" + (v > cfg.limit ? " bad" : "");
     updateSlotHead(slotTime); progress(); syncSoon();
@@ -831,7 +852,9 @@ function renderSlots(){
   });
   el.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => {
     if(!needUser() || !guard(`${b.dataset.s} ${b.dataset.k}`)) return;
-    const k = `s:${b.dataset.s}:${b.dataset.k}`; p(k, !g(k)); stamp(b.dataset.s); logEv(g(k) ? "Ticked" : "Unticked", `${b.dataset.s} ${b.dataset.k==="toilets" ? "Toilets OK" : "Fridge doors closed"}`); b.classList.toggle("on", !!g(k)); updateSlotHead(b.dataset.s); progress(); syncSoon(); }));
+    const k = `s:${b.dataset.s}:${b.dataset.k}`;
+    if (g(k) && askReason("Delete", `${b.dataset.s} ${b.dataset.k==="toilets" ? "Toilets OK" : "Fridge doors closed"} tick`) === null) return;
+    p(k, !g(k)); stamp(b.dataset.s); logEv(g(k) ? "Ticked" : "Unticked", `${b.dataset.s} ${b.dataset.k==="toilets" ? "Toilets OK" : "Fridge doors closed"}`); b.classList.toggle("on", !!g(k)); updateSlotHead(b.dataset.s); progress(); syncSoon(); }));
 }
 function stamp(t){ p(`s:${t}:at`, {at: nowHM(), by: USER ? USER.name : ""}); }
 function renderStock(){
@@ -841,7 +864,7 @@ function renderStock(){
     const v = g("st:"+name, "");
     const r = document.createElement("div"); r.className = "stk";
     r.innerHTML = `<div>${esc(name)}</div><div class="toggles">${["OK","LOW","OUT"].map(o => `<div class="tg ${o==="LOW"?"low":o==="OUT"?"out":""} ${v===o?"on":""}" data-v="${o}">${o}</div>`).join("")}</div>`;
-    r.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => { if(!needUser() || !guard("supplies "+name))return; p("st:"+name, b.dataset.v); logEv("Supplies", `${name}: ${b.dataset.v}`); renderStock(); progress(); syncSoon(); }));
+    r.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => { if(!needUser() || !guard("supplies "+name))return; const was = g("st:"+name, ""); if (was === b.dataset.v) return; if (was && askReason("Edit", "Supplies: "+name, was, b.dataset.v) === null) return; p("st:"+name, b.dataset.v); logEv("Supplies", `${name}: ${b.dataset.v}`); renderStock(); progress(); syncSoon(); }));
     el.appendChild(r);
   });
 }
@@ -903,12 +926,15 @@ function progress(){
 /* ===================== LIVE ACTIONS ===================== */
 function toggle(id, it){
   if(!needUser() || !guard("tick: "+plain(it.label||it.text)))return;
+  const tk = tick(id);
+  if (tk && askReason("Delete", "Tick: "+plain(it.label||it.text), `done ${tk.at} by ${tk.by||"?"}`, "not done") === null) return;
   p("t:"+id, tick(id) ? null : {at: nowHM(), by: USER.name});
   logEv(tick(id) ? "Ticked" : "Unticked", plain(it.label||it.text));
   renderLive(); syncSoon();
 }
 function onPhoto(e){
   const id = e.target.dataset.id, file = e.target.files[0]; if (!file || !needUser() || !guard("photo "+id)) return;
+  if ((g("ph:"+id, "") || pendingPhotos[S.date+"|"+id]) && askReason("Edit", "Replaced photo: "+id) === null) { e.target.value = ""; return; }
   compress(file).then(url => {
     pendingPhotos[S.date+"|"+id] = url; if (!lsSet("tk-pending-photos", pendingPhotos)) alert("Device storage is full: keep the app open until the photo uploads.");
     p("t:"+id, {at: nowHM(), by: USER.name}); logEv("Photo taken", id); renderLive(); uploadPhoto(S.date+"|"+id); syncSoon(); });
@@ -945,6 +971,7 @@ function record(){
   const rec = {"Sheet ID":"TK-"+S.date, "Date":S.date, "Day":dayName(S.date), "Name":g("lead",""), "Staff on shift":staffOn().join(", "),
                "Time started":g("started",""), "Time finished":g("finished",""), "Completion %":progress(), "Missed steps":missedList().join(" | "),
                "Edited after finish": ed.length ? "⚠️ YES: " + ed.map(e => `${e.at} ${e.by}: ${e.what}`).join(" | ") : "",
+               "Edits": keysWith("ed:").map(k => g(k)).sort((a,b) => a.at < b.at ? -1 : 1).map(x => `${x.at} ${x.by} ${x.kind}: ${x.what}${x.was?` (${x.was} > ${x.now})`:""} | Reason: ${x.reason}`).join("\n"),
                "Template version":TPL.version||0, "Reopened": keysWith("ro:").map(k => g(k)).map(x => `${x.at} by ${x.by}`).join(" | "), "Last update":new Date().toLocaleString("en-GB")};
   const tv = id => { const t = tick(id); return t ? `✓ ${t.at}${t.by?" "+t.by:""}` : ""; };
   const add = (prefix, rows) => { let n=0; rows.forEach(it => { if (it.t!=="i") return; n++;
@@ -1237,11 +1264,12 @@ function renderArchive(){
 }
 /* reopen a filed day to fix it: logged, then file the report again (the PDF is replaced) */
 async function reopenDay(date){
-  if (!confirm(`Reopen ${date} to edit it?\n\nThe reopening and every change are written to the Logs. When you're done, tap 📁 File final report again: the PDF in Drive is replaced.`)) return;
   if (!$("mgr").hidden && !leaveSettings()) return;
+  let r = "";
+  while (!r) { r = prompt(`✏️ REOPEN ${date} to edit it?\nWhen you're done, tap 📁 File final report again (the PDF in Drive is replaced).\n\nWhy are you reopening it? (required, the owners will see this)`, ""); if (r === null) return; r = r.trim(); }
   lockMgr(); load(date); await syncNow();
-  p("finished", null); p("ro:"+uid("r"), {at: nowHM()+" "+todayISO(), by: USER ? USER.name : "Manager"});
-  logEv("✏️ Report reopened", date);
+  p("finished", null); p("ro:"+uid("r"), {at: nowHM()+" "+todayISO(), by: USER ? USER.name : "Manager", reason: r});
+  logEditEv("Reopen", "Report " + date, undefined, undefined, r);
   $("date").value = date; showView("live"); renderLive(); showSec("close"); syncSoon();
   toast("✏️ " + date + " reopened for editing");
 }
@@ -1418,10 +1446,20 @@ async function report(action, extra){
 /* ===================== WIRE UP ===================== */
 function init(date){ load(date); const s = lsGet("tk-sec", null); SEC = s && s.date===date ? s.sec : autoSec(); renderLive(); showSec(SEC); syncSoon(); }
 $("date").addEventListener("change", e => init(e.target.value || todayISO()));
-FIELDS.concat(["started"]).forEach(k => $(k).addEventListener("change", e => logEv("Changed", `${k} = ${e.target.value}`)));
+const FIELD_NAMES = {lastVendor:"Last vendor", stoppedAt:"Stopped serving at", earlyReason:"Early closing reason", incidents:"Incidents", cleanStart:"Cleaning started", vendorClose:"Vendors closing at", handover:"Handover note", started:"Time started"};
+FIELDS.concat(["started"]).forEach(k => {
+  $(k).addEventListener("focus", e => { e.target.dataset.orig = k==="started" ? g("started","") : g("f:"+k,""); });
+  $(k).addEventListener("change", e => {
+    const was = e.target.dataset.orig || "", now = e.target.value;
+    if (was && was !== now && !finished()) {
+      if (askReason(now ? "Edit" : "Delete", FIELD_NAMES[k]||k, was, now || "(empty)") === null) { e.target.value = was; if (k==="started") p("started", was); else p("f:"+k, was); syncSoon(); return; }
+    } else logEv("Changed", `${FIELD_NAMES[k]||k} = ${now}`);
+    e.target.dataset.orig = now;
+  });
+});
 $("started").addEventListener("input", e => { if (!needUser() || !guard("start time")) { e.target.value = g("started",""); return; } p("started", e.target.value); syncSoon(); });
 FIELDS.forEach(k => $(k).addEventListener("input", e => { if (!needUser() || !guard("changed "+k)) { e.target.value = g("f:"+k,""); return; } p("f:"+k, e.target.value); syncSoon(); if (k==="vendorClose"||k==="cleanStart") renderCps(); }));
-document.querySelectorAll("[data-yn]").forEach(b => b.addEventListener("click", () => { if (!needUser() || !guard("closed early")) return; p("f:"+b.dataset.yn, b.dataset.v); logEv("Closed early?", b.dataset.v); renderLive(); syncSoon(); }));
+document.querySelectorAll("[data-yn]").forEach(b => b.addEventListener("click", () => { if (!needUser() || !guard("closed early")) return; const was = g("f:"+b.dataset.yn, ""); if (was === b.dataset.v) return; if (was && askReason("Edit", "Closed early?", was, b.dataset.v) === null) return; p("f:"+b.dataset.yn, b.dataset.v); logEv("Closed early?", b.dataset.v); renderLive(); syncSoon(); }));
 document.querySelectorAll("[data-sec]").forEach(b => b.addEventListener("click", () => showSec(b.dataset.sec)));
 document.querySelectorAll("[data-save]").forEach(b => b.addEventListener("click", async () => { if (!needUser()) return; logEv("💾 Saved", b.dataset.save); await syncNow(); toast(SCRIPT_URL ? "💾 Saved and sent" : "💾 Saved on this device"); }));
 $("finishBtn").addEventListener("click", finishShift);
@@ -1431,8 +1469,8 @@ $("cpDone").addEventListener("click", cpFinish);
 $("cpSnooze").addEventListener("click", () => { if (cpCurrent) { S.local.snooze[cpCurrent.id] = Date.now()+5*60000; persist(); logEv("Flash snoozed", `${cpCurrent.time} ${cpCurrent.title}`); } hideCp(); tick2(); });
 $("cpLater").addEventListener("click", () => { if (cpCurrent && !$("cpSnooze").hidden) { S.local.snooze[cpCurrent.id] = Date.now()+5*60000; persist(); } hideCp(); });
 $("cpAdd").addEventListener("click", () => { CPD.push({id:uid("k"), time:"12:00", title:"", items:[]}); cpEditor($("cpEdRows"), CPD); });
-$("cpSave").addEventListener("click", () => { p("cps", CPD.filter(c => c.time && c.title)); logEv("Today's flashes changed", CPD.map(c => c.time+" "+c.title).join(", ")); renderLive(); syncSoon(); toast("⚡ Saved for today"); });
-$("cpReset").addEventListener("click", () => { if (!confirm("Go back to the normal flash list for today?")) return; p("cps", null); logEv("Today's flashes reset", "normal list"); openCpEdit(); renderLive(); syncSoon(); });
+$("cpSave").addEventListener("click", () => { if (askReason("Edit", "Today's flashes", (g("cps", null) || TPL.checkpoints).map(c => c.time).join(" "), CPD.map(c => c.time).join(" ")) === null) return; p("cps", CPD.filter(c => c.time && c.title)); logEv("Today's flashes changed", CPD.map(c => c.time+" "+c.title).join(", ")); renderLive(); syncSoon(); toast("⚡ Saved for today"); });
+$("cpReset").addEventListener("click", () => { if (askReason("Edit", "Today's flashes back to the normal list") === null) return; p("cps", null); logEv("Today's flashes reset", "normal list"); openCpEdit(); renderLive(); syncSoon(); });
 $("saveFlash").addEventListener("click", saveTemplate);
 $("faultBtn").addEventListener("click", openFault);
 $("fCancel").addEventListener("click", () => $("faultOv").hidden = true);

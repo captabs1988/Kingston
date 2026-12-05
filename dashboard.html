@@ -57,16 +57,47 @@
   .arow{padding:9px 4px;border-bottom:1px solid #f0f2f5;font-size:15px} .arow a{color:#1F3A5F;text-decoration:none;font-weight:600}
   .f{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px} .note{font-size:13px}
   [hidden]{display:none!important}
-  @media (max-width:640px){ header h1{font-size:15px} .tile .v{font-size:26px} th,td{padding:7px 6px} main{padding:10px 8px 60px} }
+  /* ---- glanceable look ---- */
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{flex:0 0 46px;height:46px;border-radius:50%;background:#1d4d3a;border:2px solid #d9c27a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#f4e7b8;letter-spacing:.5px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:linear-gradient(135deg,#1F3A5F,#2c5282);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(31,58,95,.25)}
+  .ring{width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+  .ring::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#24456f}
+  .ring b{position:relative;z-index:1;font-size:30px;font-weight:900;text-align:center;line-height:1}
+  .ring b small{display:block;font-size:11px;font-weight:700;opacity:.85;margin-top:3px}
+  .hero h2{margin:0 0 4px;font-size:22px} .hero .who{opacity:.9;font-size:14px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px} .chip{background:rgba(255,255,255,.15);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+  .chip.bad{background:#ffcdd2;color:#8e0000} .chip.warn{background:#ffe9a8;color:#6b4e00} .chip.good{background:#c8f0cf;color:#145a1f}
+  .glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+  .gt{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);border-top:5px solid #c9d1db;cursor:pointer;transition:transform .12s}
+  .gt:hover{transform:translateY(-2px)}
+  .gt.good{border-top-color:#2E7D32} .gt.warn{border-top-color:#E0A800} .gt.bad{border-top-color:#C62828} .gt.info{border-top-color:#257de0}
+  .gt .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;background:#eef1f4}
+  .gt.good .ic{background:#E8F5E9} .gt.warn .ic{background:#FFF3CD} .gt.bad .ic{background:#FDECEA} .gt.info .ic{background:#E3F2FD}
+  .gt .v{font-size:30px;font-weight:900;margin-top:8px;line-height:1} .gt .k{font-size:13px;font-weight:800;color:#333;margin-top:4px} .gt .s{font-size:12px;color:var(--muted);margin-top:4px}
+  .attn{display:flex;flex-direction:column;gap:8px}
+  .attn div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#fafbfc;font-size:14px}
+  .attn div.bad{background:#FDECEA} .attn div.warn{background:#FFF8E1} .attn div i{font-style:normal;font-size:20px;line-height:1}
+  /* edit log */
+  .ecards{display:flex;flex-direction:column;gap:10px;padding:12px 14px}
+  .ec{display:grid;grid-template-columns:44px 1fr;gap:12px;background:#fff;border:1px solid var(--grid);border-left:5px solid #E0A800;border-radius:12px;padding:12px}
+  .ec.del{border-left-color:#C62828} .ec.filed{border-left-color:#6A1B9A} .ec.reo{border-left-color:#257de0}
+  .ec .ei{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#FFF3CD}
+  .ec.del .ei{background:#FDECEA} .ec.filed .ei{background:#F3E5F5} .ec.reo .ei{background:#E3F2FD}
+  .ec .t1{font-weight:800} .ec .t2{font-size:12px;color:var(--muted);margin-top:2px}
+  .ec .ch{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:13px} .ec .ch span{background:#eef1f4;border-radius:8px;padding:3px 8px} .ec .ch span.was{text-decoration:line-through;color:#8e0000;background:#FDECEA} .ec .ch span.now{color:#145a1f;background:#E8F5E9}
+  .ec .why{margin-top:8px;background:#fafbfc;border-radius:8px;padding:8px 10px;font-size:14px} .ec .why b{color:var(--navy)}
+  .who-bars{display:flex;flex-direction:column;gap:6px;padding:0 14px 12px}
+  @media (max-width:640px){ header h1{font-size:15px} .tile .v{font-size:26px} th,td{padding:7px 6px} main{padding:10px 8px 60px} .hero{grid-template-columns:1fr;justify-items:center;text-align:center} .chips{justify-content:center} .glance{grid-template-columns:1fr 1fr} .gt .v{font-size:24px} }
 </style>
 </head>
 <body>
 <header>
-  <h1>TERMINAL KINGSTON · OWNER DASHBOARD</h1>
+  <div class="brand"><div class="logo">TK</div><div><h1>TERMINAL KINGSTON</h1><div style="font-size:12px;opacity:.85">Owner dashboard</div></div></div>
   <div class="sub"><span id="upd">Loading…</span><span><button id="refresh">↻ Refresh</button> <button id="shareBtn">🔗 Share link</button></span></div>
   <nav id="nav">
-    <button data-v="ov" class="on">Overview</button><button data-v="temps">🌡️ Temperatures</button><button data-v="shifts">Shifts</button>
-    <button data-v="clean">🧽 Cleaning</button><button data-v="sup">📦 Supplies</button><button data-v="faults">🛠 Faults & notes</button><button data-v="arch">📁 Archive</button><button data-v="backup">💾 Backup</button>
+    <button data-v="ov" class="on">🏠 Overview</button><button data-v="temps">🌡️ Temperatures</button><button data-v="shifts">📋 Shifts</button>
+    <button data-v="clean">🧽 Cleaning</button><button data-v="sup">📦 Supplies</button><button data-v="edits">✏️ Edit log</button><button data-v="faults">🛠 Faults & notes</button><button data-v="arch">📁 Archive</button><button data-v="backup">💾 Backup</button>
   </nav>
 </header>
 
@@ -78,8 +109,10 @@
 
   <!-- OVERVIEW -->
   <section data-view="ov">
-    <div class="tiles" id="kpis"></div>
-    <div class="card"><h2>Today <span id="todayDate" class="small"></span></h2><div class="pad" id="today"></div></div>
+    <div class="hero" id="hero"></div>
+    <div class="glance" id="glance"></div>
+    <div class="card red" id="attnCard"><h2>🚨 Needs your attention</h2><div class="pad attn" id="attn"></div></div>
+    <div class="card"><h2>📅 Today <span id="todayDate" class="small"></span></h2><div class="pad" id="today"></div></div>
     <div class="card"><h2>Last 14 days: completion</h2><div class="pad"><div class="chart" id="chComp"></div></div></div>
     <div class="card red"><h2>Most missed steps (last 30 days)</h2><div class="pad" id="missed"></div></div>
   </section>
@@ -116,6 +149,16 @@
       <div class="pad row">Check day <select id="supDay"></select></div>
       <div id="supRows"></div>
       <div class="row pad"><button class="btn" id="addSup">+ Item</button><button class="btn green" id="saveSup">💾 Save (new version)</button><button class="btn" id="cancelSup">Cancel</button></div></div>
+  </section>
+
+  <!-- EDIT LOG -->
+  <section data-view="edits" hidden>
+    <div class="glance" id="edGlance"></div>
+    <div class="card"><h2>✏️ Every edit and deletion, with the reason</h2>
+      <div class="pad row"><span class="seg" id="edSeg"><button data-k="all" class="on">All</button><button data-k="del">🗑️ Deleted</button><button data-k="edit">✏️ Edited</button><button data-k="filed">⚠️ After filing</button><button data-k="reo">🔓 Reopened</button></span>
+        <input id="edFind" placeholder="Search name, item, reason…" style="flex:1;min-width:180px"></div>
+      <div class="ecards" id="edCards"></div></div>
+    <div class="card"><h2>👤 Edits by person (last 30 days)</h2><div class="pad" id="edWho"></div></div>
   </section>
 
   <!-- FAULTS & NOTES -->
@@ -246,33 +289,61 @@ let RANGE = 7;
 function render(){
   if (!D) return;
   $("connect").hidden = true;
-  renderOverview(); renderTemps(); renderShifts(); renderClean(); renderSup(); renderFaults();
+  renderOverview(); renderTemps(); renderShifts(); renderClean(); renderSup(); renderFaults(); renderEdits();
   $("dlBtn").href = D.backupUrl; $("sheetBtn").href = D.sheetUrl; if (D.folderUrl) { $("folderBtn").href = D.folderUrl; $("folderBtn").hidden = false; }
 }
 function renderOverview(){
   const rows = ROWS(), today = rows.find(r => r.Date === todayISO());
   const last7 = rows.filter(r => r.Date >= addDays(todayISO(), -6)), avg = last7.length ? Math.round(last7.reduce((a,r) => a + (comp(r)||0), 0) / last7.length) : null;
   const full7 = last7.filter(r => comp(r) >= 100).length;
-  const warm = readings(7).filter(p => (p.f1!==null && p.f1>5) || (p.f2!==null && p.f2>5) || (p.fz!==null && p.fz>-18)).length;
-  const openF = (D.faults||[]).filter(f => f.status === "OPEN"), urgent = openF.filter(f => f.urgency === "URGENT").length;
-  const cl = cleanStatus(), overdue = cl.filter(c => c.overdue).length;
-  const sup = supplyStatus(), need = sup.items.filter(i => i.status === "LOW" || i.status === "OUT").length;
-  const tile = (k, v, s, st) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${st ? `<span class="st ${st[0]}">${st[1]}</span> ` : ""}${s||""}</div></div>`;
-  $("kpis").innerHTML =
-    tile("Today", today && comp(today)!==null ? comp(today)+"%" : "–", today ? esc(today.Name||"") : "no shift yet", today ? statusOf(comp(today)) : null) +
-    tile("Last 7 days", avg===null ? "–" : avg+"%", `${full7} of ${last7.length} days 100%`) +
-    tile("Warm readings", warm, "last 7 days", warm ? ["bad","⚠️ check"] : ["good","✓ all OK"]) +
-    tile("Open faults", openF.length, urgent ? `${urgent} urgent` : "", openF.length ? ["warn","▲ open"] : ["good","✓ none"]) +
-    tile("Deep cleans", overdue, "overdue", overdue ? ["bad","⚠️ overdue"] : ["good","✓ on track"]) +
-    tile("Need to order", need, sup.date ? "from " + fmtDate(sup.date) : "no check yet", need ? ["warn","▲ order"] : ["good","✓ stocked"]);
+  const warmList = readings(7).filter(p => (p.f1!==null && p.f1>5) || (p.f2!==null && p.f2>5) || (p.fz!==null && p.fz>-18)), warm = warmList.length;
+  const openF = (D.faults||[]).filter(f => f.status === "OPEN"), urgent = openF.filter(f => f.urgency === "URGENT");
+  const cl = cleanStatus(), overdue = cl.filter(c => c.overdue);
+  const sup = supplyStatus(), need = sup.items.filter(i => i.status === "LOW" || i.status === "OUT"), out = sup.items.filter(i => i.status === "OUT");
+  const ed7 = EDITS().filter(e => e.date >= addDays(todayISO(), -6)), del7 = ed7.filter(e => kindOf(e)==="del"), edToday = EDITS().filter(e => e.date === todayISO());
+  const pcT = today ? comp(today) : null;
+  const slotsT = today ? slotTimes(today) : [], toiletsDone = today ? slotsT.filter(t => today[t+" Toilets OK"]).length : 0;
+  const cpsT = today ? Object.keys(today).filter(k => k.startsWith("Checkpoint ")) : [], cpsDone = today ? cpsT.filter(k => today[k]).length : 0;
+  const missedT = today ? String(today["Missed steps"]||"").split(" | ").filter(Boolean) : [];
+  const wd = new Date().getDay(), binNight = wd===0 ? "FOOD bin" : wd===4 ? "GENERAL WASTE" : "";
+  /* attention list */
+  const at = [];
+  urgent.forEach(f => at.push(["bad","🛠",`<b>URGENT fault:</b> ${esc(f.where)}: ${esc(f.what)}`]));
+  warmList.slice(-3).forEach(p => at.push(["bad","🌡️",`<b>Warm reading</b> ${fmtDate(p.date)} ${p.time}: ${[p.fz!==null&&p.fz>-18?`Freezer ${p.fz}°`:"", p.f1!==null&&p.f1>5?`Fridge 1 ${p.f1}°`:"", p.f2!==null&&p.f2>5?`Fridge 2 ${p.f2}°`:""].filter(Boolean).join(", ")}`]));
+  edToday.filter(e => kindOf(e)==="del").forEach(e => { const d = parseEdit(e); at.push(["bad","🗑️",`<b>${esc(e.who)} deleted</b> ${esc(d.what)} · <i style="font-size:13px">"${esc(d.reason)}"</i>`]); });
+  if (today && today["Edited after finish"]) at.push(["bad","⚠️","<b>Today's report was changed after filing</b>"]);
+  out.forEach(i => at.push(["warn","📦",`<b>Out of stock:</b> ${esc(i.name)}`]));
+  overdue.forEach(c => at.push(["warn","🧽",`<b>Deep clean overdue:</b> ${esc(c.area)}`]));
+  if (today && missedT.length && today["Time finished"]) at.push(["warn","📋",`<b>${missedT.length} steps missed today:</b> ${esc(missedT.slice(0,4).join(", "))}${missedT.length>4?"…":""}`]);
+  /* hero */
+  const ringCol = pcT===null ? "#90a4ae" : pcT>=100 ? "#7CDB86" : pcT>=90 ? "#FFD54F" : "#ff8a80";
+  const headline = !today ? "No checklist started yet today" : at.some(a => a[0]==="bad") ? "⚠️ Something needs a look" : at.length ? "👍 Running well, a few small things" : "✅ All good today";
+  $("hero").innerHTML = `<div class="ring" style="background:conic-gradient(${ringCol} ${(pcT||0)*3.6}deg, rgba(255,255,255,.18) 0)"><b>${pcT===null?"–":pcT+"%"}<small>today</small></b></div>
+    <div><h2>${headline}</h2><div class="who">${today ? `👤 ${esc(today.Name||"")} · started ${esc(today["Time started"]||"–")}${today["Time finished"] ? " · ✅ filed "+esc(today["Time finished"]) : " · ⏳ in progress"}` : fmtDate(todayISO())}</div>
+    <div class="chips">${binNight ? `<span class="chip warn">🗑️ Bin night: ${binNight}</span>` : ""}<span class="chip ${warm?"bad":"good"}">🌡️ ${warm?warm+(warm>1?" warm readings":" warm reading"):"Temps OK"}</span><span class="chip ${urgent.length?"bad":openF.length?"warn":"good"}">🛠 ${openF.length} open faults</span><span class="chip ${del7.length?"warn":"good"}">✏️ ${ed7.length} edits this week</span>${today && today.PDF ? `<a class="chip" style="color:#fff;text-decoration:none" href="${esc(today.PDF)}" target="_blank">📄 Today's PDF</a>` : ""}</div></div>`;
+  /* glance tiles */
+  const gt = (cls, ic, v, k, s, go) => `<div class="gt ${cls}" ${go?`data-go="${go}"`:""}><div class="ic">${ic}</div><div class="v">${v}</div><div class="k">${k}</div><div class="s">${s||""}</div></div>`;
+  $("glance").innerHTML =
+    gt(pcT===null?"":pcT>=100?"good":pcT>=90?"warn":"bad", "📋", pcT===null?"–":pcT+"%", "Today's checklist", today ? `${missedT.length} missed so far` : "not started", "shifts") +
+    gt(avg===null?"":avg>=95?"good":avg>=85?"warn":"bad", "📈", avg===null?"–":avg+"%", "Last 7 days", `${full7} of ${last7.length} days at 100%`, "shifts") +
+    gt(warm?"bad":"good", "🌡️", warm ? warm : "✓", "Fridges & freezer", warm ? "warm readings this week" : "all in range this week", "temps") +
+    gt(!today?"":toiletsDone>=slotsT.length?"good":"warn", "🚻", today ? `${toiletsDone}/${slotsT.length}` : "–", "Toilet checks", "today", "shifts") +
+    gt(!today||!cpsT.length?"info":cpsDone>=cpsT.length?"good":"warn", "⚡", today && cpsT.length ? `${cpsDone}/${cpsT.length}` : "–", "Flashes done", "today", "") +
+    gt(urgent.length?"bad":openF.length?"warn":"good", "🛠", openF.length, "Open faults", urgent.length ? `${urgent.length} urgent` : "none urgent", "faults") +
+    gt(need.length?"warn":"good", "📦", need.length, "Need to order", sup.date ? "checked " + fmtDate(sup.date) : "no check yet", "sup") +
+    gt(del7.length?"bad":ed7.length?"warn":"good", "✏️", ed7.length, "Edits this week", `${del7.length} deletion${del7.length===1?"":"s"}`, "edits") +
+    gt(overdue.length?"bad":"good", "🧽", overdue.length || "✓", "Deep cleans", overdue.length ? "overdue" : "on track", "clean") +
+    gt(binNight?"warn":"info", "🗑️", binNight ? "Tonight" : "No", "Bin night", binNight || "not tonight", "");
+  $("glance").querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => { const b = document.querySelector(`#nav [data-v="${el.dataset.go}"]`); if (b) b.click(); }));
+  $("attn").innerHTML = at.length ? at.map(([c,i,h]) => `<div class="${c}"><i>${i}</i><span>${h}</span></div>`).join("") : `<div><i>✅</i><span>Nothing needs attention right now.</span></div>`;
+  $("attnCard").querySelector("h2").textContent = at.length ? `🚨 Needs your attention (${at.length})` : "✅ Nothing needs attention";
   $("todayDate").textContent = fmtDate(todayISO());
   if (!today) { $("today").innerHTML = `<span class="muted">No checklist started today yet.</span>`; }
   else {
     const cps = Object.keys(today).filter(k => k.startsWith("Checkpoint ")).sort();
-    $("today").innerHTML = `<div class="row" style="margin-bottom:8px"><b>${esc(today.Name)}</b><span class="muted">${esc(today["Staff on shift"]||"")}</span><span class="muted">started ${esc(today["Time started"]||"")}${today["Time finished"] ? " · finished "+esc(today["Time finished"]) : ""}</span>${today["Edited after finish"] ? '<span class="st bad">⚠️ edited after finish</span>' : ""}</div>` +
-      (cps.length ? `<div class="scroll"><table><tr><th>Checkpoint</th><th>Status</th></tr>${cps.map(k => `<tr><td>${esc(k.replace("Checkpoint ",""))}</td><td>${today[k] ? `<span class="st good">${esc(today[k])}</span>` : (k.slice(11,16) <= new Date().toTimeString().slice(0,5) ? '<span class="st bad">✕ not done</span>' : '<span class="st grey">later</span>')}</td></tr>`).join("")}</table></div>` : "") +
-      (today["Owner summary"] ? `<div class="sum">${esc(today["Owner summary"])}</div>` : "") +
-      (today.PDF ? `<p><a href="${esc(today.PDF)}" target="_blank">📄 Open today's PDF</a></p>` : "");
+    $("today").innerHTML = `<div class="row" style="margin-bottom:8px"><b>👤 ${esc(today.Name)}</b><span class="muted">${esc(today["Staff on shift"]||"")}</span>${today["Edited after finish"] ? '<span class="st bad">⚠️ edited after finish</span>' : ""}</div>` +
+      (cps.length ? `<div class="scroll"><table><tr><th>⚡ Flash</th><th>Status</th></tr>${cps.map(k => `<tr><td>${esc(k.replace("Checkpoint ",""))}</td><td>${today[k] ? `<span class="st good">✓ ${esc(today[k].replace(/^✓ /,""))}</span>` : (k.slice(11,16) <= new Date().toTimeString().slice(0,5) ? '<span class="st bad">✕ not done</span>' : '<span class="st grey">later</span>')}</td></tr>`).join("")}</table></div>` : "") +
+      (today["Owner summary"] ? `<div class="sum">${esc(today["Owner summary"])}</div>` : "");
   }
   const days = []; for (let i = 13; i >= 0; i--) { const d = addDays(todayISO(), -i), r = rows.find(x => x.Date === d); days.push({date:d, pc: r ? comp(r) : null, lead: r ? r.Name : ""}); }
   barChart($("chComp"), days);
@@ -301,6 +372,35 @@ function renderShifts(){
       <td>${r["Edited after finish"] ? `<span class="st bad" title="${esc(r["Edited after finish"])}">⚠️ edited</span>` : ""}${r.Incidents ? `<span class="st warn" title="${esc(r.Incidents)}">incident</span>` : ""}</td>
       <td>${r.PDF ? `<a href="${esc(r.PDF)}" target="_blank">📄</a>` : ""}</td></tr>`; }).join("");
 }
+/* edit log: every edit and deletion with its reason (from the Logs tab) */
+const EDITS = () => (D && D.edits) || [];
+function kindOf(e){ return /Deleted/.test(e.event) ? "del" : /after filing/i.test(e.event) ? "filed" : /reopened/i.test(e.event) ? "reo" : "edit"; }
+function parseEdit(e){
+  const parts = String(e.detail||"").split(" | "), o = {what: parts[0]||"", was:"", now:"", reason:""};
+  parts.slice(1).forEach(p => { if (p.startsWith("was: ")) o.was = p.slice(5); else if (p.startsWith("now: ")) o.now = p.slice(5); else if (p.startsWith("Reason: ")) o.reason = p.slice(8); });
+  return o;
+}
+let ED_K = "all";
+function renderEdits(){
+  const all = EDITS(), q = ($("edFind").value||"").toLowerCase();
+  const wk = all.filter(e => e.date >= addDays(todayISO(), -6));
+  const c = k => wk.filter(e => kindOf(e)===k).length;
+  const gt = (cls, ic, v, k, s) => `<div class="gt ${cls}"><div class="ic">${ic}</div><div class="v">${v}</div><div class="k">${k}</div><div class="s">${s}</div></div>`;
+  $("edGlance").innerHTML = gt(c("del")?"bad":"good","🗑️",c("del"),"Deleted","this week") + gt(c("edit")?"warn":"good","✏️",c("edit"),"Edited","this week") +
+    gt(c("filed")?"bad":"good","⚠️",c("filed"),"After filing","this week") + gt("info","🔓",c("reo"),"Reopened","this week");
+  const icon = {del:"🗑️", edit:"✏️", filed:"⚠️", reo:"🔓"}, label = {del:"Deleted", edit:"Edited", filed:"Changed after filing", reo:"Reopened a report"};
+  const list = all.filter(e => (ED_K==="all" || kindOf(e)===ED_K) && (!q || [e.who,e.detail,e.device,e.event].join(" ").toLowerCase().includes(q)));
+  $("edCards").innerHTML = list.length ? list.slice(0, 200).map(e => { const k = kindOf(e), d = parseEdit(e);
+    return `<div class="ec ${k}"><div class="ei">${icon[k]}</div><div><div class="t1">${esc(e.who)} · ${label[k]}: ${esc(d.what)}</div>
+      <div class="t2">${fmtDate(e.date)} ${esc(e.time)} · ${esc(e.device)}${e.day && e.day!==e.date ? " · for "+fmtDate(e.day) : ""}</div>
+      ${d.was||d.now ? `<div class="ch"><span class="was">${esc(d.was)}</span>➜<span class="now">${esc(d.now)}</span></div>` : ""}
+      <div class="why"><b>Reason:</b> ${d.reason ? esc(d.reason) : '<span style="color:#b71c1c">none given</span>'}</div></div></div>`; }).join("")
+    : `<div class="muted">No edits or deletions${q||ED_K!=="all" ? " match" : " yet"}. ✅</div>`;
+  const by = {}; all.filter(e => e.date >= addDays(todayISO(), -29)).forEach(e => { const w = by[e.who] = by[e.who] || {n:0, del:0}; w.n++; if (kindOf(e)==="del") w.del++; });
+  const top = Object.entries(by).sort((a,b) => b[1].n - a[1].n), mx = top.length ? top[0][1].n : 1;
+  $("edWho").innerHTML = top.length ? `<table>${top.map(([w,v]) => `<tr><td>👤 ${esc(w)}</td><td style="width:45%"><div class="bar"><i style="width:${v.n/mx*100}%;background:#E0A800"></i></div></td><td class="num">${v.n} edit${v.n===1?"":"s"}${v.del?` · <b style="color:#b71c1c">${v.del} deleted</b>`:""}</td></tr>`).join("")}</table>` : `<span class="muted">No edits in the last 30 days.</span>`;
+}
+
 /* cleaning schedule: same rules as the app */
 function deepDue(d, iso){
   if (!d.area || !d.start) return false;
@@ -463,6 +563,8 @@ $("nav").addEventListener("click", e => { const b = e.target.closest("button"); 
   document.querySelectorAll("[data-view]").forEach(s => s.hidden = s.dataset.view !== b.dataset.v);
   if (b.dataset.v === "temps") renderTemps(); if (b.dataset.v === "ov") renderOverview(); if (b.dataset.v === "arch") loadArchive(false); });
 $("archRefresh").onclick = () => loadArchive(true);
+$("edSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ED_K = b.dataset.k; $("edSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b)); renderEdits(); });
+$("edFind").oninput = renderEdits;
 $("archFind").oninput = () => { if (ARCH) renderArchive(); };
 $("rangeSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; RANGE = +b.dataset.r; $("rangeSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b)); renderTemps(); });
 $("tblToggle").onclick = () => { $("tblCard").hidden = !$("tblCard").hidden; $("tblToggle").textContent = $("tblCard").hidden ? "Show table" : "Hide table"; };
