@@ -387,7 +387,7 @@
       <div class="btnrow"><button class="btn" data-add="closing" data-t="i">+ Step</button><button class="btn" data-add="closing" data-t="h">+ Heading</button><button class="btn" data-add="closing" data-t="w">+ Red warning</button></div>
     </section>
 
-    <section class="card deep"><h2>🧽 CLEANING SCHEDULE (DEEP CLEAN)</h2>
+    <section class="card deep" hidden><h2>🧽 CLEANING SCHEDULE (DEEP CLEAN)</h2>
       <div class="pad note">Area, first date and how often it repeats. On those days it appears on the checklist. If it's missed, it shows as <span class="red">OVERDUE</span> until it's done.</div>
       <div id="edDeep"></div>
       <div class="btnrow"><button class="btn" id="addDeep">+ Area</button><button class="btn" id="loadHist">Refresh history</button></div>
@@ -486,12 +486,13 @@ const DEFAULT_TEMPLATE = {
     {t:"h", id:"oh3", text:"Downstairs"},
     {t:"i", id:"o10", text:"Take keys, lights ON first (it is dark)"},
     {t:"i", id:"o11", text:"Chairs DOWN"},
-    {t:"i", id:"o12", text:"Display lights ON"},
+    {t:"i", id:"o12", text:"Kiosks ON (downstairs)"},
     {t:"i", id:"o13", text:"PDQs ON (upstairs stays on overnight)"},
     {t:"h", id:"oh4", text:"Final checks"},
     {t:"i", id:"o14", text:"Fire exits clear and unlocked"},
     {t:"i", id:"o15", text:"Back bin area: clear leaves"},
     {t:"i", id:"o16", text:"Fridge and freezer temps + all fridge doors closed (fill the first check slot)"},
+    {t:"i", id:"o16b", text:"Check all fridges and the freezer for **water leakage** and **ice build-up**"},
     {t:"i", id:"o17", text:"Toilets: clean, flushing, OK. Sign the first slot on each toilet sheet"},
     {t:"i", id:"o18", text:"**10:50 automatic door ON, doors OPEN**"},
   ],
@@ -516,14 +517,15 @@ const DEFAULT_TEMPLATE = {
     {t:"h", id:"ch5", text:"Switch off (📷 photo where asked)"},
     {t:"i", id:"c13", text:"Bar thermostat OFF", photo:true},
     {t:"i", id:"c14", text:"Downstairs lights OFF", photo:true},
-    {t:"i", id:"c15", text:"Downstairs displays OFF", photo:true},
-    {t:"i", id:"c16", text:"Stall boilers OFF (switches at the TOP, use a stool)"},
-    {t:"w", id:"cw1", text:"!! MAKE SURE YOU ARE STANDING PROPERLY AND STEADY ON THE STOOL BEFORE REACHING UP !!"},
+    {t:"i", id:"c15", text:"Kiosks OFF (downstairs)", photo:true},
     {t:"h", id:"ch6", text:"Bins and lock up"},
     {t:"i", id:"c17", text:"All bins emptied into bin bags, bags into the big communal bins. !!CLOSE THE LIDS on the communal bins. NO rubbish left exposed (attracts rats and pests)!!"},
     {t:"bins", id:"c18", text:"Bin night step (automatic: Sunday food, Thursday general waste)"},
     {t:"i", id:"c19", text:"Check **all fridges and the freezer are closed**"},
     {t:"i", id:"c20", text:"Walk round: no one left inside, toilets empty"},
+    {t:"i", id:"c24", text:"Staircase lights OFF: **main staircase** and **back staircase**"},
+    {t:"i", id:"c25", text:"**Back door** closed"},
+    {t:"i", id:"c26", text:"All **3 emergency exit doors** closed (2 at the back, 1 near the storage room)"},
     {t:"i", id:"c21", text:"All doors and windows locked"},
     {t:"i", id:"c22", text:"Top floor lights OFF"},
     {t:"i", id:"c23", text:"**LAST: Crew Planner shift end**"},
@@ -548,7 +550,7 @@ const DEFAULT_TEMPLATE = {
 };
 const SLOT_COLORS = [["#1565C0","#E3F2FD"],["#E65100","#FFF3E0"],["#2E7D32","#E8F5E9"],["#6A1B9A","#F3E5F5"],["#AD1457","#FCE4EC"],["#00695C","#E0F2F1"],["#5D4037","#EFEBE9"],["#283593","#E8EAF6"]];
 const FREEZER = {key:"fz", label:"🧊 Freezer", min:-30, max:0, def:-18, limit:-18};
-const FRIDGES = [{key:"f1", label:"Fridge 1", min:-5, max:15, def:3, limit:5}, {key:"f2", label:"Fridge 2", min:-5, max:15, def:3, limit:5}];
+const FRIDGES = [{key:"f1", label:"Fridge 1", min:-5, max:15, def:5, limit:5}, {key:"f2", label:"Fridge 2", min:-5, max:15, def:5, limit:5}];
 
 /* ===================== HELPERS ===================== */
 const $ = id => document.getElementById(id);
@@ -579,6 +581,17 @@ let TPL = Object.assign(clone(DEFAULT_TEMPLATE), lsGet("tk-template", {}) || {})
 function migrate(T){   // bring older saved templates up to date
   (T.closing||[]).forEach(it => { if (it.id==="c16") { it.photo = false; } if (it.id==="ch5") it.text = "Switch off (📷 photo where asked)"; });
   if (!T.mig4) { (T.checkpoints||[]).forEach(c => { if (c.id==="k2" && c.time==="10:50") Object.assign(c, {time:"10:58", title:"OPEN: main door + flap", items:["Open the main door","Turn the flap to OPEN"], go:"live"}); if (c.id==="k1" && !c.go) c.go = "open"; }); T.mig4 = true; }
+  if (!T.mig5) {
+    const after = (list, id, item) => { if (!list || list.some(x => x.id===item.id)) return; const i = list.findIndex(x => x.id===id); list.splice(i < 0 ? list.length : i+1, 0, item); };
+    T.closing = (T.closing||[]).filter(it => it.id!=="c16" && it.id!=="cw1");                   // boilers + stool warning removed
+    (T.opening||[]).forEach(it => { if (it.id==="o12") it.text = "Kiosks ON (downstairs)"; });
+    (T.closing||[]).forEach(it => { if (it.id==="c15") it.text = "Kiosks OFF (downstairs)"; });
+    after(T.opening, "o16", {t:"i", id:"o16b", text:"Check all fridges and the freezer for **water leakage** and **ice build-up**"});
+    after(T.closing, "c20", {t:"i", id:"c24", text:"Staircase lights OFF: **main staircase** and **back staircase**"});
+    after(T.closing, "c24", {t:"i", id:"c25", text:"**Back door** closed"});
+    after(T.closing, "c25", {t:"i", id:"c26", text:"All **3 emergency exit doors** closed (2 at the back, 1 near the storage room)"});
+    T.mig5 = true;
+  }
   if (!T.pin) T.pin = "6069";
   return T;
 }
@@ -675,6 +688,7 @@ function deepStatus(d, today){
   return {last, lastDue, overdue: !!lastDue && !(last && last >= lastDue)};
 }
 function deepRows(){
+  return [];   // deep cleaning is no longer on the daily checklist (the schedule stays on the owner dashboard)
   const rows = [];
   TPL.deep.forEach(d => {
     if (!d.area) return;
@@ -748,7 +762,9 @@ function wheel(cfg, slotTime){
   const idxOf = v => vals.indexOf(Number(v));
   let busy = true;
   const mark = () => { const i = Math.round(w.scrollTop/IH); w.querySelectorAll(".it").forEach((el,j) => el.classList.toggle("cur", j===i)); return i; };
-  requestAnimationFrame(() => { w.scrollTop = Math.max(0, idxOf(set ? cur : cfg.def)) * IH; mark(); setTimeout(() => busy=false, 120); });
+  // put the dial on the saved reading, or on the default (freezer -18, fridges 5). Re-run when the section becomes visible.
+  w._pos = () => { const v = g(key, ""); busy = true; w.scrollTop = Math.max(0, idxOf(v!=="" && v!==null ? v : cfg.def)) * IH; mark(); setTimeout(() => busy=false, 150); };
+  requestAnimationFrame(w._pos);
   let tmr = null;
   const pick = i => {
     const v = vals[Math.max(0, Math.min(vals.length-1, i))];
@@ -842,6 +858,7 @@ function autoSec(){
 function showSec(s){
   SEC = s || SEC || autoSec(); lsSet("tk-sec", {date: S.date, sec: SEC});
   $("secOpen").hidden = SEC!=="open"; $("secLive").hidden = SEC!=="live"; $("secClose").hidden = SEC!=="close";
+  if (SEC==="live") requestAnimationFrame(() => document.querySelectorAll(".wheel").forEach(w => w._pos && w._pos()));
   document.querySelectorAll("[data-sec]").forEach(b => b.classList.toggle("on", b.dataset.sec===SEC));
   window.scrollTo(0,0);
 }
