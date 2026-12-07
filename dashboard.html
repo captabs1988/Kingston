@@ -394,7 +394,7 @@ function renderEdits(){
     return `<div class="ec ${k}"><div class="ei">${icon[k]}</div><div><div class="t1">${esc(e.who)} · ${label[k]}: ${esc(d.what)}</div>
       <div class="t2">${fmtDate(e.date)} ${esc(e.time)} · ${esc(e.device)}${e.day && e.day!==e.date ? " · for "+fmtDate(e.day) : ""}</div>
       ${d.was||d.now ? `<div class="ch"><span class="was">${esc(d.was)}</span>➜<span class="now">${esc(d.now)}</span></div>` : ""}
-      <div class="why"><b>Reason:</b> ${d.reason ? esc(d.reason) : '<span style="color:#b71c1c">none given</span>'}</div></div></div>`; }).join("")
+      <div class="why"><b>Reason:</b> ${d.reason ? esc(d.reason) : '<span class="muted">not needed (changed before filing)</span>'}</div></div></div>`; }).join("")
     : `<div class="muted">No edits or deletions${q||ED_K!=="all" ? " match" : " yet"}. ✅</div>`;
   const by = {}; all.filter(e => e.date >= addDays(todayISO(), -29)).forEach(e => { const w = by[e.who] = by[e.who] || {n:0, del:0}; w.n++; if (kindOf(e)==="del") w.del++; });
   const top = Object.entries(by).sort((a,b) => b[1].n - a[1].n), mx = top.length ? top[0][1].n : 1;

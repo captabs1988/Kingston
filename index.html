@@ -157,6 +157,34 @@
   .lg{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:8px 14px;border-top:1px solid #eef1f4;font-size:14px} .lg .tm{font-weight:800;color:var(--navy)} .lg .ev{font-weight:700} .lg .dt{color:var(--muted);font-size:13px}
   .arow{display:flex;justify-content:space-between;align-items:center;gap:8px}
   [hidden]{display:none!important}
+  /* ===== v9: sturdy, big-tap look ===== */
+  body{font-size:17px}
+  .card{border-radius:14px;border:2px solid #d5dce5;box-shadow:none}
+  .card>h2{font-size:16px;padding:12px 14px;letter-spacing:.3px}
+  .item{padding:14px;gap:14px;align-items:center;border-top:2px solid #eef1f4}
+  .item .box{flex:0 0 38px;height:38px;border:3px solid #37474f;border-radius:9px;font-size:22px;margin-top:0;background:#fff}
+  .item.done{background:#F1F8F2}
+  .item.done .box{background:var(--ok);border-color:var(--ok)}
+  .item .txt{font-size:17px;font-weight:600}
+  .item.done .txt{color:#37474f}
+  .tg{padding:14px 10px;font-size:16px;border-width:3px;border-radius:10px}
+  .btn{padding:12px 14px;font-size:15px;border-radius:10px}
+  .savebar .btn{min-height:56px;font-size:18px}
+  input[type=text],input[type=time],textarea,select{border:2px solid #b8c3cf;border-radius:10px;padding:12px;font-size:17px}
+  select{appearance:auto;-webkit-appearance:menulist;background:#fff}
+  /* freeze */
+  .fzb{flex:0 0 auto;border:2px solid #90a4ae;background:#fff;color:#37474f;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;pointer-events:auto!important}
+  .card>h2 .fzb{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.15);color:#fff}
+  .frozen{position:relative}
+  .item.frozen,.slot.frozen,.stk.frozen{background:#ECEFF1!important}
+  .item.frozen .box{background:#78909C;border-color:#78909C}
+  .item.frozen .txt,.slot.frozen .temps,.slot.frozen .toggles,.stk.frozen .toggles{opacity:.6}
+  .frozen .ctl, .frozen .tg, .frozen .wheel, .frozen input, .frozen select, .frozen textarea{pointer-events:none}
+  .card.frozen .pad{background:#ECEFF1} .card.frozen .pad input,.card.frozen .pad select,.card.frozen .pad textarea{background:#ECEFF1;color:#546E7A}
+  .fzs{font-size:12px;font-weight:800;color:#546E7A;margin-top:3px}
+  .fzs.wait{color:#B26A00}
+  body.notimes .tstamp{display:none!important}
+  #setupMsg{background:#C62828;color:#fff;border:0;font-size:15px;font-weight:700}
   /* ===== PHONE STYLE (iPhone, or forced in Settings) ===== */
   body.phone header.top{padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
   body.phone header.top h1{font-size:15px}
@@ -183,7 +211,7 @@
 <header class="top">
   <h1>TERMINAL KINGSTON DAILY CHECKLIST</h1>
   <div class="sub">Unit 2, 2A Clarence Street, Kingston upon Thames KT1 1PB · Opens 11:00 · Licensed till 23:00</div>
-  <div class="who"><span id="whoTxt">Not logged in</span><span><span id="netTxt"></span> <button id="switchBtn">👤 Switch</button></span></div>
+  <div class="who"><span id="whoTxt">Not logged in</span><span><span id="netTxt"></span> <button id="timesBtn">🕒 Times</button> <button id="switchBtn">👤 Switch</button></span></div>
   <div class="tabs"><button id="tabLive" class="on">✅ Checklist</button><button id="tabNotes">🎙 Notes</button><button id="tabMgr">🔒 Manager</button></div>
   <div id="liveHead">
     <div class="bar"><i id="prog"></i></div>
@@ -199,11 +227,11 @@
 
 <!-- ===================== CHECKLIST: OPENING / LIVE DAY / CLOSING ===================== -->
 <main id="live">
-  <div id="setupMsg" class="setup" hidden>⚙️ <b>Not connected to Google Sheets yet.</b> Everything is saved on this device only. A manager can connect it in <b>🔒 Manager > Settings</b>.</div>
+  <div id="setupMsg" class="setup" hidden>⚠️ <b>NOT SAVING TO THE GOOGLE SHEET.</b> Ticks stay on this device only and can be lost if the browser is cleared. A manager must connect it in <b>🔒 Manager > Settings</b>.</div>
   <div id="lockedMsg" class="banner amber" hidden>🔒 This day's report is FILED. Any change now is <b>flagged red</b> and logged. (A manager can reopen it from the Archive.)</div>
 
   <div id="secOpen">
-  <section class="card"><h2>SHIFT DETAILS</h2>
+  <section class="card" data-fz="card:shift" data-fzl="Shift details"><h2>SHIFT DETAILS</h2>
     <div class="pad">
       <div class="row2">
         <div><label class="f">Date</label><input type="date" id="date"></div>
@@ -237,7 +265,7 @@
     <div class="pad note">Tap OK, LOW or OUT for each item. LOW and OUT go on the "Need to order" list for the owners.</div>
     <div id="stockList"></div>
   </section>
-  <section class="card"><h2>INCIDENTS</h2>
+  <section class="card" data-fz="card:inc" data-fzl="Incidents"><h2>INCIDENTS</h2>
     <div class="pad"><textarea id="incidents" placeholder="Refusals, accidents, breakages, complaints"></textarea>
       <div class="note">For general notes during the day, use the 🎙 Notes tab.</div></div>
   </section>
@@ -248,23 +276,23 @@
   <div id="secClose" hidden>
   <div id="binBanner2" class="banner" hidden></div>
   <section class="card close"><h2>CLOSING</h2>
-    <div class="pad"><div class="row2">
+    <div class="pad" data-fz="card:closetimes" data-fzl="Closing times"><div style="display:flex;justify-content:flex-end"><button class="fzb" data-fzbtn></button></div><div class="row2">
       <div><label class="f">Vendors closing at (latest)</label><input type="time" id="vendorClose"></div>
       <div><label class="f">Cleaning started at</label><input type="time" id="cleanStart"></div></div>
       <div class="note">Enter the vendors' closing time and you get a "Start cleaning" checkpoint 60 min before.</div></div>
     <div id="closeList"></div>
-    <div class="pad"><label class="f"><b>📝 Handover note for the next shift</b> (pops up when the next person logs in)</label>
+    <div class="pad" data-fz="card:handover" data-fzl="Handover note"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>📝 Handover note</b><button class="fzb" data-fzbtn></button></div><label class="f"> for the next shift (pops up when the next person logs in)</label>
       <textarea id="handover" placeholder="e.g. Fridge 2 door seal loose, delivery coming at 10:00"></textarea></div>
   </section>
-  <section class="card"><h2>LAST VENDOR TO STOP SERVING</h2>
+  <section class="card" data-fz="card:lastv" data-fzl="Last vendor"><h2>LAST VENDOR TO STOP SERVING</h2>
     <div class="pad">
       <div class="row2">
-        <div><label class="f">Last vendor</label><input type="text" id="lastVendor"></div>
+        <div><label class="f">Who closed last?</label><select id="lastVendorPick"></select><input type="text" id="lastVendor" placeholder="Type the vendor" hidden style="margin-top:8px"></div>
         <div><label class="f">Stopped serving at</label><input type="time" id="stoppedAt"></div>
       </div>
       <label class="f">Closed early?</label>
       <div class="yn"><div class="tg" data-yn="closedEarly" data-v="YES">YES</div><div class="tg" data-yn="closedEarly" data-v="NO">NO</div></div>
-      <label class="f">Reason (if early)</label><input type="text" id="earlyReason">
+      <div id="earlyBox" hidden><label class="f">Why closed early?</label><select id="earlyPick"></select><input type="text" id="earlyReason" placeholder="Type the reason" hidden style="margin-top:8px"></div>
     </div>
   </section>
   <div class="savebar"><button class="btn green big" data-save="Closing">💾 Save</button>
@@ -657,7 +685,8 @@ let dirty = false;
 function load(date){ S = Object.assign({date, kv:{}, local:{snooze:{}, warned:false}}, lsGet("tk-day-"+date, {}) || {}); S.date = date; S.local = S.local || {snooze:{}}; S.local.snooze = S.local.snooze || {}; }
 function persist(){ lsSet("tk-day-"+S.date, S); }
 const g = (k, d) => { const e = S.kv[k]; return e && e.v !== null && e.v !== undefined ? e.v : d; };
-function p(k, v){ S.kv[k] = {v, t: Date.now(), d: DEVICE.id}; dirty = true; persist(); }
+function p(k, v){ S.kv[k] = {v, t: Date.now(), d: DEVICE.id}; dirty = true; S.local.pend = S.local.pend || {}; S.local.pend[k] = S.kv[k].t; persist(); }
+const isPend = k => !!(S.local.pend && S.local.pend[k]);
 function keysWith(prefix){ return Object.keys(S.kv).filter(k => k.indexOf(prefix)===0 && g(k)!==undefined && g(k)!==null); }
 function mergeKV(remote){
   let changed = false;
@@ -741,6 +770,7 @@ function needUser(){ if (USER) return true; openLogin(); return false; }
 /* Every edit or deletion needs a reason. It goes to the Logs and the owners' Edit log. */
 let LAST_REASON = null;
 function askReason(kind, what, was, now){
+  if (!finished() && kind !== "After filing" && kind !== "Reopen") { logEditEv(kind, what, was, now, ""); return ""; }   // before filing: no pop-up, just logged
   if (LAST_REASON) { const r = LAST_REASON.r; logEditEv(kind, what, was, now, r); return r; }   // same tap already gave a reason (filed report)
   const head = kind==="Delete" ? "🗑️ DELETING" : kind==="After filing" ? "⚠️ CHANGING A FILED REPORT" : "✏️ EDITING";
   let r = "";
@@ -764,6 +794,38 @@ function guard(what){
   if (r === null) return false;
   p("e:"+uid("x"), {at: nowHM(), by: USER ? USER.name : "?", what: what + " (reason: " + r + ")"});
   return true;
+}
+
+/* ===================== FREEZE =====================
+   A ticked item is saved to the Sheet at once and locked (grey).
+   Cards and check times have a 🔒 Freeze button. Unfreezing is allowed and is written silently in the Notes. */
+const frozenKey = k => !!g("fz:"+k, null);
+function silentNote(text){ if (!S) return; const n = {at: nowHM(), by: USER ? USER.name : "?", text}; p("n:"+uid("n"), n); queue({action:"note", date:S.date, time:n.at, name:n.by, text}); logEv(text.slice(0,2)==="🔓" ? "Unfrozen" : "Frozen", text); }
+function setFreeze(k, label, on){
+  if (!needUser()) return;
+  if (on) { p("fz:"+k, {at: nowHM(), by: USER.name}); logEv("🔒 Frozen", label); toast("🔒 Frozen and sent to the Sheet"); }
+  else { p("fz:"+k, null); silentNote("🔓 Unfroze: " + label); }
+  applyFreeze(); syncNow();
+}
+function applyFreeze(){
+  if (!S) return;
+  document.querySelectorAll("[data-fz]").forEach(el => {
+    const k = el.dataset.fz, on = frozenKey(k);
+    el.classList.toggle("frozen", on);
+    el.querySelectorAll("input,select,textarea").forEach(i => { if (i.id !== "date") i.disabled = on || (!!finished() && false); });
+    let b = el.querySelector(":scope > h2 > .fzb") || el.querySelector("[data-fzbtn]");
+    if (!b && el.matches(".card") && el.querySelector(":scope > h2")) { b = document.createElement("button"); b.className = "fzb"; el.querySelector(":scope > h2").appendChild(b); }
+    if (!b) return;
+    const f = g("fz:"+k, null), pend = isPend("fz:"+k);
+    b.innerHTML = on ? (pend ? "⏳ Sending…" : `🔓 Unfreeze`) : "🔒 Freeze";
+    b.title = on ? `Frozen ${f.at} by ${f.by}` : "Save to the Sheet now and lock";
+    if (!b._w) { b._w = 1; b.addEventListener("click", e => { e.stopPropagation(); setFreeze(el.dataset.fz, el.dataset.fzl || el.dataset.fz, !frozenKey(el.dataset.fz)); }); }
+  });
+  document.querySelectorAll(".item[data-tid]").forEach(row => {
+    const id = row.dataset.tid, s = row.querySelector(".fzs"); if (!s) return;
+    const pend = isPend("t:"+id), fr = row.classList.contains("frozen");
+    s.className = "fzs" + (pend ? " wait" : ""); s.textContent = pend ? "⏳ sending to Sheet…" : fr ? "🔒 saved to Sheet" : "🔓 unlocked: tap the row to untick";
+  });
 }
 
 /* ===================== WHEEL PICKER (temperature dial) ===================== */
@@ -793,7 +855,7 @@ function wheel(cfg, slotTime){
     if (old !== "" && old !== null && askReason("Edit", `${slotTime} ${cfg.label.replace("🧊 ","")} temperature`, old+"°C", v+"°C") === null) { renderSlots(); return; }
     p(key, v); stamp(slotTime); lastWheel = Date.now(); logEv("Temperature", `${slotTime} ${cfg.label.replace("🧊 ","")} = ${v}°C${v > cfg.limit ? " ⚠️ OUT OF RANGE" : ""}`);
     wrap.className = "wheelwrap set" + (v > cfg.limit ? " bad" : "");
-    updateSlotHead(slotTime); progress(); syncSoon();
+    updateSlotHead(slotTime); progress(); syncNow();
   };
   w.addEventListener("scroll", () => { mark(); if (busy) return; lastWheel = Date.now(); clearTimeout(tmr); tmr = setTimeout(() => pick(mark()), 220); }, {passive:true});
   w.addEventListener("click", e => { const it = e.target.closest(".it"); if (!it) return; const i = idxOf(it.dataset.v); busy = true; w.scrollTo({top:i*IH, behavior:"smooth"}); setTimeout(() => busy=false, 400); pick(i); });
@@ -814,13 +876,14 @@ function renderList(el, list){
     if (it.t==="h"){ const g2=document.createElement("div"); g2.className="grp"; g2.innerHTML=fmt(it.text); el.appendChild(g2); return; }
     if (it.t==="w"){ const w=document.createElement("div"); w.className="warnbox"; w.innerHTML=fmt(it.text.replace(/!!/g,"")); el.appendChild(w); return; }
     n++;
-    const id = it.id, html = it.html || fmt(it.text), tk = tick(id);
-    const row = document.createElement("div"); row.id = "it-"+id;
-    row.className = "item"+(tk?" done":"")+(it.photo?" locked":"");
+    const id = it.id, html = it.html || fmt(it.text), tk = tick(id), fr = tk && !g("uo:"+id, null);
+    const row = document.createElement("div"); row.id = "it-"+id; row.dataset.tid = id;
+    row.className = "item"+(tk?" done":"")+(it.photo?" locked":"")+(fr?" frozen":"");
     row.innerHTML = `<div class="box">${tk?"✓":""}</div><div class="txt">${n}. ${html}
-      ${tk?`<div class="when">Done ${tk.at}${tk.by?" by "+esc(tk.by):""}</div>`:""}
-      ${it.photo?photoUI(id):""}</div>`;
-    if (!it.photo) row.addEventListener("click", () => toggle(id, it));
+      ${tk?`<div class="when">Done <span class="tstamp">${tk.at} </span>${tk.by?"by "+esc(tk.by):""}</div><div class="fzs"></div>`:""}
+      ${it.photo && !fr?photoUI(id):""}</div>${tk?`<button class="fzb">${fr?"🔓":"🔒"}</button>`:""}`;
+    if (tk) row.querySelector(".fzb").addEventListener("click", e => { e.stopPropagation(); unfreezeItem(id, it, fr); });
+    if (!it.photo) row.addEventListener("click", () => { if (row.classList.contains("frozen")) { toast("🔒 Frozen. Tap 🔓 to change it."); return; } toggle(id, it); });
     el.appendChild(row);
   });
   el.querySelectorAll("input[type=file]").forEach(inp => inp.addEventListener("change", onPhoto));
@@ -833,7 +896,7 @@ function photoUI(id){
 function updateSlotHead(t){
   const el = $("sh-"+t.replace(":","")); if (!el) return;
   const at = g(`s:${t}:at`, null);
-  el.textContent = at ? `✓ ${at.at} by ${at.by}` : "not done yet";
+  el.innerHTML = at ? `✓ <span class="tstamp">${at.at} </span>by ${esc(at.by)}` : "not done yet";
   [FREEZER, ...FRIDGES].forEach(c => { const n = $(`wn-${t.replace(":","")}-${c.key}`); const v = g(`s:${t}:${c.key}`, "");
     if (n) n.textContent = v==="" ? "scroll or tap" : (+v > c.limit ? `⚠️ over ${c.limit}°` : "✓ saved"); });
 }
@@ -842,8 +905,8 @@ function renderSlots(){
   TPL.slots.forEach((t, i) => {
     const [dark, light] = SLOT_COLORS[i % SLOT_COLORS.length];
     const at = g(`s:${t}:at`, null);
-    const d = document.createElement("div"); d.className = "slot"; d.id = "slot-"+t.replace(":",""); d.style.background = light;
-    d.innerHTML = `<div class="t"><span class="pill" style="background:${dark}">${t}</span><small id="sh-${t.replace(":","")}" style="color:${dark}">${at?`✓ ${at.at} by ${esc(at.by)}`:"not done yet"}</small></div>
+    const d = document.createElement("div"); d.className = "slot"; d.id = "slot-"+t.replace(":",""); d.style.background = light; d.dataset.fz = "slot:"+t; d.dataset.fzl = t+" toilet + fridge check";
+    d.innerHTML = `<div class="t"><span class="pill" style="background:${dark}">${t}</span><small id="sh-${t.replace(":","")}" style="color:${dark};flex:1">${at?`✓ <span class="tstamp">${at.at} </span>by ${esc(at.by)}`:"not done yet"}</small><button class="fzb" data-fzbtn></button></div>
       <div class="toggles"><div class="tg ${g(`s:${t}:toilets`)?"on":""}" data-s="${t}" data-k="toilets">🚻 Toilets OK</div><div class="tg ${g(`s:${t}:doors`)?"on":""}" data-s="${t}" data-k="doors">🧊 Fridge doors closed</div></div>
       <div class="temps"></div>`;
     const temps = d.querySelector(".temps");
@@ -854,7 +917,7 @@ function renderSlots(){
     if(!needUser() || !guard(`${b.dataset.s} ${b.dataset.k}`)) return;
     const k = `s:${b.dataset.s}:${b.dataset.k}`;
     if (g(k) && askReason("Delete", `${b.dataset.s} ${b.dataset.k==="toilets" ? "Toilets OK" : "Fridge doors closed"} tick`) === null) return;
-    p(k, !g(k)); stamp(b.dataset.s); logEv(g(k) ? "Ticked" : "Unticked", `${b.dataset.s} ${b.dataset.k==="toilets" ? "Toilets OK" : "Fridge doors closed"}`); b.classList.toggle("on", !!g(k)); updateSlotHead(b.dataset.s); progress(); syncSoon(); }));
+    p(k, !g(k)); stamp(b.dataset.s); logEv(g(k) ? "Ticked" : "Unticked", `${b.dataset.s} ${b.dataset.k==="toilets" ? "Toilets OK" : "Fridge doors closed"}`); b.classList.toggle("on", !!g(k)); updateSlotHead(b.dataset.s); progress(); syncNow(); }));
 }
 function stamp(t){ p(`s:${t}:at`, {at: nowHM(), by: USER ? USER.name : ""}); }
 function renderStock(){
@@ -862,9 +925,9 @@ function renderStock(){
   const el = $("stockList"); el.innerHTML = "";
   TPL.stock.items.filter(Boolean).forEach(name => {
     const v = g("st:"+name, "");
-    const r = document.createElement("div"); r.className = "stk";
-    r.innerHTML = `<div>${esc(name)}</div><div class="toggles">${["OK","LOW","OUT"].map(o => `<div class="tg ${o==="LOW"?"low":o==="OUT"?"out":""} ${v===o?"on":""}" data-v="${o}">${o}</div>`).join("")}</div>`;
-    r.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => { if(!needUser() || !guard("supplies "+name))return; const was = g("st:"+name, ""); if (was === b.dataset.v) return; if (was && askReason("Edit", "Supplies: "+name, was, b.dataset.v) === null) return; p("st:"+name, b.dataset.v); logEv("Supplies", `${name}: ${b.dataset.v}`); renderStock(); progress(); syncSoon(); }));
+    const r = document.createElement("div"); r.className = "stk"; r.dataset.fz = "st:"+name; r.dataset.fzl = "Supplies: "+name;
+    r.innerHTML = `<div>${esc(name)}</div><div class="toggles">${["OK","LOW","OUT"].map(o => `<div class="tg ${o==="LOW"?"low":o==="OUT"?"out":""} ${v===o?"on":""}" data-v="${o}">${o}</div>`).join("")}${v?`<button class="fzb" data-fzbtn></button>`:""}</div>`;
+    r.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => { if(!needUser() || !guard("supplies "+name))return; const was = g("st:"+name, ""); if (was === b.dataset.v) return; if (was && askReason("Edit", "Supplies: "+name, was, b.dataset.v) === null) return; p("st:"+name, b.dataset.v); p("fz:st:"+name, {at: nowHM(), by: USER.name}); logEv("Supplies", `${name}: ${b.dataset.v}`); renderStock(); applyFreeze(); progress(); syncNow(); }));
     el.appendChild(r);
   });
 }
@@ -910,6 +973,9 @@ function renderLive(){
   $("setupMsg").hidden = !!SCRIPT_URL;
   $("lockedMsg").hidden = !finished();
   renderNotes(); netStatus(); tick2();
+  syncPick("lastVendorPick", "lastVendor", VENDORS); syncPick("earlyPick", "earlyReason", EARLY);
+  $("earlyBox").hidden = g("f:closedEarly","") !== "YES";
+  applyFreeze();
 }
 function progress(){
   if (!S) return 0;
@@ -929,8 +995,16 @@ function toggle(id, it){
   const tk = tick(id);
   if (tk && askReason("Delete", "Tick: "+plain(it.label||it.text), `done ${tk.at} by ${tk.by||"?"}`, "not done") === null) return;
   p("t:"+id, tick(id) ? null : {at: nowHM(), by: USER.name});
+  if (tick(id)) p("uo:"+id, null);          // a new tick is frozen straight away
   logEv(tick(id) ? "Ticked" : "Unticked", plain(it.label||it.text));
-  renderLive(); syncSoon();
+  renderLive(); syncNow();
+}
+function unfreezeItem(id, it, fr){
+  if (!needUser()) return;
+  const label = plain(it.label||it.text);
+  if (fr) { p("uo:"+id, true); silentNote("🔓 Unfroze: " + label); }
+  else { p("uo:"+id, null); logEv("🔒 Frozen", label); }
+  renderLive(); syncNow();
 }
 function onPhoto(e){
   const id = e.target.dataset.id, file = e.target.files[0]; if (!file || !needUser() || !guard("photo "+id)) return;
@@ -997,7 +1071,7 @@ function record(){
 /* ---------- sync: merge state with the other devices, then update the Sheet row ---------- */
 const setSync = t => $("syncTxt").textContent = t;
 let syncTimer = null, syncing = false;
-function syncSoon(){ clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 2000); }
+function syncSoon(){ clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 300); }
 async function syncNow(){
   netStatus();
   if (!S) return;
@@ -1007,9 +1081,10 @@ async function syncNow(){
   syncing = true;
   try {
     Object.keys(pendingPhotos).forEach(uploadPhoto); flushOutbox(); flushLogs();
-    const sentDirty = dirty; dirty = false;
+    const sentDirty = dirty; dirty = false; const sentPend = Object.assign({}, S.local.pend || {});
     const r = await post({action:"state", date:S.date, kv:S.kv, device:DEVICE});
     if (r.ok) {
+      Object.keys(sentPend).forEach(k => { if (S.local.pend && S.local.pend[k] === sentPend[k]) delete S.local.pend[k]; }); persist(); applyFreeze();
       const changed = mergeKV(r.kv);
       if (r.devices) { DEVICES = r.devices; lsSet("tk-devices", DEVICES); renderDevices(); }
       if (changed && !$("live").hidden && Date.now()-lastWheel > 4000 && !["INPUT","TEXTAREA"].includes((document.activeElement||{}).tagName)) renderLive();
@@ -1443,6 +1518,42 @@ async function report(action, extra){
   catch(e){ $("repNote").textContent = "⚠️ No signal."; }
 }
 
+/* ===================== DROPDOWNS ===================== */
+const VENDORS = ["Braai Diba","Wild Pitta","Sai Smash","Little Watan","The Sweet Spot","The Bar","Rana Pizzeria"];
+const EARLY = ["Quiet / low footfall","Vendor sold out","Vendor short of staff","Bad weather","Equipment or power fault","Water supply issue","Private event / hire","Manager decision"];
+function syncPick(pickId, fieldId, opts){
+  const sel = $(pickId), v = g("f:"+fieldId, "");
+  if (!sel.options.length) sel.innerHTML = `<option value="">Choose…</option>` + opts.map(o => `<option>${esc(o)}</option>`).join("") + `<option value="__other">✏️ Other (type it)</option>`;
+  const custom = v && !opts.includes(v);
+  if (document.activeElement !== sel) sel.value = custom ? "__other" : v;
+  $(fieldId).hidden = !(custom || sel.value === "__other");
+}
+function wirePick(pickId, fieldId, label){
+  $(pickId).addEventListener("change", e => {
+    if (!needUser() || !guard(label)) { renderLive(); return; }
+    const v = e.target.value;
+    if (v === "__other") { $(fieldId).hidden = false; $(fieldId).value = ""; $(fieldId).focus(); return; }
+    p("f:"+fieldId, v); logEv("Changed", `${label} = ${v}`); $(fieldId).hidden = true; syncNow();
+  });
+}
+wirePick("lastVendorPick", "lastVendor", "Last vendor");
+wirePick("earlyPick", "earlyReason", "Early closing reason");
+
+/* show or hide times on this device */
+let SHOW_TIMES = lsGet("tk-times", true);
+function applyTimes(){ document.body.classList.toggle("notimes", !SHOW_TIMES); $("timesBtn").textContent = SHOW_TIMES ? "🕒 Times on" : "🕒 Times off"; }
+$("timesBtn").addEventListener("click", () => { SHOW_TIMES = !SHOW_TIMES; lsSet("tk-times", SHOW_TIMES); applyTimes(); });
+applyTimes();
+
+/* never lose the last tap: send everything when the tab is hidden or closed */
+function beacon(){
+  try { if (!S || !SCRIPT_URL || !S.local.pend || !Object.keys(S.local.pend).length) return;
+    navigator.sendBeacon(SCRIPT_URL, new Blob([JSON.stringify({action:"state", date:S.date, kv:S.kv, device:DEVICE})], {type:"text/plain;charset=utf-8"})); } catch(e) {}
+}
+window.addEventListener("pagehide", beacon);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") beacon(); });
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e) {}
+
 /* ===================== WIRE UP ===================== */
 function init(date){ load(date); const s = lsGet("tk-sec", null); SEC = s && s.date===date ? s.sec : autoSec(); renderLive(); showSec(SEC); syncSoon(); }
 $("date").addEventListener("change", e => init(e.target.value || todayISO()));
@@ -1454,12 +1565,12 @@ FIELDS.concat(["started"]).forEach(k => {
     if (was && was !== now && !finished()) {
       if (askReason(now ? "Edit" : "Delete", FIELD_NAMES[k]||k, was, now || "(empty)") === null) { e.target.value = was; if (k==="started") p("started", was); else p("f:"+k, was); syncSoon(); return; }
     } else logEv("Changed", `${FIELD_NAMES[k]||k} = ${now}`);
-    e.target.dataset.orig = now;
+    e.target.dataset.orig = now; syncNow();
   });
 });
 $("started").addEventListener("input", e => { if (!needUser() || !guard("start time")) { e.target.value = g("started",""); return; } p("started", e.target.value); syncSoon(); });
 FIELDS.forEach(k => $(k).addEventListener("input", e => { if (!needUser() || !guard("changed "+k)) { e.target.value = g("f:"+k,""); return; } p("f:"+k, e.target.value); syncSoon(); if (k==="vendorClose"||k==="cleanStart") renderCps(); }));
-document.querySelectorAll("[data-yn]").forEach(b => b.addEventListener("click", () => { if (!needUser() || !guard("closed early")) return; const was = g("f:"+b.dataset.yn, ""); if (was === b.dataset.v) return; if (was && askReason("Edit", "Closed early?", was, b.dataset.v) === null) return; p("f:"+b.dataset.yn, b.dataset.v); logEv("Closed early?", b.dataset.v); renderLive(); syncSoon(); }));
+document.querySelectorAll("[data-yn]").forEach(b => b.addEventListener("click", () => { if (!needUser() || !guard("closed early")) return; const was = g("f:"+b.dataset.yn, ""); if (was === b.dataset.v) return; if (was && askReason("Edit", "Closed early?", was, b.dataset.v) === null) return; p("f:"+b.dataset.yn, b.dataset.v); logEv("Closed early?", b.dataset.v); renderLive(); syncNow(); }));
 document.querySelectorAll("[data-sec]").forEach(b => b.addEventListener("click", () => showSec(b.dataset.sec)));
 document.querySelectorAll("[data-save]").forEach(b => b.addEventListener("click", async () => { if (!needUser()) return; logEv("💾 Saved", b.dataset.save); await syncNow(); toast(SCRIPT_URL ? "💾 Saved and sent" : "💾 Saved on this device"); }));
 $("finishBtn").addEventListener("click", finishShift);
