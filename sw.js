@@ -1,5 +1,5 @@
 // Offline support: keeps a copy of the checklist page on the iPad so it opens with no WiFi.
-const CACHE = "tk-checklist-v8";
+const CACHE = "tk-checklist-v9";
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./dashboard.html"]))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {

@@ -184,6 +184,32 @@
   .fzs{font-size:12px;font-weight:800;color:#546E7A;margin-top:3px}
   .fzs.wait{color:#B26A00}
   body.notimes .tstamp{display:none!important}
+  /* login dropdown */
+  #loginSel{width:100%;font-size:20px;font-weight:800;padding:14px;border:3px solid var(--navy);border-radius:12px;background:#fff}
+  /* manager edit mode */
+  #editBtn{background:#FFD54F;color:#1b1f24;border:0;border-radius:10px;padding:8px 12px;font-weight:900;font-size:14px;cursor:pointer}
+  body.editing #editBtn{background:#C62828;color:#fff}
+  .edc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .edc button{min-width:44px;height:44px;border-radius:10px;border:2px solid #90a4ae;background:#fff;font-size:20px;cursor:pointer}
+  .edc button.del{border-color:#e57373} .edc button.add{border-color:#2E7D32}
+  body.editing .item{cursor:default;background:#FFFDE7!important;border-left:5px solid #FFD54F}
+  body.editing .item .box,body.editing .item .fzb,body.editing .item .photo,body.editing .item .fzs{display:none}
+  body.editing .grp,body.editing .warnbox{border-left:5px solid #FFD54F}
+  #editBar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1b1f24;color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  #editBar button{font-size:17px;font-weight:900;border-radius:12px;padding:12px 16px;border:0;cursor:pointer}
+  #undoBtn{background:#fff;color:#1b1f24} #undoBtn:disabled{opacity:.4} #editDone{background:#2E7D32;color:#fff}
+  body.editing main#live{padding-bottom:90px}
+  /* report calendar */
+  .cal{padding:12px}
+  .calhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .calhd b{font-size:18px} .calhd button{width:48px;height:44px;border-radius:10px;border:2px solid #b8c3cf;background:#fff;font-size:20px;cursor:pointer}
+  .calg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .calg .dn{text-align:center;font-size:12px;font-weight:800;color:#607d8b}
+  .calg .d{aspect-ratio:1;border-radius:10px;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:16px;cursor:pointer;background:#eef1f4;color:#90a4ae}
+  .calg .d small{font-size:10px;font-weight:800;margin-top:1px}
+  .calg .d.ok{background:#C8E6C9;color:#1B5E20} .calg .d.part{background:#FFE082;color:#6b4e00} .calg .d.open{background:#FFCC80;color:#7a3e00} .calg .d.none{background:#FFCDD2;color:#8e0000}
+  .calg .d.today{border-color:var(--navy)} .calg .d.fut{cursor:default;opacity:.5}
+  .calkey{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:10px;color:#455a64} .calkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
   #setupMsg{background:#C62828;color:#fff;border:0;font-size:15px;font-weight:700}
   /* ===== PHONE STYLE (iPhone, or forced in Settings) ===== */
   body.phone header.top{padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
@@ -211,7 +237,7 @@
 <header class="top">
   <h1>TERMINAL KINGSTON DAILY CHECKLIST</h1>
   <div class="sub">Unit 2, 2A Clarence Street, Kingston upon Thames KT1 1PB · Opens 11:00 · Licensed till 23:00</div>
-  <div class="who"><span id="whoTxt">Not logged in</span><span><span id="netTxt"></span> <button id="timesBtn">🕒 Times</button> <button id="switchBtn">👤 Switch</button></span></div>
+  <div class="who"><span id="whoTxt">Not logged in</span><span><span id="netTxt"></span> <button id="editBtn" hidden>✏️ Edit checklist</button> <button id="timesBtn">🕒 Times</button> <button id="switchBtn">👤 Switch</button></span></div>
   <div class="tabs"><button id="tabLive" class="on">✅ Checklist</button><button id="tabNotes">🎙 Notes</button><button id="tabMgr">🔒 Manager</button></div>
   <div id="liveHead">
     <div class="bar"><i id="prog"></i></div>
@@ -299,7 +325,15 @@
     <button class="btn dark big" id="finishBtn">📁 File final report to Drive</button></div>
   <div class="pad note" style="text-align:center">Filing makes the PDF, saves it in Google Drive and locks the day. Everything is logged.</div>
   </div>
+  <section class="card" id="calCard"><h2>📅 REPORTS CALENDAR</h2><div class="cal">
+    <div class="calhd"><button id="calPrev">◀</button><b id="calTitle"></b><button id="calNext">▶</button></div>
+    <div class="calg" id="calGrid"></div>
+    <div class="calkey"><span><i style="background:#C8E6C9"></i>Filed, 100%</span><span><i style="background:#FFE082"></i>Filed, steps missed</span><span><i style="background:#FFCC80"></i>Started, NOT filed</span><span><i style="background:#FFCDD2"></i>No report</span></div>
+    <div class="note" id="calNote" style="margin-top:8px">Tap a day to open it.</div>
+  </div></section>
 </main>
+<div id="editBar" hidden><button id="undoBtn" disabled>↩️ Undo</button><button id="editDone">✅ Done editing</button></div>
+<div id="calOv" class="overlay" hidden><div class="sheet"><h3 id="calOvT"></h3><div class="pad" id="calOvB"></div></div></div>
 
 <!-- ===================== NOTES ===================== -->
 <main id="notesView" hidden>
@@ -445,9 +479,14 @@
 <!-- ===================== OVERLAYS ===================== -->
 <div id="loginOv" class="overlay" hidden><div class="sheet">
   <h3>👤 Who's working?</h3>
-  <div id="loginNames" class="names"></div>
+  <div class="pad"><select id="loginSel"></select></div>
+  <div id="loginAdd" class="pad" hidden style="padding-top:0">
+    <label class="f">New staff member's name</label><input type="text" id="loginNew" placeholder="Full name" autocomplete="off">
+    <div class="btnrow" style="padding:10px 0 0"><button class="btn green big" id="loginAddGo">➕ Add and log in</button></div>
+  </div>
+  <div id="loginNames" hidden></div>
   <div id="loginPinBox" class="pad" hidden>
-    <label class="f">PIN for <b id="loginWho"></b></label>
+    <label class="f">Code for <b id="loginWho"></b></label>
     <input type="password" id="loginPin" inputmode="numeric" maxlength="8" autocomplete="off">
     <div class="btnrow" style="padding:10px 0 0"><button class="btn dark big" id="loginGo">Log in</button></div>
   </div>
@@ -742,24 +781,46 @@ const tick = id => g("t:"+id, null);     // {at, by} or null
 /* ===================== LOGIN ===================== */
 function showWho(){ $("whoTxt").innerHTML = USER ? `👤 <b>${esc(USER.name)}</b>${USER.role==="manager"?" (mgr)":""} · ${esc(DEVICE.name)}` : `👤 Not logged in · ${esc(DEVICE.name)}`; }
 let loginPick = null;
+const OWNER = {id:"mgr-abhishek", name:"Abhishek", role:"manager"};    // always in the list, needs the manager code
+function staffList(){ const s = TPL.staff.filter(x => x.name); return s.some(x => x.name.trim().toLowerCase()==="abhishek") ? s : [OWNER, ...s]; }
 function openLogin(){
-  loginPick = null; $("loginPin").value = ""; $("loginPinBox").hidden = true;
-  const staff = TPL.staff.filter(s => s.name);
-  $("loginFree").hidden = !!staff.length; $("loginNames").hidden = !staff.length;
-  $("loginNames").innerHTML = staff.map(s => `<button data-sid="${s.id}">${esc(s.name)}</button>`).join("");
-  $("loginNames").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-    $("loginNames").querySelectorAll("button").forEach(x => x.classList.toggle("sel", x===b));
-    loginPick = TPL.staff.find(s => s.id===b.dataset.sid); $("loginWho").textContent = loginPick.name;
-    $("loginPinBox").hidden = false; setTimeout(() => $("loginPin").focus(), 50); }));
+  loginPick = null; $("loginPin").value = ""; $("loginPinBox").hidden = true; $("loginAdd").hidden = true; $("loginFree").hidden = true;
+  $("loginSel").innerHTML = `<option value="">Choose your name…</option>` + staffList().map(s => `<option value="${esc(s.id)}">${esc(s.name)}${s.role==="manager"?" 🔒":""}</option>`).join("") + `<option value="__add">➕ Add new staff</option>`;
   $("loginOv").hidden = false;
+}
+function onLoginPick(){
+  const v = $("loginSel").value; $("loginPinBox").hidden = true; $("loginAdd").hidden = v !== "__add"; loginPick = null;
+  if (v === "__add") { setTimeout(() => $("loginNew").focus(), 50); return; }
+  if (!v) return;
+  loginPick = staffList().find(s => s.id === v);
+  if (loginPick.role === "manager" || loginPick.pinHash) { $("loginWho").textContent = loginPick.name; $("loginPin").value = ""; $("loginPinBox").hidden = false; setTimeout(() => $("loginPin").focus(), 50); }
+  else setUser({name: loginPick.name, role: "staff"});
 }
 async function doLogin(){
   if (!loginPick) return;
-  if (loginPick.pinHash && await sha($("loginPin").value.trim()) !== loginPick.pinHash) { alert("Wrong PIN"); $("loginPin").value=""; return; }
-  setUser({name: loginPick.name, role: loginPick.role||"staff"});
+  const pin = $("loginPin").value.trim();
+  const ok = loginPick.pinHash ? (await sha(pin)) === loginPick.pinHash : pin === String(TPL.pin || "6069");
+  if (!ok) { alert("Wrong code"); $("loginPin").value = ""; return; }
+  setUser({name: loginPick.name, role: loginPick.role || "staff"});
+}
+async function addStaffLogin(){
+  const n = $("loginNew").value.trim().replace(/\s+/g, " ");
+  if (!n) { $("loginNew").focus(); return; }
+  if (!staffList().some(s => s.name.toLowerCase() === n.toLowerCase())) {
+    TPL.staff.push({id: uid("p"), name: n, role: "staff"}); pushTpl("Staff added: " + n);
+  }
+  setUser({name: n, role: "staff"});
+}
+/* save a template change made outside Settings (new staff, inline checklist edits) and send it to all devices */
+let tplTimer = null;
+function pushTpl(why){
+  TPL.version = (TPL.version||0) + 1; TPL.savedAt = new Date().toLocaleString("en-GB");
+  lsSet("tk-template", TPL); logEv("Checklist changed", why + " (v" + TPL.version + ")");
+  clearTimeout(tplTimer);
+  tplTimer = setTimeout(async () => { if (!SCRIPT_URL) return; try { await post({action:"template", template:TPL}); } catch(e) { toast("⚠️ No signal: checklist change saved on this device only"); } }, 1500);
 }
 function setUser(u){
-  USER = u; lsSet("tk-user", USER); $("loginOv").hidden = true; showWho(); logEv("Logged in", USER.role);
+  USER = u; lsSet("tk-user", USER); $("loginOv").hidden = true; showWho(); logEv("Logged in", USER.role); setEditing(false);
   if (!g("lead")) { p("lead", USER.name); if (!g("started")) p("started", nowHM()); }
   if (!g("staff:"+USER.name)) p("staff:"+USER.name, true);
   renderLive(); checkHandover(); syncSoon();
@@ -870,12 +931,17 @@ function wheel(cfg, slotTime){
 let lastWheel = 0;
 
 /* ===================== LIVE RENDER ===================== */
+function edCtl(key, id){
+  return `<div class="edc" data-k="${key}" data-id="${esc(id)}"><button data-a="edit" title="Edit wording">✏️</button><button data-a="up" title="Move up">⬆️</button><button data-a="down" title="Move down">⬇️</button><button data-a="del" class="del" title="Delete">🗑️</button><button data-a="add" class="add" title="Add a question below">➕</button></div>`;
+}
 function renderList(el, list){
   el.innerHTML = ""; let n = 0;
+  const key = el.id==="openList" ? "opening" : el.id==="closeList" ? "closing" : null, ed = EDITING && key;
   list.forEach(it => {
-    if (it.t==="h"){ const g2=document.createElement("div"); g2.className="grp"; g2.innerHTML=fmt(it.text); el.appendChild(g2); return; }
-    if (it.t==="w"){ const w=document.createElement("div"); w.className="warnbox"; w.innerHTML=fmt(it.text.replace(/!!/g,"")); el.appendChild(w); return; }
+    if (it.t==="h"){ const g2=document.createElement("div"); g2.className="grp"; g2.innerHTML=fmt(it.text) + (ed ? edCtl(key, it.id) : ""); el.appendChild(g2); return; }
+    if (it.t==="w"){ const w=document.createElement("div"); w.className="warnbox"; w.innerHTML=fmt(it.text.replace(/!!/g,"")) + (ed ? edCtl(key, it.id) : ""); el.appendChild(w); return; }
     n++;
+    if (ed) { const row = document.createElement("div"); row.className = "item"; row.innerHTML = `<div class="txt">${n}. ${it.bin ? "🗑️ Bins (changes by itself on bin nights)" : (it.html || fmt(it.text))}${edCtl(key, it.id)}</div>`; el.appendChild(row); return; }
     const id = it.id, html = it.html || fmt(it.text), tk = tick(id), fr = tk && !g("uo:"+id, null);
     const row = document.createElement("div"); row.id = "it-"+id; row.dataset.tid = id;
     row.className = "item"+(tk?" done":"")+(it.photo?" locked":"")+(fr?" frozen":"");
@@ -973,6 +1039,7 @@ function renderLive(){
   $("setupMsg").hidden = !!SCRIPT_URL;
   $("lockedMsg").hidden = !finished();
   renderNotes(); netStatus(); tick2();
+  renderCal(); $("editBtn").hidden = !(USER && USER.role === "manager");
   syncPick("lastVendorPick", "lastVendor", VENDORS); syncPick("earlyPick", "earlyReason", EARLY);
   $("earlyBox").hidden = g("f:closedEarly","") !== "YES";
   applyFreeze();
@@ -988,6 +1055,94 @@ function progress(){
   try { secPct(); } catch(e) {}
   return pc;
 }
+
+/* ===================== MANAGER: EDIT THE CHECKLIST IN PLACE ===================== */
+let EDITING = false; const UNDO = [];
+function setEditing(on){
+  EDITING = !!on && !!USER && USER.role === "manager";
+  document.body.classList.toggle("editing", EDITING);
+  $("editBtn").hidden = !(USER && USER.role === "manager");
+  $("editBtn").textContent = EDITING ? "✏️ Editing…" : "✏️ Edit checklist";
+  $("editBar").hidden = !EDITING; updUndo();
+  if (S) renderLive();
+}
+function updUndo(){ $("undoBtn").disabled = !UNDO.length; $("undoBtn").textContent = `↩️ Undo${UNDO.length ? " (" + UNDO.length + ")" : ""}`; }
+function snap(){ UNDO.push(JSON.stringify({opening: TPL.opening, closing: TPL.closing})); while (UNDO.length > 3) UNDO.shift(); updUndo(); }
+function edAction(key, id, a){
+  const list = TPL[key], i = list.findIndex(x => x.id === id); if (i < 0) return;
+  const it = list[i], name = plain(it.text || "Bins");
+  if (a === "edit") {
+    if (it.t === "bins") { toast("The bins step writes itself from the bin nights"); return; }
+    const v = prompt("✏️ Edit the wording:", it.text); if (v === null || !v.trim() || v.trim() === it.text) return;
+    snap(); it.text = v.trim(); pushTpl(`Edited "${name}" to "${plain(it.text)}"`);
+  } else if (a === "up" || a === "down") {
+    const j = i + (a === "up" ? -1 : 1); if (j < 0 || j >= list.length) return;
+    snap(); [list[i], list[j]] = [list[j], list[i]]; pushTpl(`Moved "${name}" ${a}`);
+  } else if (a === "del") {
+    if (!confirm(`🗑️ Delete this?\n\n${name}`)) return;
+    snap(); list.splice(i, 1); pushTpl(`Deleted "${name}"`);
+  } else if (a === "add") {
+    const v = prompt("➕ New question (it goes below this one).\nTip: start with # for a heading."); if (v === null || !v.trim()) return;
+    const head = v.trim().startsWith("#");
+    snap(); list.splice(i + 1, 0, head ? {t:"h", id: uid("h"), text: v.trim().replace(/^#+\s*/, "")} : {t:"i", id: uid("i"), text: v.trim()}); pushTpl(`Added "${plain(v.trim())}"`);
+  }
+  renderLive(); toast("✅ Saved for all devices");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".edc button"); if (!b || !EDITING) return;
+  e.stopPropagation(); const c = b.closest(".edc"); edAction(c.dataset.k, c.dataset.id, b.dataset.a);
+}, true);
+
+/* ===================== REPORTS CALENDAR ===================== */
+let CAL = lsGet("tk-cal", {days:{}, at:0}), CALM = todayISO().slice(0,7);
+async function loadCal(){
+  if (!SCRIPT_URL || !navigator.onLine) return;
+  try { const r = await get({action:"dashboard"}); if (!r.ok) return;
+    const days = {}; (r.rows||[]).forEach(o => { const d = String(o["Date"]||"").slice(0,10); if (!d) return;
+      days[d] = {pct: Number(o["Completion %"])||0, filed: !!o["Time finished"], pdf: o["PDF"]||"", lead: o["Name"]||"", missed: String(o["Missed steps"]||"").split(" | ").filter(Boolean)}; });
+    CAL = {days, at: Date.now()}; lsSet("tk-cal", CAL); renderCal(); } catch(e) {}
+}
+function dayInfo(d){
+  const x = CAL.days[d], t = todayISO();
+  if (d === S.date && d === t) return {cls: finished() ? (progress() >= 100 ? "ok" : "part") : "open", pct: progress()};
+  const firstDay = Object.keys(CAL.days).sort()[0];
+  if (!x) return {cls: d > t || !firstDay || d < firstDay ? "fut" : "none"};
+  return {cls: !x.filed ? "open" : x.pct >= 100 ? "ok" : "part", pct: x.pct, x};
+}
+function renderCal(){
+  const [y, m] = CALM.split("-").map(Number), first = new Date(y, m-1, 1), n = new Date(y, m, 0).getDate(), t = todayISO();
+  $("calTitle").textContent = first.toLocaleDateString("en-GB", {month:"long", year:"numeric"});
+  let h = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(d => `<div class="dn">${d}</div>`).join("") + "<div></div>".repeat((first.getDay()+6)%7);
+  let open = 0, none = 0;
+  for (let i = 1; i <= n; i++) { const d = `${CALM}-${String(i).padStart(2,"0")}`, f = dayInfo(d);
+    if (f.cls==="open" && d < t) open++; if (f.cls==="none") none++;
+    h += `<div class="d ${f.cls}${d===t?" today":""}" data-d="${d}">${i}${f.pct!==undefined && f.cls!=="none" ? `<small>${f.pct}%</small>` : ""}</div>`; }
+  $("calGrid").innerHTML = h;
+  $("calNote").innerHTML = (open || none) ? `<b style="color:#b71c1c">${open ? open + " day" + (open>1?"s":"") + " started but NOT filed" : ""}${open && none ? " · " : ""}${none ? none + " day" + (none>1?"s":"") + " with no report" : ""}</b> this month. Tap a day to open it.` : "Tap a day to open it.";
+  $("calGrid").querySelectorAll(".d:not(.fut)").forEach(el => el.addEventListener("click", () => openCalDay(el.dataset.d)));
+}
+function openCalDay(d){
+  const f = dayInfo(d), x = f.x, nice = parseISO(d).toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"});
+  const st = {ok:"✅ Filed, 100% done", part:"🟡 Filed, but steps were missed", open:"🟠 Started but NOT filed", none:"🔴 No report for this day"}[f.cls] || "";
+  const mgr = USER && USER.role === "manager";
+  $("calOvT").textContent = "📅 " + nice;
+  $("calOvB").innerHTML = `<div style="font-size:18px;font-weight:800;margin-bottom:8px">${st}</div>` +
+    (x ? `<div class="note">👤 ${esc(x.lead)} · ${x.pct}% done</div>` + (x.missed.length ? `<div style="margin-top:8px"><b>Missed:</b><br>${x.missed.slice(0,12).map(esc).join("<br>")}${x.missed.length>12?"<br>…":""}</div>` : "") : "") +
+    `<div class="btnrow" style="padding:14px 0 0;flex-wrap:wrap">` +
+    (x && x.pdf ? `<a class="btn dark big" href="${esc(x.pdf)}" target="_blank">📄 Open PDF</a>` : "") +
+    (d === S.date ? "" : f.cls === "open" || f.cls === "none" ? (mgr ? `<button class="btn green big" data-go="edit">✏️ Open and finish it</button>` : `<div class="note">Only a manager can open past days.</div>`) :
+      (mgr ? `<button class="btn big" data-go="reopen">✏️ Reopen to fix</button>` : "")) +
+    `<button class="btn big" data-go="close">Close</button></div>`;
+  $("calOvB").querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
+    $("calOv").hidden = true;
+    if (b.dataset.go === "edit") { $("date").value = d; init(d); window.scrollTo(0,0); toast("📅 Now editing " + nice); }
+    if (b.dataset.go === "reopen") reopenDay(d);
+  }));
+  $("calOv").hidden = false;
+}
+$("calPrev").addEventListener("click", () => { const [y,m] = CALM.split("-").map(Number); const d = new Date(y, m-2, 1); CALM = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; renderCal(); });
+$("calNext").addEventListener("click", () => { const [y,m] = CALM.split("-").map(Number); const d = new Date(y, m, 1); CALM = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; renderCal(); });
+$("calOv").addEventListener("click", e => { if (e.target.id === "calOv") $("calOv").hidden = true; });
 
 /* ===================== LIVE ACTIONS ===================== */
 function toggle(id, it){
@@ -1599,6 +1754,14 @@ $("archRefresh").addEventListener("click", () => loadArchive(true));
 $("archFind").addEventListener("input", () => { if (ARCH) renderArchive(); });
 $("switchBtn").addEventListener("click", openLogin);
 $("loginGo").addEventListener("click", doLogin);
+$("loginSel").addEventListener("change", onLoginPick);
+$("loginAddGo").addEventListener("click", addStaffLogin);
+$("loginNew").addEventListener("keydown", e => { if (e.key === "Enter") addStaffLogin(); });
+$("loginPin").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+$("editBtn").addEventListener("click", () => setEditing(!EDITING));
+$("editDone").addEventListener("click", () => { setEditing(false); toast("✅ Checklist saved for all devices"); });
+$("undoBtn").addEventListener("click", () => { if (!UNDO.length) return; const s = JSON.parse(UNDO.pop()); TPL.opening = s.opening; TPL.closing = s.closing; pushTpl("Undo"); updUndo(); renderLive(); toast("↩️ Undone"); });
+setTimeout(loadCal, 2500); setInterval(loadCal, 10*60*1000);
 $("loginPin").addEventListener("keydown", e => { if (e.key==="Enter") doLogin(); });
 $("loginFreeGo").addEventListener("click", () => { const n=$("loginName").value.trim(); if (n) setUser({name:n, role:"staff"}); });
 $("pinGo").addEventListener("click", () => { if ($("pinIn").value.trim()===MGR_CODE()) { unlocked=true; $("pinIn").value=""; logEv("Manager area opened", "code"); openMgr(); } else { logEv("⚠️ Wrong manager code", ""); alert("Wrong code"); } });
