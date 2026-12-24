@@ -323,9 +323,9 @@
 
   <div id="secLive" hidden>
   <div id="binBanner" class="banner" hidden></div>
-  <section class="card cp"><h2>⚡ TODAY'S FLASHES</h2>
-    <div id="cpList"></div>
-    <div class="pad note" id="devLine"></div>
+  <section class="card cp" id="cpCard"><h2 id="cpHead" style="cursor:pointer;display:flex;align-items:center;gap:8px"><span>⚡ TODAY'S FLASHES</span><span id="cpSum" style="margin-left:auto;font-size:13px;font-weight:800;opacity:.95"></span><span id="cpArrow" style="font-size:20px;line-height:1">▼</span></h2>
+    <div id="cpBody" hidden><div id="cpList"></div>
+    <div class="pad note" id="devLine"></div></div>
   </section>
   <section class="card"><h2>🌡️ TOILET AND FRIDGE CHECKS</h2>
     <div class="pad note"><b>Limits:</b> Freezer -18°C or colder · Fridges 5°C or below (legal max 8°C). Scroll each dial to the reading, or tap the number. Out of range? Recheck in 15 min and tell the manager.</div>
@@ -1515,7 +1515,12 @@ function renderCps(){
   }).join("") : `<div class="pad note">No checkpoints today.</div>`);
   $("cpList").querySelectorAll("[data-cp]").forEach(el => el.addEventListener("click", () => { const c = todayCps().find(x => x.id===el.dataset.cp); if (c) showCp(c, false); }));
   renderDevLine();
+  const done = list.filter(c => cpState(c)==="done").length, due = list.find(c => cpState(c)==="due"), miss = list.filter(c => cpState(c)==="miss").length;
+  $("cpSum").textContent = `${done}/${list.length} done` + (due ? " · NOW: " + due.time : miss ? ` · ${miss} missed` : "");
+  $("cpBody").hidden = !CP_OPEN; $("cpArrow").textContent = CP_OPEN ? "▲" : "▼";
 }
+let CP_OPEN = lsGet("tk-cp-open", false);
+$("cpHead").addEventListener("click", () => { CP_OPEN = !CP_OPEN; lsSet("tk-cp-open", CP_OPEN); $("cpBody").hidden = !CP_OPEN; $("cpArrow").textContent = CP_OPEN ? "▲" : "▼"; });
 /* edit today's checkpoints */
 let CPD = null;
 function cpEditor(box, list, onChange){
