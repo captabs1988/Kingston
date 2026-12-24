@@ -209,6 +209,20 @@
   .calg .d small{font-size:10px;font-weight:800;margin-top:1px}
   .calg .d.ok{background:#C8E6C9;color:#1B5E20} .calg .d.part{background:#FFE082;color:#6b4e00} .calg .d.open{background:#FFCC80;color:#7a3e00} .calg .d.none{background:#FFCDD2;color:#8e0000}
   .calg .d.today{border-color:var(--navy)} .calg .d.fut{cursor:default;opacity:.5}
+  .calmode{display:flex;gap:6px;margin-left:auto}
+  .calmode button{border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:10px;padding:6px 10px;font-weight:900;font-size:13px;cursor:pointer}
+  .calmode button.on{background:#fff;color:var(--navy)}
+  #calCard>h2{display:flex;align-items:center;gap:8px}
+  .mbar{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none} .mbar::-webkit-scrollbar{display:none}
+  .mbar button{flex:0 0 auto;border:2px solid #b8c3cf;background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+  .mbar button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .slist{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow-y:auto;padding:2px}
+  .sday{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;border-radius:12px;padding:10px 12px;border-left:6px solid #b0bec5;background:#f5f7f9;cursor:pointer}
+  .sday .dd{text-align:center;line-height:1.05} .sday .dd b{display:block;font-size:24px} .sday .dd small{font-size:12px;font-weight:800;color:#607d8b}
+  .sday .st{font-weight:800;font-size:15px} .sday .sub{font-size:12px;color:#607d8b;margin-top:2px}
+  .sday .pc{font-size:20px;font-weight:900}
+  .sday.ok{border-left-color:#2E7D32;background:#E8F5E9} .sday.part{border-left-color:#E0A800;background:#FFF8E1} .sday.open{border-left-color:#EF6C00;background:#FFF3E0} .sday.none{border-left-color:#C62828;background:#FFEBEE}
+  .sday.today{outline:3px solid var(--navy)}
   .calkey{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:10px;color:#455a64} .calkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
   #setupMsg{background:#C62828;color:#fff;border:0;font-size:15px;font-weight:700}
   /* ===== PHONE STYLE (iPhone, or forced in Settings) ===== */
@@ -338,9 +352,10 @@
     <button class="btn dark big" id="finishBtn">📁 File final report to Drive</button></div>
   <div class="pad note" style="text-align:center">Filing makes the PDF, saves it in Google Drive and locks the day. Everything is logged.</div>
   </div>
-  <section class="card" id="calCard"><h2>📅 REPORTS CALENDAR</h2><div class="cal">
-    <div class="calhd"><button id="calPrev">◀</button><b id="calTitle"></b><button id="calNext">▶</button></div>
-    <div class="calg" id="calGrid"></div>
+  <section class="card" id="calCard"><h2><span id="calH">📅 REPORTS</span><span class="calmode"><button data-cm="cal">📅 Calendar</button><button data-cm="scroll">📜 Scroll</button></span></h2><div class="cal">
+    <div id="calBox"><div class="calhd"><button id="calPrev">◀</button><b id="calTitle"></b><button id="calNext">▶</button></div>
+    <div class="calg" id="calGrid"></div></div>
+    <div id="scrollBox" hidden><div class="mbar" id="mbarTop"></div><div class="slist" id="sList"></div><div class="mbar" id="mbarBot" style="padding:8px 0 0"></div></div>
     <div class="calkey"><span><i style="background:#C8E6C9"></i>Filed, 100%</span><span><i style="background:#FFE082"></i>Filed, steps missed</span><span><i style="background:#FFCC80"></i>Started, NOT filed</span><span><i style="background:#FFCDD2"></i>No report</span></div>
     <div class="note" id="calNote" style="margin-top:8px">Tap a day to open it.</div>
   </div></section>
@@ -1123,7 +1138,39 @@ function dayInfo(d){
   if (!x) return {cls: d > t || !firstDay || d < firstDay ? "fut" : "none"};
   return {cls: !x.filed ? "open" : x.pct >= 100 ? "ok" : "part", pct: x.pct, x};
 }
+let CALMODE = lsGet("tk-calmode", "cal");
+function monthsList(){          // newest on the right, older to the left
+  const t = todayISO().slice(0,7), keys = Object.keys(CAL.days).map(d => d.slice(0,7));
+  let first = keys.sort()[0] || t; const out = [];
+  let [y, m] = first.split("-").map(Number);
+  while (`${y}-${String(m).padStart(2,"0")}` <= t) { out.push(`${y}-${String(m).padStart(2,"0")}`); m++; if (m > 12) { m = 1; y++; } }
+  return out;
+}
+function renderScroll(){
+  const t = todayISO(), months = monthsList();
+  if (!months.includes(CALM)) CALM = months[months.length-1];
+  const bar = months.map(mk => `<button data-m="${mk}" class="${mk===CALM?"on":""}">${new Date(mk+"-01T12:00:00").toLocaleDateString("en-GB",{month:"short", year: mk.slice(0,4)===t.slice(0,4)?undefined:"2-digit"})}</button>`).join("");
+  ["mbarTop","mbarBot"].forEach(id => { $(id).innerHTML = bar; $(id).querySelectorAll("button").forEach(b => b.addEventListener("click", () => { CALM = b.dataset.m; renderCal(); $("sList").scrollTop = 0; })); const on = $(id).querySelector(".on"); if (on) $(id).scrollLeft = on.offsetLeft - 40; });
+  const [y, m] = CALM.split("-").map(Number), n = new Date(y, m, 0).getDate();
+  const label = {ok:"✅ Filed, 100%", part:"🟡 Filed, steps missed", open:"🟠 Started, NOT filed", none:"🔴 No report"};
+  let h = "", open = 0, none = 0;
+  for (let i = n; i >= 1; i--) {              // today first, then backwards
+    const d = `${CALM}-${String(i).padStart(2,"0")}`; if (d > t) continue;
+    const f = dayInfo(d); if (f.cls === "fut") continue;
+    if (f.cls==="open" && d < t) open++; if (f.cls==="none") none++;
+    const dt = parseISO(d), x = f.x;
+    h += `<div class="sday ${f.cls}${d===t?" today":""}" data-d="${d}"><div class="dd"><b>${i}</b><small>${dt.toLocaleDateString("en-GB",{weekday:"short"})}</small></div>
+      <div><div class="st">${d===t?"Today · ":""}${label[f.cls]||""}</div><div class="sub">${x ? `👤 ${esc(x.lead)}${x.missed.length ? ` · ${x.missed.length} missed` : ""}${x.pdf ? " · 📄 PDF" : ""}` : d===t ? "In progress" : "Tap to open"}</div></div>
+      <div class="pc">${f.pct!==undefined && f.cls!=="none" ? f.pct+"%" : ""}</div></div>`;
+  }
+  $("sList").innerHTML = h || `<div class="note">No reports this month.</div>`;
+  $("sList").querySelectorAll(".sday").forEach(el => el.addEventListener("click", () => openCalDay(el.dataset.d)));
+  $("calNote").innerHTML = (open || none) ? `<b style="color:#b71c1c">${open ? open + " started but NOT filed" : ""}${open && none ? " · " : ""}${none ? none + " with no report" : ""}</b> in ${new Date(CALM+"-01T12:00:00").toLocaleDateString("en-GB",{month:"long"})}.` : "Tap a day to open it.";
+}
 function renderCal(){
+  $("calBox").hidden = CALMODE !== "cal"; $("scrollBox").hidden = CALMODE !== "scroll";
+  document.querySelectorAll("[data-cm]").forEach(b => b.classList.toggle("on", b.dataset.cm === CALMODE));
+  if (CALMODE === "scroll") return renderScroll();
   const [y, m] = CALM.split("-").map(Number), first = new Date(y, m-1, 1), n = new Date(y, m, 0).getDate(), t = todayISO();
   $("calTitle").textContent = first.toLocaleDateString("en-GB", {month:"long", year:"numeric"});
   let h = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(d => `<div class="dn">${d}</div>`).join("") + "<div></div>".repeat((first.getDay()+6)%7);
@@ -1154,6 +1201,7 @@ function openCalDay(d){
   }));
   $("calOv").hidden = false;
 }
+document.querySelectorAll("[data-cm]").forEach(b => b.addEventListener("click", () => { CALMODE = b.dataset.cm; lsSet("tk-calmode", CALMODE); renderCal(); }));
 $("calPrev").addEventListener("click", () => { const [y,m] = CALM.split("-").map(Number); const d = new Date(y, m-2, 1); CALM = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; renderCal(); });
 $("calNext").addEventListener("click", () => { const [y,m] = CALM.split("-").map(Number); const d = new Date(y, m, 1); CALM = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; renderCal(); });
 $("calOv").addEventListener("click", e => { if (e.target.id === "calOv") $("calOv").hidden = true; });
