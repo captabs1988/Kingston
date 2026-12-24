@@ -231,7 +231,19 @@
   body.phone #cpScreen .big{font-size:48px} body.phone #cpScreen h2{font-size:24px} body.phone #cpScreen .cpl div{font-size:18px;padding:13px}
   body.phone #board .now{font-size:38px} body.phone #board .tiles{grid-template-columns:1fr 1fr}
   body.phone .er{grid-template-columns:auto 1fr auto;padding:10px}
+
+  /* toilet reports from customers (QR codes in the toilets) */
+  #looBar,#looFloat{display:grid;gap:6px;margin-top:8px}
+  .loo{background:var(--red);color:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:900;font-size:16px;animation:looPulse 1.4s ease-in-out 3;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  .loo .t{flex:1;min-width:200px}
+  .loo small{display:block;font-weight:600;font-size:13px;opacity:.95;margin-top:2px}
+  .loo button{background:#fff;color:var(--red);border:0;border-radius:8px;padding:10px 16px;font-weight:900;font-size:16px;min-height:48px;min-width:0;flex:0 0 auto;cursor:pointer}
+  @keyframes looPulse{50%{box-shadow:0 0 0 6px rgba(255,213,79,.9)}}
+  /* keep the toilet alert on top of a full-screen flash or the cockpit board */
+  #looFloat{display:none}
+  body:has(#cpScreen:not([hidden])) #looFloat:not([hidden]), body:has(#board:not([hidden])) #looFloat:not([hidden]){display:grid;position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;z-index:55;margin:0}
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 <header class="top">
@@ -239,6 +251,7 @@
   <div class="sub">Unit 2, 2A Clarence Street, Kingston upon Thames KT1 1PB · Opens 11:00 · Licensed till 23:00</div>
   <div class="who"><span id="whoTxt">Not logged in</span><span><span id="netTxt"></span> <button id="editBtn" hidden>✏️ Edit checklist</button> <button id="timesBtn">🕒 Times</button> <button id="switchBtn">👤 Switch</button></span></div>
   <div class="tabs"><button id="tabLive" class="on">✅ Checklist</button><button id="tabNotes">🎙 Notes</button><button id="tabMgr">🔒 Manager</button></div>
+  <div id="looBar" hidden></div>
   <div id="liveHead">
     <div class="bar"><i id="prog"></i></div>
     <div class="status"><span id="progTxt">0% done</span><span id="syncTxt">Not sent yet</span></div>
@@ -523,6 +536,7 @@
   <div class="tiles" id="boardTiles"></div>
 </div>
 
+<div id="looFloat" hidden></div>
 <div id="cpScreen" hidden>
   <div class="clock"><span id="cpClock"></span><span id="cpDev"></span></div>
   <div class="big" id="cpTime"></div>
@@ -1799,11 +1813,53 @@ setInterval(tick2, 20000);
 setInterval(() => { if (document.visibilityState==="visible") syncNow(); }, 30000);           // pick up ticks made on the other device
 setInterval(() => { pullLatestTemplate(); flushOutbox(); Object.keys(pendingPhotos).forEach(uploadPhoto); }, 5*60000);
 
+/* ===================== TOILET REPORTS (customers scan the QR code in each toilet) ===================== */
+const LOO_URL = (window.TK && TK.TOILET_URL) || "";
+const LOO_NAMES = (window.TK && TK.TOILETS) || {ladies:"Ladies", gents:"Gents", accessible:"Accessible"};
+let looSeen = new Set(lsGet("tk-loo-seen", [])), looOpen = [];
+async function pollLoo(){
+  if (!LOO_URL || !navigator.onLine) return;
+  try {
+    const r = await (await fetch(LOO_URL + "?action=open")).json(); if (!r.ok) return;
+    looOpen = r.reports || [];
+    const fresh = looOpen.filter(x => !looSeen.has(x.id));
+    if (fresh.length) {
+      fresh.forEach(x => { looSeen.add(x.id); logEv("Toilet report", `${x.toilet}: ${x.rating}${x.issues ? " · " + x.issues : ""}${x.comment ? " · " + x.comment : ""}`); });
+      lsSet("tk-loo-seen", [...looSeen].slice(-300));
+      if (alertsOn()) chime();
+    }
+    renderLoo();
+  } catch(e) {}
+}
+function renderLoo(){
+  const by = {}; looOpen.forEach(x => (by[x.toilet] = by[x.toilet] || []).push(x));
+  const keyOf = name => Object.keys(LOO_NAMES).find(k => LOO_NAMES[k] === name) || "";
+  const html = Object.entries(by).map(([name, list]) => {
+    const worst = list.some(x => x.rating === "Very bad") ? "VERY BAD" : "DIRTY";
+    const issues = [...new Set(list.flatMap(x => x.issues ? x.issues.split(", ") : []))];
+    const notes = list.map(x => x.comment).filter(Boolean);
+    return `<div class="loo"><div class="t">🚻 ${esc(name.toUpperCase())} TOILET: ${worst}<small>${list.length} customer report${list.length > 1 ? "s" : ""} since ${esc(list[0].time)}${issues.length ? " · " + esc(issues.join(", ")) : ""}${notes.length ? " · “" + esc(notes.join(" / ")) + "”" : ""}</small></div><button data-loo="${esc(keyOf(name))}">✅ Cleaned</button></div>`;
+  }).join("");
+  ["looBar","looFloat"].forEach(id => { $(id).innerHTML = html; $(id).hidden = !html; });
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-loo]"); if (!b || !b.dataset.loo) return;
+  const nm = LOO_NAMES[b.dataset.loo]; b.disabled = true; b.textContent = "Saving…";
+  try {
+    const r = await (await fetch(LOO_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"done", toilet:b.dataset.loo, name: USER ? USER.name : "Staff"})})).json();
+    if (!r.ok) throw new Error(r.error || "not saved");
+    looOpen = looOpen.filter(x => x.toilet !== nm); renderLoo(); toast("✅ " + nm + " toilet marked cleaned"); logEv("Toilet cleaned", nm);
+  } catch(err) { b.disabled = false; b.textContent = "✅ Cleaned"; toast("⚠️ Not saved. Check WiFi and tap again"); }
+});
+setInterval(() => { if (document.visibilityState === "visible") pollLoo(); }, 60000);
+window.addEventListener("online", pollLoo);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pollLoo(); });
+
 applyLayout();
 init(todayISO());
 if (!SR) $("recHint").textContent = "Tip: you can also tap the text box and use the 🎤 on the keyboard.";
 if (!USER) openLogin(); else { if (!g("lead")) setUser(USER); else checkHandover(); }
-renderDevices(); pullLatestTemplate(); loadHistory(); flushOutbox();
+renderDevices(); pullLatestTemplate(); loadHistory(); flushOutbox(); pollLoo();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
