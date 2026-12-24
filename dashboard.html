@@ -89,7 +89,10 @@
   .ec .why{margin-top:8px;background:#fafbfc;border-radius:8px;padding:8px 10px;font-size:14px} .ec .why b{color:var(--navy)}
   .who-bars{display:flex;flex-direction:column;gap:6px;padding:0 14px 12px}
   @media (max-width:640px){ header h1{font-size:15px} .tile .v{font-size:26px} th,td{padding:7px 6px} main{padding:10px 8px 60px} .hero{grid-template-columns:1fr;justify-items:center;text-align:center} .chips{justify-content:center} .glance{grid-template-columns:1fr 1fr} .gt .v{font-size:24px} }
+  .looRow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--grid)}
+  .looRow:last-child{border-bottom:0} .looRow .bar{height:12px}
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 <header>
@@ -97,7 +100,7 @@
   <div class="sub"><span id="upd">Loading…</span><span><button id="refresh">↻ Refresh</button> <button id="shareBtn">🔗 Share link</button></span></div>
   <nav id="nav">
     <button data-v="ov" class="on">🏠 Overview</button><button data-v="temps">🌡️ Temperatures</button><button data-v="shifts">📋 Shifts</button>
-    <button data-v="clean">🧽 Cleaning</button><button data-v="sup">📦 Supplies</button><button data-v="edits">✏️ Edit log</button><button data-v="faults">🛠 Faults & notes</button><button data-v="arch">📁 Archive</button><button data-v="backup">💾 Backup</button>
+    <button data-v="clean">🧽 Cleaning</button><button data-v="loo">🚻 Toilets</button><button data-v="sup">📦 Supplies</button><button data-v="edits">✏️ Edit log</button><button data-v="faults">🛠 Faults & notes</button><button data-v="arch">📁 Archive</button><button data-v="backup">💾 Backup</button>
   </nav>
 </header>
 
@@ -138,6 +141,13 @@
     <div class="card deep" id="cleanEdit" hidden><h2>Edit areas</h2>
       <div id="cleanRows"></div>
       <div class="row pad"><button class="btn" id="addArea">+ Area</button><button class="btn green" id="saveClean">💾 Save (new version)</button><button class="btn" id="cancelClean">Cancel</button></div></div>
+  </section>
+
+  <!-- TOILET REPORTS (customers scan the QR code in each toilet) -->
+  <section data-view="loo" hidden>
+    <div class="glance" id="looGlance"></div>
+    <div class="card"><h2>🚻 Each toilet, last 7 days</h2><div class="pad" id="looEach"></div></div>
+    <div class="card"><h2>All customer reports (last 30 days)</h2><div class="scroll"><table id="looTbl"></table></div></div>
   </section>
 
   <!-- SUPPLIES -->
@@ -589,6 +599,43 @@ window.addEventListener("resize", () => { clearTimeout(window._rz); window._rz =
 if (D) render();
 load();
 setInterval(() => { if (document.visibilityState === "visible") load(); }, 5*60000);
+
+/* ============ toilet reports (customers scan the QR code in each toilet) ============ */
+const LOO_URL = (window.TK && TK.TOILET_URL) || "";
+const LOO_LIST = Object.values((window.TK && TK.TOILETS) || {ladies:"Ladies", gents:"Gents", accessible:"Accessible"});
+let LOO = lsGet("tk-loo-cache", null);
+const looBad = r => r.rating === "Dirty" || r.rating === "Very bad";
+async function loadLoo(){
+  if (LOO_URL) { try { const r = await (await fetch(LOO_URL + "?action=list&days=30")).json(); if (r.ok) { LOO = r.reports || []; lsSet("tk-loo-cache", LOO); } } catch(e) {} }
+  renderLoo();
+}
+function renderLoo(){
+  if (!LOO_URL) { $("looGlance").innerHTML = ""; $("looEach").innerHTML = `<span class="muted">Toilet reports are not connected yet. Open toilet-setup.html on GitHub and follow the steps.</span>`; $("looTbl").innerHTML = ""; return; }
+  if (!LOO) { $("looEach").innerHTML = `<span class="muted">Loading…</span>`; return; }
+  const all = LOO.slice().reverse(), t = todayISO(), wk = addDays(t, -6);
+  const today = all.filter(r => r.date === t), badT = today.filter(looBad), open = all.filter(r => r.status === "OPEN");
+  const fixed = all.filter(r => r.date >= wk && r.status === "DONE" && r.mins !== null), avgM = fixed.length ? Math.round(fixed.reduce((a, r) => a + r.mins, 0) / fixed.length) : null;
+  const gt = (cls, ic, v, k, s) => `<div class="gt ${cls}"><div class="ic">${ic}</div><div class="v">${v}</div><div class="k">${k}</div><div class="s">${s||""}</div></div>`;
+  $("looGlance").innerHTML =
+    gt(open.length ? "bad" : "good", "🚨", open.length, "Waiting to be cleaned", open.length ? [...new Set(open.map(r => r.toilet))].join(", ") : "all sorted") +
+    gt("info", "📱", today.length, "Reports today", `${today.length - badT.length} clean or OK`) +
+    gt(badT.length ? "warn" : "good", "🧻", badT.length, "Dirty or very bad today", "") +
+    gt(avgM === null ? "" : avgM <= 10 ? "good" : avgM <= 20 ? "warn" : "bad", "⏱️", avgM === null ? "–" : avgM + " min", "Average time to clean", "last 7 days");
+  $("looEach").innerHTML = LOO_LIST.map(name => {
+    const w = all.filter(r => r.toilet === name && r.date >= wk), good = w.filter(r => !looBad(r)).length, pc = w.length ? Math.round(good / w.length * 100) : null;
+    const isOpen = open.some(r => r.toilet === name), lastBad = w.find(looBad);
+    return `<div class="looRow"><b>${esc(name)}</b><div><div class="bar"><i style="width:${pc ?? 0}%;background:${pc === null ? "#c9d1db" : pc >= 80 ? "#2E7D32" : pc >= 60 ? "#E0A800" : "#C62828"}"></i></div>
+      <div class="small muted" style="margin-top:3px">${w.length ? `${pc}% clean or OK · ${w.length} report${w.length > 1 ? "s" : ""}` : "no reports"}${lastBad ? ` · last problem ${fmtDate(lastBad.date)} ${esc(lastBad.time)}` : ""}</div></div>
+      <span class="st ${isOpen ? "bad" : "good"}">${isOpen ? "⚠️ OPEN" : "✓ OK"}</span></div>`;
+  }).join("");
+  const chip = r => `<span class="st ${r.rating === "Very bad" ? "bad" : r.rating === "Dirty" ? "warn" : "good"}">${esc(r.rating)}</span>`;
+  const stat = r => r.status === "OPEN" ? `<span class="st bad">OPEN</span>` : r.status === "DONE" ? `<span class="st good">✓ ${esc(r.doneBy)}</span><div class="small muted">${r.mins !== null ? r.mins + " min" : ""}</div>` : `<span class="muted">–</span>`;
+  $("looTbl").innerHTML = `<tr><th>When</th><th>Toilet</th><th>Rating</th><th>Problems</th><th>Cleaned</th></tr>` + (all.length ? all.map(r => `<tr><td class="small">${fmtDate(r.date)} ${esc(r.time)}</td><td><b>${esc(r.toilet)}</b></td><td>${chip(r)}</td><td>${esc(r.issues)}${r.comment ? `<div class="small muted">“${esc(r.comment)}”</div>` : ""}</td><td>${stat(r)}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">No customer reports yet.</td></tr>`);
+}
+$("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.v === "loo") loadLoo(); });
+$("refresh").addEventListener("click", loadLoo);
+loadLoo();
+setInterval(() => { if (document.visibilityState === "visible") loadLoo(); }, 2*60000);
 </script>
 </body>
 </html>
