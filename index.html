@@ -1410,9 +1410,10 @@ async function syncNow(){
 async function finishShift(){
   if (!needUser()) return;
   const missing = missedList().length;
-  if (!confirm((missing ? `${missing} items are not done.\n\n` : "") + "File the final report to Google Drive now?\nThe day will be locked (a manager can reopen it from the Archive).")) return;
+  const again = !!finished();
+  if (!confirm(again ? "File the updated report?\nThe PDF in Google Drive will be replaced." : (missing ? `${missing} items are not done.\n\n` : "") + "File the final report to Google Drive now?")) return;
   if (!finished()) p("finished", nowHM());
-  logEv("📁 Final report filed", `${progress()}% done, ${missing} missed`);
+  logEv(again ? "📁 Report filed again (PDF replaced)" : "📁 Final report filed", `${progress()}% done, ${missing} missed`);
   renderLive();
   if (!SCRIPT_URL){ alert("Shift saved on this device. The PDF and owner summary need the Google Sheet connected in Settings."); return; }
   if (!navigator.onLine){ alert("No internet. Everything is saved. Tap Finish shift again when you're back online."); return; }
