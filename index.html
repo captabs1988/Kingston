@@ -223,6 +223,22 @@
   .sday .pc{font-size:20px;font-weight:900}
   .sday.ok{border-left-color:#2E7D32;background:#E8F5E9} .sday.part{border-left-color:#E0A800;background:#FFF8E1} .sday.open{border-left-color:#EF6C00;background:#FFF3E0} .sday.none{border-left-color:#C62828;background:#FFEBEE}
   .sday.today{outline:3px solid var(--navy)}
+  /* scroll timeline */
+  .secs{grid-template-columns:repeat(4,1fr)!important}
+  .secs button{min-width:0}
+  .dayhead{position:sticky;top:var(--hdrH,0px);z-index:5;display:flex;align-items:center;gap:10px;background:#1b1f24;color:#fff;border-radius:12px;padding:10px 12px;margin:18px 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .dayhead b{font-size:17px} .dayhead .pc{margin-left:auto;font-weight:900;font-size:18px}
+  .dayhead.active{background:var(--navy)} .dayhead .tag{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.18)}
+  .dayhead .tag.ok{background:#2E7D32} .dayhead .tag.part{background:#E0A800;color:#1b1f24} .dayhead .tag.open{background:#EF6C00} .dayhead .tag.none{background:#C62828}
+  .pday .card{opacity:.97} .pday .card>h2{font-size:15px}
+  .prow{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:2px solid #eef1f4;background:#ECEFF1;font-size:15px}
+  .prow .bx{flex:0 0 30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:#78909C}
+  .prow.no{background:#FFEBEE} .prow.no .bx{background:#fff;border:3px solid #C62828;color:#C62828}
+  .prow .tm{margin-left:auto;font-size:12px;font-weight:800;color:#546E7A;white-space:nowrap}
+  .pgrp{padding:8px 14px;font-weight:900;background:#dfe5ea;font-size:13px}
+  .ptab{width:100%;border-collapse:collapse;font-size:14px} .ptab td,.ptab th{border-top:2px solid #eef1f4;padding:8px;text-align:center;background:#ECEFF1} .ptab td.w{background:#FFCDD2;color:#8e0000;font-weight:900}
+  .pinfo{padding:10px 14px;background:#ECEFF1;font-size:14px;border-top:2px solid #eef1f4}
+  .pedit{display:block;width:100%;margin:8px 0 4px;padding:14px;border:0;border-radius:12px;background:#FFD54F;font-weight:900;font-size:17px;cursor:pointer}
   .calkey{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:10px;color:#455a64} .calkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
   #setupMsg{background:#C62828;color:#fff;border:0;font-size:15px;font-weight:700}
   /* ===== PHONE STYLE (iPhone, or forced in Settings) ===== */
@@ -270,7 +286,7 @@
     <div class="bar"><i id="prog"></i></div>
     <div class="status"><span id="progTxt">0% done</span><span id="syncTxt">Not sent yet</span></div>
     <div class="cockpit"><span class="next" id="nextTxt">⏰ Flashes off on this device</span><button class="flt" id="faultBtn">🛠 Fault</button><button id="cockpitBtn">▶ Cockpit</button></div>
-    <div class="secs" id="secs"><button data-sec="open">🌅 Opening<small id="pcOpen"></small></button><button data-sec="live">☀️ Live day<small id="pcLive"></small></button><button data-sec="close">🌙 Closing<small id="pcClose"></small></button></div>
+    <div class="secs" id="secs"><button data-sec="open">🌅 Opening<small id="pcOpen"></small></button><button data-sec="live">☀️ Live day<small id="pcLive"></small></button><button data-sec="close">🌙 Closing<small id="pcClose"></small></button><button data-sec="scroll">📜 Scroll<small>all days</small></button></div>
   </div>
   <div id="setHead" hidden>
     <div class="status"><span id="tplInfo"></span><span id="setSync"></span></div>
@@ -283,6 +299,8 @@
   <div id="setupMsg" class="setup" hidden>⚠️ <b>NOT SAVING TO THE GOOGLE SHEET.</b> Ticks stay on this device only and can be lost if the browser is cleared. A manager must connect it in <b>🔒 Manager > Settings</b>.</div>
   <div id="lockedMsg" class="banner amber" hidden>🔒 This day's report is FILED. Any change now is <b>flagged red</b> and logged. (A manager can reopen it from the Archive.)</div>
 
+  <div id="feedTop" hidden></div>
+  <div id="activeHead" class="dayhead active" hidden></div>
   <div id="secOpen">
   <section class="card" data-fz="card:shift" data-fzl="Shift details"><h2>SHIFT DETAILS</h2>
     <div class="pad">
@@ -352,7 +370,8 @@
     <button class="btn dark big" id="finishBtn">📁 File final report to Drive</button></div>
   <div class="pad note" style="text-align:center">Filing makes the PDF, saves it in Google Drive and locks the day. Everything is logged.</div>
   </div>
-  <section class="card" id="calCard"><h2><span id="calH">📅 REPORTS</span><span class="calmode"><button data-cm="cal">📅 Calendar</button><button data-cm="scroll">📜 Scroll</button></span></h2><div class="cal">
+  <div id="feedBot" hidden></div>
+  <section class="card" id="calCard"><h2><span id="calH">📅 REPORTS</span><span class="calmode"><button data-cm="cal">📅 Calendar</button><button data-cm="scroll">📜 List</button></span></h2><div class="cal">
     <div id="calBox"><div class="calhd"><button id="calPrev">◀</button><b id="calTitle"></b><button id="calNext">▶</button></div>
     <div class="calg" id="calGrid"></div></div>
     <div id="scrollBox" hidden><div class="mbar" id="mbarTop"></div><div class="slist" id="sList"></div><div class="mbar" id="mbarBot" style="padding:8px 0 0"></div></div>
@@ -1037,8 +1056,13 @@ function autoSec(){
   return "open";
 }
 function showSec(s){
-  SEC = s || SEC || autoSec(); lsSet("tk-sec", {date: S.date, sec: SEC});
-  $("secOpen").hidden = SEC!=="open"; $("secLive").hidden = SEC!=="live"; $("secClose").hidden = SEC!=="close";
+  const was = SEC; SEC = s || SEC || autoSec(); lsSet("tk-sec", {date: S.date, sec: SEC});
+  const sc = SEC === "scroll";
+  $("secOpen").hidden = !(sc || SEC==="open"); $("secLive").hidden = !(sc || SEC==="live"); $("secClose").hidden = !(sc || SEC==="close");
+  $("feedTop").hidden = $("feedBot").hidden = $("activeHead").hidden = !sc; $("calCard").hidden = sc;
+  document.documentElement.style.setProperty("--hdrH", (document.querySelector("header") ? document.querySelector("header").offsetHeight : 0) + "px");
+  if (sc) { document.querySelectorAll("[data-sec]").forEach(b => b.classList.toggle("on", b.dataset.sec===SEC)); requestAnimationFrame(() => document.querySelectorAll(".wheel").forEach(w => w._pos && w._pos()));
+    renderFeed(); if (was !== "scroll") scrollFeedEnd(); return; }
   if (SEC==="live") requestAnimationFrame(() => document.querySelectorAll(".wheel").forEach(w => w._pos && w._pos()));
   document.querySelectorAll("[data-sec]").forEach(b => b.classList.toggle("on", b.dataset.sec===SEC));
   window.scrollTo(0,0);
@@ -1068,7 +1092,7 @@ function renderLive(){
   $("setupMsg").hidden = !!SCRIPT_URL;
   $("lockedMsg").hidden = !finished();
   renderNotes(); netStatus(); tick2();
-  renderCal(); $("editBtn").hidden = !(USER && USER.role === "manager");
+  renderCal(); updActiveHead(); $("editBtn").hidden = !(USER && USER.role === "manager");
   syncPick("lastVendorPick", "lastVendor", VENDORS); syncPick("earlyPick", "earlyReason", EARLY);
   $("earlyBox").hidden = g("f:closedEarly","") !== "YES";
   applyFreeze();
@@ -1127,9 +1151,9 @@ let CAL = lsGet("tk-cal", {days:{}, at:0}), CALM = todayISO().slice(0,7);
 async function loadCal(){
   if (!SCRIPT_URL || !navigator.onLine) return;
   try { const r = await get({action:"dashboard"}); if (!r.ok) return;
-    const days = {}; (r.rows||[]).forEach(o => { const d = String(o["Date"]||"").slice(0,10); if (!d) return;
+    const days = {}; ROWS = {}; (r.rows||[]).forEach(o => { const d = String(o["Date"]||"").slice(0,10); if (!d) return; ROWS[d] = o;
       days[d] = {pct: Number(o["Completion %"])||0, filed: !!o["Time finished"], pdf: o["PDF"]||"", lead: o["Name"]||"", missed: String(o["Missed steps"]||"").split(" | ").filter(Boolean)}; });
-    CAL = {days, at: Date.now()}; lsSet("tk-cal", CAL); renderCal(); } catch(e) {}
+    CAL = {days, at: Date.now()}; lsSet("tk-cal", CAL); renderCal(); if (SEC === "scroll") renderFeed(); } catch(e) {}
 }
 function dayInfo(d){
   const x = CAL.days[d], t = todayISO();
@@ -1139,6 +1163,78 @@ function dayInfo(d){
   return {cls: !x.filed ? "open" : x.pct >= 100 ? "ok" : "part", pct: x.pct, x};
 }
 let CALMODE = lsGet("tk-calmode", "cal");
+let ROWS = {};
+
+/* ===================== SCROLL TIMELINE =====================
+   One month at a time, oldest at the top, today's Closing at the very bottom.
+   Every day is shown as Opening, Live day, Closing. The day you are working on is fully live;
+   tap "Edit this day" on any other day to make it live in place. */
+function rowLookup(row, prefix){
+  const list = []; if (!row) return () => undefined;
+  Object.keys(row).forEach(k => { if (k.indexOf(prefix) === 0) { const m = k.match(/^\w+ \d+\. (.*)$/); if (m) list.push([m[1], row[k]]); } });
+  const used = new Set();
+  return label => { const i = list.findIndex((x, j) => !used.has(j) && x[0] === label); if (i < 0) return undefined; used.add(i); return list[i][1]; };
+}
+function pItems(items, look){
+  return items.map(it => {
+    if (it.t === "h") return `<div class="pgrp">${fmt(it.text)}</div>`;
+    if (it.t === "w") return "";
+    const v = look(plain(it.label || it.text)), done = v && String(v).trim();
+    const tm = done ? String(v).replace(/^✓\s*/, "") : "";
+    return `<div class="prow${done ? "" : " no"}"><div class="bx">${done ? "✓" : "✕"}</div><div>${it.html || fmt(it.text)}</div><div class="tm"><span class="tstamp">${esc(tm)}</span>${done ? "" : "NOT DONE"}</div></div>`;
+  }).join("");
+}
+function pastDayHTML(d){
+  const row = ROWS[d], f = dayInfo(d), nice = parseISO(d).toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"short"});
+  const tag = {ok:"✅ Filed", part:"🟡 Filed, missed steps", open:"🟠 NOT filed", none:"🔴 No report"}[f.cls] || "";
+  const head = `<div class="dayhead"><b>📅 ${nice}</b><span class="tag ${f.cls}">${tag}</span><span class="pc">${f.pct!==undefined && f.cls!=="none" ? f.pct+"%" : ""}</span></div>`;
+  const btn = `<button class="pedit" data-act="${d}">✏️ ${row ? "Edit this day" : "Start this day"}</button>`;
+  if (!row) return `<div class="pday" data-day="${d}">${head}${btn}</div>`;
+  const val = k => row[k] == null ? "" : String(row[k]);
+  const lo = rowLookup(row, "Opening "), lc = rowLookup(row, "Closing ");
+  const slots = TPL.slots.map(s => { const w = (k, lim) => { const v = parseFloat(val(s+" "+k)); return !isNaN(v) && v > lim ? ' class="w"' : ""; };
+    return `<tr><td><b>${s}</b></td><td>${esc(val(s+" Toilets OK"))||"✕"}</td><td${w("Fridge 1 °C",5)}>${esc(val(s+" Fridge 1 °C"))}</td><td${w("Fridge 2 °C",5)}>${esc(val(s+" Fridge 2 °C"))}</td><td${w("Freezer °C",-18)}>${esc(val(s+" Freezer °C"))}</td><td style="font-size:12px"><span class="tstamp">${esc(val(s+" Checked by"))}</span></td></tr>`; }).join("");
+  const photos = Object.keys(row).filter(k => k.indexOf("Photo: ") === 0 && row[k]).length;
+  return `<div class="pday" data-day="${d}">${head}
+    <section class="card open"><h2>🌅 OPENING 🔒</h2>${pItems(liveRows(TPL.opening), lo)}</section>
+    <section class="card"><h2>☀️ LIVE DAY 🔒</h2><table class="ptab"><tr><th>Time</th><th>🚻</th><th>Fridge 1</th><th>Fridge 2</th><th>Freezer</th><th>By</th></tr>${slots}</table></section>
+    <section class="card close"><h2>🌙 CLOSING 🔒</h2>
+      <div class="pinfo">🏪 Last vendor: <b>${esc(val("Last vendor"))||"–"}</b> at ${esc(val("Stopped serving at"))||"–"} · Closed early: ${esc(val("Closed early?"))||"–"} ${esc(val("Early reason"))}<br>🧽 Cleaning started ${esc(val("Cleaning started"))||"–"} · 📷 ${photos} photos${val("PDF") ? ` · <a href="${esc(val("PDF"))}" target="_blank">📄 PDF</a>` : ""}</div>
+      ${pItems(liveRows(TPL.closing), lc)}
+      ${val("Handover note") ? `<div class="pinfo">📝 <b>Handover:</b> ${esc(val("Handover note"))}</div>` : ""}</section>
+    ${btn}</div>`;
+}
+function renderFeed(){
+  if (SEC !== "scroll") return;
+  const t = todayISO(), months = monthsList();
+  if (!months.includes(CALM)) CALM = months[months.length-1];
+  const [y, m] = CALM.split("-").map(Number), n = new Date(y, m, 0).getDate(), first = Object.keys(CAL.days).sort()[0] || t;
+  const days = []; for (let i = 1; i <= n; i++) { const d = `${CALM}-${String(i).padStart(2,"0")}`; if (d <= t && d >= first.slice(0,8)+"01" && (d >= first || d === t)) days.push(d); }
+  const act = S.date, inMonth = act.slice(0,7) === CALM, fromBottom = document.body.scrollHeight - window.scrollY;
+  const bar = `<div class="mbar">${months.map(mk => `<button data-m="${mk}" class="${mk===CALM?"on":""}">${new Date(mk+"-01T12:00:00").toLocaleDateString("en-GB",{month:"short"})}</button>`).join("")}</div>`;
+  $("feedTop").innerHTML = bar + days.filter(d => d < act || !inMonth).map(pastDayHTML).join("");
+  $("feedBot").innerHTML = days.filter(d => inMonth && d > act).map(pastDayHTML).join("") + bar;
+  ["secOpen","secLive","secClose","activeHead","lockedMsg"].forEach(id => { if (!inMonth) $(id).hidden = true; });
+  if (inMonth) { $("secOpen").hidden = $("secLive").hidden = $("secClose").hidden = false; $("activeHead").hidden = false; $("lockedMsg").hidden = !finished(); }
+  updActiveHead();
+  document.querySelectorAll("#feedTop .mbar button, #feedBot .mbar button").forEach(b => b.addEventListener("click", () => { CALM = b.dataset.m; renderFeed(); scrollFeedEnd(); }));
+  document.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => activateDay(b.dataset.act)));
+  document.querySelectorAll(".mbar").forEach(mb => { const on = mb.querySelector(".on"); if (on) mb.scrollLeft = on.offsetLeft - 40; });
+  window.scrollTo(0, Math.max(0, document.body.scrollHeight - fromBottom));     // keep your place when older days load above
+}
+function updActiveHead(){
+  if (!S || SEC !== "scroll") return;
+  const t = todayISO(), nice = parseISO(S.date).toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"short"});
+  $("activeHead").innerHTML = `<b>✏️ ${S.date===t ? "TODAY · " : ""}${nice}</b><span class="tag">${finished() ? "🔒 Filed" : "Live"}</span><span class="pc">${progress()}%</span>${S.date!==t ? `<button class="fzb" id="backToday" style="background:#fff;color:var(--navy);border:0">↩️ Today</button>` : ""}`;
+  const b = $("backToday"); if (b) b.onclick = () => { CALM = t.slice(0,7); activateDay(t); };
+}
+function activateDay(d){
+  load(d); $("date").value = d; renderLive(); SEC = "scroll"; showSec("scroll"); syncSoon();
+  if (d.slice(0,7) !== CALM) { CALM = d.slice(0,7); renderFeed(); }
+  setTimeout(() => { const o = $("secOpen"); window.scrollTo(0, o.getBoundingClientRect().top + window.scrollY - (document.querySelector("header").offsetHeight || 0) - $("activeHead").offsetHeight - 30); }, 80);
+  toast(d === todayISO() ? "📅 Back to today" : "✏️ Editing " + parseISO(d).toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"}));
+}
+function scrollFeedEnd(){ setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 80); }
 function monthsList(){          // newest on the right, older to the left
   const t = todayISO().slice(0,7), keys = Object.keys(CAL.days).map(d => d.slice(0,7));
   let first = keys.sort()[0] || t; const out = [];
