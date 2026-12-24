@@ -879,7 +879,7 @@ function needUser(){ if (USER) return true; openLogin(); return false; }
 /* Every edit or deletion needs a reason. It goes to the Logs and the owners' Edit log. */
 let LAST_REASON = null;
 function askReason(kind, what, was, now){
-  if (!finished() && kind !== "After filing" && kind !== "Reopen") { logEditEv(kind, what, was, now, ""); return ""; }   // before filing: no pop-up, just logged
+  logEditEv(kind, what, was, now, ""); return "";   // never a pop-up: every change is logged silently for the owners (Edit log)
   if (LAST_REASON) { const r = LAST_REASON.r; logEditEv(kind, what, was, now, r); return r; }   // same tap already gave a reason (filed report)
   const head = kind==="Delete" ? "🗑️ DELETING" : kind==="After filing" ? "⚠️ CHANGING A FILED REPORT" : "✏️ EDITING";
   let r = "";
@@ -901,7 +901,7 @@ function guard(what){
   if (!finished()) return true;
   const r = askReason("After filing", what);
   if (r === null) return false;
-  p("e:"+uid("x"), {at: nowHM(), by: USER ? USER.name : "?", what: what + " (reason: " + r + ")"});
+  p("e:"+uid("x"), {at: nowHM(), by: USER ? USER.name : "?", what: what + (r ? " (reason: " + r + ")" : "")});
   return true;
 }
 
@@ -1653,8 +1653,7 @@ function renderArchive(){
 /* reopen a filed day to fix it: logged, then file the report again (the PDF is replaced) */
 async function reopenDay(date){
   if (!$("mgr").hidden && !leaveSettings()) return;
-  let r = "";
-  while (!r) { r = prompt(`✏️ REOPEN ${date} to edit it?\nWhen you're done, tap 📁 File final report again (the PDF in Drive is replaced).\n\nWhy are you reopening it? (required, the owners will see this)`, ""); if (r === null) return; r = r.trim(); }
+  const r = "reopened";   // no pop-up: logged silently
   lockMgr(); load(date); await syncNow();
   p("finished", null); p("ro:"+uid("r"), {at: nowHM()+" "+todayISO(), by: USER ? USER.name : "Manager", reason: r});
   logEditEv("Reopen", "Report " + date, undefined, undefined, r);
