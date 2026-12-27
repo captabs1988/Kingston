@@ -279,7 +279,7 @@
 <header class="top">
   <h1>TERMINAL KINGSTON DAILY CHECKLIST</h1>
   <div class="sub">Unit 2, 2A Clarence Street, Kingston upon Thames KT1 1PB · Opens 11:00 · Licensed till 23:00</div>
-  <div class="who"><span id="whoTxt">Not logged in</span><span><span id="netTxt"></span> <button id="editBtn" hidden>✏️ Edit checklist</button> <button id="timesBtn">🕒 Times</button> <button id="switchBtn">👤 Switch</button></span></div>
+  <div class="who"><span id="whoTxt">Not logged in</span><span><span id="netTxt"></span> <button id="editBtn" hidden>✏️ Edit checklist</button> <button id="forBtn" hidden style="background:#7CDB86;color:#10301a;border:0;border-radius:10px;padding:8px 12px;font-weight:900;font-size:14px">👥 Log for staff</button> <button id="timesBtn">🕒 Times</button> <button id="switchBtn">👤 Switch</button></span></div>
   <div class="tabs"><button id="tabLive" class="on">✅ Checklist</button><button id="tabNotes">🎙 Notes</button><button id="tabMgr">🔒 Manager</button></div>
   <div id="looBar" hidden></div>
   <div id="liveHead">
@@ -379,6 +379,18 @@
     <div class="note" id="calNote" style="margin-top:8px">Tap a day to open it.</div>
   </div></section>
 </main>
+<div id="forOv" class="overlay" hidden><div class="sheet" style="max-height:92vh;overflow:auto">
+  <h3>👥 Log for a staff member</h3>
+  <div class="pad">
+    <div class="note" id="forDay"></div>
+    <label class="f">Who did it?</label><select id="forWho" style="width:100%"></select>
+    <input type="text" id="forNew" placeholder="New staff name" hidden style="margin-top:8px">
+    <label class="f">What did they do?</label>
+    <div class="yn"><div class="tg" data-forsec="opening">🌅 Opening</div><div class="tg" data-forsec="closing">🌙 Closing</div></div>
+    <label class="f">Finished at</label><input type="time" id="forTime">
+    <div id="forPhotos"></div>
+    <div class="btnrow" style="padding:14px 0 0"><button class="btn green big" id="forGo">✅ Tick it all</button><button class="btn big" id="forClose">Cancel</button></div>
+  </div></div></div>
 <div id="editBar" hidden><button id="undoBtn" disabled>↩️ Undo</button><button id="editDone">✅ Done editing</button></div>
 <div id="calOv" class="overlay" hidden><div class="sheet"><h3 id="calOvT"></h3><div class="pad" id="calOvB"></div></div></div>
 
@@ -558,7 +570,7 @@
     <label class="f">What's wrong?</label><textarea id="fWhat" placeholder="Describe the problem"></textarea>
     <label class="f">How urgent?</label>
     <div class="yn"><div class="tg" data-u="Low">Low</div><div class="tg" data-u="Medium">Medium</div><div class="tg" data-u="URGENT">URGENT</div></div>
-    <div class="photo"><label class="btn">📷 Add photo<input type="file" accept="image/*" capture="environment" id="fPhoto"></label><img id="fPrev" hidden></div>
+    <div class="photo"><label class="btn">📷 Add photo<input type="file" accept="image/*" id="fPhoto"></label><img id="fPrev" hidden></div>
     <div class="btnrow" style="padding:14px 0 0"><button class="btn green big" id="fSend">Send to manager</button><button class="btn big" id="fCancel">Cancel</button></div>
   </div>
 </div></div>
@@ -707,10 +719,25 @@ function migrate(T){   // bring older saved templates up to date
     after(T.closing, "c25", {t:"i", id:"c26", text:"All **3 emergency exit doors** closed (2 at the back, 1 near the storage room)"});
     T.mig5 = true;
   }
+  if (!T.mig6) {     // Dec 27: no PDQ step, kiosks + lights downstairs, bar thermostat upstairs is the last switch-off, fire exit staircase
+    T.opening = (T.opening||[]).filter(it => it.id!=="o13");
+    (T.opening||[]).forEach(it => { if (it.id==="o7") it.text = "Bar thermostat ON (upstairs)"; });
+    let cl = (T.closing||[]).filter(it => !/display/i.test(it.text||"") || it.id==="c15");
+    const take = id => { const i = cl.findIndex(x => x.id===id); return i < 0 ? null : cl.splice(i,1)[0]; };
+    const kiosk = take("c15"), lights = take("c14"), bar = take("c13");
+    if (kiosk) kiosk.text = "Kiosks OFF (downstairs)";
+    if (lights) lights.text = "Downstairs lights OFF";
+    const h5 = cl.findIndex(x => x.id==="ch5");
+    if (h5 >= 0) { cl[h5].text = "Downstairs switch off (📷 photo where asked)"; cl.splice(h5+1, 0, ...[kiosk, lights].filter(Boolean)); }
+    cl.forEach(it => { if (it.id==="c24") it.text = "Staircase lights OFF: **main staircase**, **back staircase** and the **fire exit staircase**"; });
+    if (bar) { bar.text = "**Bar thermostat OFF (upstairs)**: the last switch-off"; bar.photo = true; const last = cl.findIndex(x => x.id==="c23"); cl.splice(last < 0 ? cl.length : last, 0, bar); }
+    T.closing = cl; T.mig6 = true; T._migrated = true;
+  }
   if (!T.pin) T.pin = "6069";
   return T;
 }
 TPL = migrate(TPL);
+if (TPL._migrated) { delete TPL._migrated; setTimeout(() => { try { pushTpl("Checklist update: PDQ step removed, kiosks + lights downstairs, bar thermostat last, fire exit staircase"); } catch(e) {} }, 4000); }
 const MGR_CODE = () => String(TPL.pin || "6069");
 let USER = lsGet("tk-user", null);
 let HIST = lsGet("tk-history", {rows:[], deep:{}});
@@ -1005,7 +1032,7 @@ function renderList(el, list){
 function photoUI(id){
   const ph = g("ph:"+id, ""), pend = pendingPhotos[S.date+"|"+id];
   const st = ph ? "✅ Photo saved" : pend ? (SCRIPT_URL?"⏳ Waiting to upload…":"📱 Saved on device, not sent") : "Photo needed to tick";
-  return `<div class="photo"><label class="btn">📷 ${ph||pend?"Retake":"Take photo"}<input type="file" accept="image/*" capture="environment" data-id="${id}"></label>${pend?`<img src="${pend}">`:""}<span class="ps">${st}</span></div>`;
+  return `<div class="photo"><label class="btn">📷 ${ph||pend?"Retake":"Take photo"}<input type="file" accept="image/*" data-id="${id}"></label>${pend?`<img src="${pend}">`:""}<span class="ps">${st}</span></div>`;
 }
 function updateSlotHead(t){
   const el = $("sh-"+t.replace(":","")); if (!el) return;
@@ -1092,7 +1119,7 @@ function renderLive(){
   $("setupMsg").hidden = !!SCRIPT_URL;
   $("lockedMsg").hidden = !finished();
   renderNotes(); netStatus(); tick2();
-  renderCal(); updActiveHead(); $("editBtn").hidden = !(USER && USER.role === "manager");
+  renderCal(); updActiveHead(); $("editBtn").hidden = !(USER && USER.role === "manager"); $("forBtn").hidden = $("editBtn").hidden;
   syncPick("lastVendorPick", "lastVendor", VENDORS); syncPick("earlyPick", "earlyReason", EARLY);
   $("earlyBox").hidden = g("f:closedEarly","") !== "YES";
   applyFreeze();
@@ -1301,6 +1328,49 @@ document.querySelectorAll("[data-cm]").forEach(b => b.addEventListener("click", 
 $("calPrev").addEventListener("click", () => { const [y,m] = CALM.split("-").map(Number); const d = new Date(y, m-2, 1); CALM = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; renderCal(); });
 $("calNext").addEventListener("click", () => { const [y,m] = CALM.split("-").map(Number); const d = new Date(y, m, 1); CALM = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; renderCal(); });
 $("calOv").addEventListener("click", e => { if (e.target.id === "calOv") $("calOv").hidden = true; });
+
+/* ===================== LOG FOR A STAFF MEMBER (e.g. from their WhatsApp photos) ===================== */
+let FOR = {sec: null, photos: {}};
+function openFor(){
+  if (!USER || USER.role !== "manager") return;
+  FOR = {sec: null, photos: {}};
+  $("forDay").innerHTML = `For <b>${parseISO(S.date).toLocaleDateString("en-GB",{weekday:"long", day:"numeric", month:"short"})}</b>. To log another day, open that day first (📜 Scroll or the calendar).`;
+  $("forWho").innerHTML = `<option value="">Choose…</option>` + staffList().filter(s => s.role !== "manager").map(s => `<option>${esc(s.name)}</option>`).join("") + `<option value="__add">➕ Add new staff</option>`;
+  $("forNew").hidden = true; $("forNew").value = ""; $("forTime").value = nowHM(); $("forPhotos").innerHTML = "";
+  document.querySelectorAll("[data-forsec]").forEach(b => b.classList.remove("on"));
+  $("forOv").hidden = false;
+}
+function forPick(sec){
+  FOR.sec = sec; FOR.photos = {};
+  document.querySelectorAll("[data-forsec]").forEach(b => b.classList.toggle("on", b.dataset.forsec === sec));
+  const ph = liveRows(TPL[sec]).filter(i => i.t==="i" && i.photo);
+  $("forPhotos").innerHTML = ph.length ? `<label class="f">📷 Photos (from your gallery, e.g. saved from WhatsApp)</label>` + ph.map(i => `<div class="photo" style="padding:6px 0;border-top:1px solid #eef1f4"><label class="btn">🖼️ ${esc(plain(i.label||i.text))}<input type="file" accept="image/*" data-forph="${i.id}"></label><span class="ps" id="fps-${i.id}">${g("ph:"+i.id,"") ? "✅ already has a photo" : "no photo yet"}</span></div>`).join("") : "";
+  $("forPhotos").querySelectorAll("[data-forph]").forEach(inp => inp.addEventListener("change", e => {
+    const id = e.target.dataset.forph, f = e.target.files[0]; if (!f) return;
+    compress(f).then(url => { FOR.photos[id] = url; $("fps-"+id).innerHTML = `<img src="${url}" style="height:44px;border-radius:6px;vertical-align:middle"> ready`; });
+  }));
+}
+function forGo(){
+  let who = $("forWho").value;
+  if (who === "__add") { who = $("forNew").value.trim(); if (!who) { $("forNew").focus(); return; } if (!staffList().some(s => s.name.toLowerCase()===who.toLowerCase())) { TPL.staff.push({id: uid("p"), name: who, role: "staff"}); pushTpl("Staff added: " + who); } }
+  if (!who) { toast("Choose who did it"); return; }
+  if (!FOR.sec) { toast("Choose Opening or Closing"); return; }
+  const at = $("forTime").value || nowHM(), items = liveRows(TPL[FOR.sec]).filter(i => i.t==="i");
+  let n = 0;
+  items.forEach(i => {
+    if (FOR.photos[i.id]) { const pk = S.date+"|"+i.id; pendingPhotos[pk] = FOR.photos[i.id]; lsSet("tk-pending-photos", pendingPhotos); uploadPhoto(pk); }
+    if (!tick(i.id)) { p("t:"+i.id, {at, by: who}); n++; }
+  });
+  if (FOR.sec === "opening" && !g("lead")) p("lead", who);
+  logEv("👥 Logged for " + who, `${FOR.sec === "opening" ? "Opening" : "Closing"}: ${n} steps ticked at ${at}, ${Object.keys(FOR.photos).length} photos from gallery, entered by ${USER.name}`);
+  $("forOv").hidden = true; renderLive(); syncNow();
+  toast(`✅ ${FOR.sec === "opening" ? "Opening" : "Closing"} logged for ${who}`);
+}
+$("forBtn").addEventListener("click", openFor);
+$("forClose").addEventListener("click", () => $("forOv").hidden = true);
+$("forGo").addEventListener("click", forGo);
+$("forWho").addEventListener("change", e => { $("forNew").hidden = e.target.value !== "__add"; if (!$("forNew").hidden) $("forNew").focus(); });
+document.querySelectorAll("[data-forsec]").forEach(b => b.addEventListener("click", () => forPick(b.dataset.forsec)));
 
 /* ===================== LIVE ACTIONS ===================== */
 function toggle(id, it){
