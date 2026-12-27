@@ -665,7 +665,7 @@ const DEFAULT_TEMPLATE = {
   // Major checkpoints: each one covers the screen at its time. slot = it also closes itself when that temperature slot is filled in.
   checkpoints: [
     {id:"k1", time:"10:30", title:"Opening check", items:["Staff room switches ON","Chairs down, lights on (both floors)","Fire exits clear"], go:"open"},
-    {id:"k2", time:"10:58", title:"OPEN: main door + flap", items:["Open the main door","Turn the flap to OPEN"], go:"live"},
+    {id:"k2", time:"10:58", title:"OPEN: door, flap + thermoscreen", items:["Open the main door","Turn the flap to OPEN","Start the thermoscreen (heater above the door)"], go:"live"},
     {id:"k3", time:"11:00", title:"Toilet + fridge check", items:["Toilets clean and flushing","Freezer, Fridge 1, Fridge 2 temps","Fridge doors closed"], slot:"11:00"},
     {id:"k4", time:"13:00", title:"Toilet + fridge check", items:["Toilets clean and flushing","Freezer, Fridge 1, Fridge 2 temps","Fridge doors closed"], slot:"13:00"},
     {id:"k5", time:"15:00", title:"Toilet + fridge check", items:["Toilets clean and flushing","Freezer, Fridge 1, Fridge 2 temps","Fridge doors closed"], slot:"15:00"},
@@ -738,11 +738,15 @@ function migrate(T){   // bring older saved templates up to date
     if (bar) { bar.text = "**Bar thermostat OFF (upstairs)**: the last switch-off"; bar.photo = true; const last = cl.findIndex(x => x.id==="c23"); cl.splice(last < 0 ? cl.length : last, 0, bar); }
     T.closing = cl; T.mig6 = true; T._migrated = true;
   }
+  if (!T.mig7) {     // Dec 27: thermoscreen (heater over the door) goes on at opening, in the 10:58 flash
+    (T.checkpoints||[]).forEach(c => { if (c.id==="k2") { c.title = "OPEN: door, flap + thermoscreen"; c.items = c.items || []; if (!c.items.some(x => /thermo/i.test(x))) c.items.push("Start the thermoscreen (heater above the door)"); } });
+    T.mig7 = true; T._migrated = true;
+  }
   if (!T.pin) T.pin = "6069";
   return T;
 }
 TPL = migrate(TPL);
-if (TPL._migrated) { delete TPL._migrated; setTimeout(() => { try { pushTpl("Checklist update: PDQ step removed, kiosks + lights downstairs, bar thermostat last, fire exit staircase"); } catch(e) {} }, 4000); }
+if (TPL._migrated) { delete TPL._migrated; setTimeout(() => { try { pushTpl("Checklist update (thermoscreen in the 10:58 flash, PDQ removed, kiosks + lights, bar thermostat last, fire exit staircase)"); } catch(e) {} }, 4000); }
 const MGR_CODE = () => String(TPL.pin || "6069");
 let USER = lsGet("tk-user", null);
 let HIST = lsGet("tk-history", {rows:[], deep:{}});
