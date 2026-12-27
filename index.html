@@ -2050,6 +2050,7 @@ setInterval(() => { pullLatestTemplate(); flushOutbox(); Object.keys(pendingPhot
 /* ===================== TOILET REPORTS (customers scan the QR code in each toilet) ===================== */
 const LOO_URL = (window.TK && TK.TOILET_URL) || "";
 const LOO_NAMES = (window.TK && TK.TOILETS) || {ladies:"Ladies", gents:"Gents", accessible:"Accessible"};
+const looName = k => { const v = LOO_NAMES[k]; return v ? (v.name || v) : ""; };   // code in the QR link -> exact spot
 let looSeen = new Set(lsGet("tk-loo-seen", [])), looOpen = [];
 async function pollLoo(){
   if (!LOO_URL || !navigator.onLine) return;
@@ -2067,22 +2068,22 @@ async function pollLoo(){
 }
 function renderLoo(){
   const by = {}; looOpen.forEach(x => (by[x.toilet] = by[x.toilet] || []).push(x));
-  const keyOf = name => Object.keys(LOO_NAMES).find(k => LOO_NAMES[k] === name) || "";
+  const keyOf = name => Object.keys(LOO_NAMES).find(k => looName(k) === name) || "";
   const html = Object.entries(by).map(([name, list]) => {
     const worst = list.some(x => x.rating === "Very bad") ? "VERY BAD" : "DIRTY";
     const issues = [...new Set(list.flatMap(x => x.issues ? x.issues.split(", ") : []))];
     const notes = list.map(x => x.comment).filter(Boolean);
-    return `<div class="loo"><div class="t">🚻 ${esc(name.toUpperCase())} TOILET: ${worst}<small>${list.length} customer report${list.length > 1 ? "s" : ""} since ${esc(list[0].time)}${issues.length ? " · " + esc(issues.join(", ")) : ""}${notes.length ? " · “" + esc(notes.join(" / ")) + "”" : ""}</small></div><button data-loo="${esc(keyOf(name))}">✅ Cleaned</button></div>`;
+    return `<div class="loo"><div class="t">🚻 ${esc(name.toUpperCase())}: ${worst}<small>${list.length} customer report${list.length > 1 ? "s" : ""} since ${esc(list[0].time)}${issues.length ? " · " + esc(issues.join(", ")) : ""}${notes.length ? " · “" + esc(notes.join(" / ")) + "”" : ""}</small></div><button data-loo="${esc(keyOf(name))}">✅ Cleaned</button></div>`;
   }).join("");
   ["looBar","looFloat"].forEach(id => { $(id).innerHTML = html; $(id).hidden = !html; });
 }
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-loo]"); if (!b || !b.dataset.loo) return;
-  const nm = LOO_NAMES[b.dataset.loo]; b.disabled = true; b.textContent = "Saving…";
+  const nm = looName(b.dataset.loo); b.disabled = true; b.textContent = "Saving…";
   try {
     const r = await (await fetch(LOO_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"done", toilet:b.dataset.loo, name: USER ? USER.name : "Staff"})})).json();
     if (!r.ok) throw new Error(r.error || "not saved");
-    looOpen = looOpen.filter(x => x.toilet !== nm); renderLoo(); toast("✅ " + nm + " toilet marked cleaned"); logEv("Toilet cleaned", nm);
+    looOpen = looOpen.filter(x => x.toilet !== nm); renderLoo(); toast("✅ " + nm + " marked cleaned"); logEv("Toilet cleaned", nm);
   } catch(err) { b.disabled = false; b.textContent = "✅ Cleaned"; toast("⚠️ Not saved. Check WiFi and tap again"); }
 });
 setInterval(() => { if (document.visibilityState === "visible") pollLoo(); }, 60000);

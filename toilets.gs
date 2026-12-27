@@ -11,9 +11,14 @@ const SHEET_ID = '10W2RWifiBdDLtwJLI3hvv9FcyCwvlSaCt4m3GpWkyMc';   // Kingston C
 const TAB = 'Toilet Reports';
 const TZ = 'Europe/London';
 const EMAIL_ON_BAD = true;          // email you when a toilet is reported Dirty or Very bad
-const TOILETS = { ladies: 'Ladies', gents: 'Gents', accessible: 'Accessible' };
+const TOILETS = {   // code in the QR link -> the exact spot staff see (customers only see Ladies, Gents or Accessible)
+  l1: 'Ladies left cubicle', l2: 'Ladies right cubicle', lm: 'Ladies mirror',
+  g1: 'Gents left cubicle',  g2: 'Gents right cubicle',  gm: 'Gents mirror',
+  a: 'Accessible',
+  ladies: 'Ladies', gents: 'Gents', accessible: 'Accessible'   // the first 3 QR codes still work
+};
 const RATINGS = { clean: 'Clean', ok: 'OK', dirty: 'Dirty', bad: 'Very bad' };
-const ISSUES = ['No toilet paper', 'No soap', 'No hand towels', 'Wet floor', 'Blocked toilet', 'Bad smell', 'Bin full', 'Dirty seat or floor', 'Something broken'];
+const ISSUES = ['No toilet paper', 'No soap', 'No hand towels', 'Wet floor', 'Blocked toilet', 'Bad smell', 'Bin full', 'Dirty seat or floor', 'Dirty sink or mirror', 'Lock broken', 'Something broken'];
 const HEAD = ['ID', 'Date', 'Time', 'Toilet', 'Rating', 'Issues', 'Comment', 'Status', 'Cleaned by', 'Cleaned at', 'Minutes to fix'];
 
 function doPost(e) {
@@ -60,7 +65,7 @@ function report(p) {
     try {
       MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
         'Toilet report: ' + toilet + ' is ' + rating.toUpperCase(),
-        toilet + ' toilet reported ' + rating + ' at ' + t.time + '.\n' +
+        toilet + ' reported ' + rating + ' at ' + t.time + '.\n' +
         (issues.length ? 'Problems: ' + issues.join(', ') + '\n' : '') +
         (comment ? 'Customer says: ' + comment + '\n' : '') +
         '\nIt shows on the checklist app until a staff member taps Cleaned.');
