@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terminal Kingston cleaning</title>
+<meta name="claude:search" content="Weekly cleaning calendar for the Terminal Kingston food hall. Dates run across the top and areas down the side, with a green tick where an area is clean. Vendors look and open photos; cleaners sign in with a code to tick boxes and add photos. Green and gold. Also known as a cleaning rota, checklist or log.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3D33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TK Cleaning">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Same green and gold as toilet.html */
+:root{color-scheme:light dark;--green:#1F3D33;--gold:#D4B25E;--bg:light-dark(#fff,#101A16);--ink:light-dark(#17211D,#EDF3F0);--mut:light-dark(#55605B,#A3B2AB);--line:light-dark(#D5DDD9,#31423B);--soft:light-dark(#EDF2EF,#1A2822);--ok:light-dark(#1F6B47,#7FD3A6);--red:light-dark(#B71C1C,#FF9A91)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 Archivo,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+.wrap{max-width:860px;margin:auto;padding:0 16px}
+h2{font-size:24px;line-height:1.1;font-weight:900;margin:26px 0 4px}h3{font-size:17px;font-weight:800;margin:22px 0 4px}
+.mut{color:var(--mut);font-size:15px;margin:0}
+.btn{border:2px solid var(--green);background:var(--green);color:#fff;border-radius:12px;padding:10px 18px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.alt{background:none;color:var(--ink);border-color:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.top{justify-content:space-between}main>.top{margin-top:20px}main>.top h2{margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--green);color:#fff;padding:max(12px,env(safe-area-inset-top)) 0 12px;border-bottom:5px solid var(--gold)}
+header h1{font-size:22px;line-height:1.1;font-weight:900;margin:0}
+#key{background:none;border:2px solid var(--gold);color:#fff;border-radius:99px;padding:6px 18px;font-weight:800;flex:none}
+#key.on{background:var(--gold);color:#17211D}
+body{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.mv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.mv h2{margin:0;font-size:22px;text-align:center}
+.mv button{width:52px;border:2px solid var(--line);border-radius:12px;background:none;font-size:24px;font-weight:900;line-height:1}
+.tbl{margin:0 -16px}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+th,td{padding:0;border-bottom:1px solid var(--line);text-align:center}
+.nm{text-align:left;padding:6px 6px 6px 16px;font-size:16px;line-height:1.2;font-weight:600;overflow-wrap:break-word}
+thead th{font-size:13px;font-weight:700;padding:8px 0;line-height:1.15;color:var(--mut);position:sticky;top:0;background:var(--bg);z-index:2}
+thead b{display:block;font-size:19px;font-weight:900;color:var(--ink)}
+.now{background:light-dark(#FBF3DC,#2E2A18)}thead .now,thead .now b{background:var(--gold);color:#17211D}
+.sec th{background:var(--green);color:#fff;font-size:17px;font-weight:900;border:0;text-align:left;padding:8px 16px}
+td button{display:block;width:100%;min-height:54px;border:0;background:none;padding:0;line-height:1.1}
+td i{display:grid;place-items:center;width:28px;height:28px;margin:auto;border:2px solid var(--line);border-radius:7px}
+td svg{width:18px;height:18px;display:none}.on i{background:#1F6B47;border-color:#1F6B47;color:#fff}.on svg{display:block}
+.now i{width:36px;height:36px;border-color:var(--mut)}.now .on i{border-color:#1F6B47}.now svg{width:22px;height:22px}
+td small{display:block;font-size:13px;font-weight:700;margin-top:2px}.fut{opacity:.4}
+.keyrow{display:flex;gap:18px;margin:14px 0 0;font-size:15px;font-weight:700;flex-wrap:wrap}.keyrow span{display:flex;gap:7px;align-items:center}
+.keyrow i{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;border:2px solid var(--line)}.keyrow .g{background:#1F6B47;border-color:#1F6B47;color:#fff}.keyrow svg{width:15px;height:15px}
+.line{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.line>div{flex:1}.line button{flex:none}
+.ed{display:flex;gap:6px;margin:8px 0}.ed input{flex:1}.ed button{flex:none;width:48px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-weight:900}
+.box{background:var(--soft);border-radius:14px;padding:6px 12px 12px;margin:12px 0}.box .hd input{font-weight:900}
+label{display:block;font-weight:800;margin:14px 0 6px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#17211D;color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px 18px;font-weight:700;width:max-content;max-width:90vw;z-index:9}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding:20px;width:min(440px,94vw)}dialog::backdrop{background:#000a}
+dialog h2{margin:0;font-size:26px}dialog img{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:12px;background:var(--soft);margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two .btn{min-height:56px;margin:0;cursor:pointer;text-align:center}.big{width:100%;min-height:60px;font-size:20px;margin-top:14px}
+.pic{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.pic:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.was{font-size:20px;font-weight:800;color:var(--ok);margin:10px 0 0}
+</style>
+<header><div class="wrap row top" style="flex-wrap:nowrap"><h1>Cleaning</h1><button id="key"></button></div></header>
+<main class="wrap" id="main"></main>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="login"><h2>Cleaner sign in</h2><label for="cd">Code</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" maxlength="20">
+<label for="nm">Your name (optional)</label><input id="nm" maxlength="30" autocomplete="off">
+<button class="btn big" id="in">Sign in</button><button class="btn alt big" data-close>Cancel</button></dialog>
+
+<dialog id="cell"><h2 id="cT"></h2><p class="mut" id="cS"></p><p class="was" id="cW"></p><div id="cP"></div>
+<div id="cE"><div class="two"><div><input class="pic" type="file" accept="image/*" capture="environment" id="cam"><label class="btn" for="cam">Take photo</label></div><div><input class="pic" type="file" accept="image/*" id="gal"><label class="btn alt" for="gal">Choose photo</label></div></div>
+<label for="cH">Time cleaned</label><input id="cH" type="time">
+<button class="btn big" id="cOk"></button></div>
+<div class="two"><button class="btn alt" id="cOff">Not clean</button><button class="btn alt" data-close>Close</button></div></dialog>
+
+<dialog id="prob"><h2>Report a problem</h2><label for="iw">Where</label><select id="iw"></select><label for="it">What is wrong</label><textarea id="it" rows="3" maxlength="300"></textarea>
+<button class="btn big" id="iadd">Send</button><button class="btn alt big" data-close>Cancel</button></dialog>
+
+<script>
+{
+/* ============ SETTINGS ============ */
+const LINK = "https://script.google.com/macros/s/AKfycbzYPG4aOQ-3nSYKCsiSfnwwzbgw6FXfUF_wFolR9NCGr9lHoXsFzNascuPEoV0lB81GTg/exec";                       // the /exec link of the "TK Cleaning" Google script. On its own it only lets people look.
+const IDLE = 30;                       // minutes without a tap before the cleaner is signed out
+const J = (id, t) => ({ id, t });
+const TABLE = [                        // starting rows. Cleaners change them with "Edit rows"
+  { id: "s1", n: "Toilets", jobs: [J("ladies", "Ladies"), J("gents", "Gents"), J("access", "Accessible")] },
+  { id: "s2", n: "Upstairs", jobs: [J("u1", "Tables"), J("u2", "Floor"), J("u3", "Front door"), J("u4", "Windows"), J("u5", "Kiosks")] },
+  { id: "s3", n: "Downstairs", jobs: [J("b1", "Tables"), J("b2", "Floor"), J("b3", "Kiosks")] },
+  { id: "s4", n: "Stairs", jobs: [J("t1", "Main stairs"), J("t2", "Back stairs")] },
+  { id: "s5", n: "Bins", jobs: [J("w1", "Inside bins"), J("w2", "Back bin area")] }
+];
+
+/* ============ DATES ============ */
+const iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const plus = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const today = () => iso(new Date(Date.now() - 4 * 36e5));                             // a new cleaning day starts at 04:00
+const monday = s => plus(s, -((parse(s).getDay() + 6) % 7));
+const fmt = (s, o) => parse(s).toLocaleDateString("en-GB", o);
+const nice = s => fmt(s, { weekday: "long", day: "numeric", month: "long" });
+const hm = () => new Date().toTimeString().slice(0, 5);
+
+/* ============ SAVED DATA ============
+   One list of items: rows, c|date|job (a tick), i|id (a problem), r|date (that day's report). The newest change wins when devices sync. */
+const KEY = "tk-cleaning-v2", $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+let S, day = today(), at = day, edit = false, open = null, busy = false, full = true, tt, timer;
+const get = k => S.items[k]?.v, keys = p => Object.keys(S.items).filter(k => k.startsWith(p) && S.items[k].v).sort();
+const put = (k, v) => { S.items[k] = { v, ts: Math.max(Date.now(), (S.items[k]?.ts || 0) + 1) }; S.dirty[k] = 1; };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); full = true; } catch { full = false; } };
+const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const toast = m => { $("toast").textContent = m; $("toast").hidden = false; const d = document.querySelector("dialog[open]"); (d || document.body).append($("toast")); clearTimeout(tt); tt = setTimeout(() => $("toast").hidden = true, 3200); };
+const cleaner = () => S.until > Date.now();                                           // signed in right now?
+const stay = () => { if (cleaner()) { S.until = Date.now() + IDLE * 6e4; } };
+
+/* photos wait in the browser's own database until they reach Drive */
+const mem = {}, db = new Promise(r => { try { const q = indexedDB.open("tk-cleaning", 1); q.onupgradeneeded = () => q.result.createObjectStore("p"); q.onsuccess = () => r(q.result); q.onerror = () => r(null); } catch { r(null); } });
+const photoOp = async (mode, fn) => { const d = await db; if (!d) return; return new Promise(r => { const t = d.transaction("p", mode), q = fn(t.objectStore("p")); t.oncomplete = () => r(q?.result); t.onerror = t.onabort = () => r(); }); };
+const putPhoto = (id, data) => { mem[id] = data; return photoOp("readwrite", o => o.put(data, id)); };
+const getPhoto = async id => mem[id] || await photoOp("readonly", o => o.get(id));
+const shrink = file => new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(file); im.onerror = no; im.onload = () => { const k = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", .7)); }; im.src = u; });
+
+/* ============ GOOGLE DRIVE ============ */
+const post = async b => { const r = await fetch(LINK, { method: "POST", body: JSON.stringify(b) }), j = await r.json(); if (!j.ok) throw new Error(j.error); return j; };
+async function sync() {
+  if (!LINK || busy) return; busy = true;
+  try {
+    if (!S.code) { const r = await post({ action: "view", since: S.since }); if (!S.code) take(r); }  // vendors: only look
+    else for (let n = 0, again = true; again && n < 4; n++) {
+      for (const k of keys("c|")) {                                                   // photos first
+        const c = get(k); if (!S.dirty[k] || !c.ph || c.url) continue; const data = await getPhoto(c.ph); if (!data) continue;
+        const [, d, id] = k.split("|"), j = jobsOn(d).find(j => j.id === id);
+        const r = await post({ action: "photo", code: S.code, id: c.ph, data: data.split(",")[1], job: j ? j.s + " " + j.t : "", by: c.by || "" }), now = get(k);
+        if (now?.ph === c.ph) put(k, { ...now, url: r.url });
+      }
+      makeReports();
+      const sent = Object.keys(S.dirty).map(k => ({ k, ...S.items[k] })), r = await post({ action: "sync", code: S.code, since: S.since, items: sent });
+      sent.forEach(x => { if (S.items[x.k].ts === x.ts) delete S.dirty[x.k]; });
+      take(r); makeReports(); again = Object.keys(S.dirty).length > 0;
+    }
+    S.bad = "";
+    if (!cleaner() && S.code && !Object.keys(S.dirty).length) { S.code = ""; S.since = 0; }   // signed out and everything is sent
+  } catch (e) { S.bad = /^(code|wait)$/.test(e.message) ? "Sign in again to save to Drive" : "Not saved to Drive yet. It will try again"; if (e.message === "code") S.until = 0; }
+  busy = false; save(); if (!edit) draw();
+}
+function take(r) {
+  r.items.forEach(x => { const o = S.items[x.k]; if (!o || x.ts > o.ts || (x.ts === o.ts && !S.dirty[x.k])) { if (x.k[0] === "c" && x.ts !== o?.ts) S.touch[x.k.split("|")[1]] = 1; S.items[x.k] = { v: x.v, ts: x.ts }; delete S.dirty[x.k]; } });
+  S.since = r.rev;
+}
+const soon = () => { clearTimeout(timer); timer = setTimeout(sync, 1200); };
+
+/* ============ DAILY REPORT (goes to Drive by itself) ============ */
+const ck = (d, j) => "c|" + d + "|" + j;
+const live = (s, j, d) => (!j.from || j.from <= d) && (!j.del || j.del > d) && (!s.del || s.del > d);   // was this row in the table on that date?
+const jobsOn = d => get("rows").flatMap(s => s.jobs.filter(j => live(s, j, d) || get(ck(d, j.id))).map(j => ({ ...j, s: s.n })));
+const probs = () => keys("i|").map(k => ({ id: k.slice(2), ...get(k) }));
+function report(d) {
+  const all = jobsOn(d), done = all.filter(j => get(ck(d, j.id))), by = [...new Set(done.map(j => get(ck(d, j.id)).by).filter(Boolean))].sort(), out = ["CLEANING REPORT, TERMINAL KINGSTON", fmt(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" }), "Cleaned by: " + (by.join(", ") || "no names added"), "", `DONE: ${done.length} of ${all.length}`];
+  let sec = ""; all.forEach(j => { if (j.s !== sec) out.push("", (sec = j.s).toUpperCase()); const c = get(ck(d, j.id)); out.push(`- ${j.t}: ${c ? "clean " + c.at + (c.by ? ", " + c.by : "") + (c.ph ? ", photo" : "") : "NOT DONE"}`); });
+  const p = probs().filter(i => i.d === d || (i.d < d && (!i.fixed || i.fixed.d > d))); if (p.length) out.push("", "PROBLEMS", ...p.map(i => `- ${i.w}: ${i.t}${i.fixed && i.fixed.d <= d ? " (fixed)" : ""}`));
+  return out.join("\n");
+}
+function makeReports() { S.touch[day] = 1; for (const d of Object.keys(S.touch)) { const t = report(d); if (get("r|" + d) !== t && (d !== day || keys("c|" + d).length || get("r|" + d) || probs().some(i => i.d === d))) put("r|" + d, t); } S.touch = {}; }
+
+/* ============ THE CALENDAR ============ */
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+const CAM = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 5l1.500-2h5L16 5h4a2 2 0 012 2v11a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zM12 8a4.500 4.500 0 100 9 4.500 4.500 0 000-9z"/></svg>';
+function draw() {
+  const me = cleaner(); if (!me) edit = false;
+  $("key").textContent = me ? "Sign out" : "Cleaner"; $("key").className = me ? "on" : "";
+  $("main").innerHTML = edit ? vEdit() : vTable(me);
+}
+function vTable(me) {
+  const ds = [0, 1, 2, 3, 4, 5, 6].map(n => plus(monday(at), n)), here = ds.includes(day), cls = d => d === day ? "now" : "";
+  const secs = get("rows").map(s => ({ ...s, jobs: s.jobs.filter(j => ds.some(d => get(ck(d, j.id))) || (here ? live(s, j, day) : ds.some(d => live(s, j, d)))) })).filter(s => s.jobs.length);
+  const o = me ? probs().filter(i => !i.fixed) : [], note = !full ? "This device is full. Changes are not being saved" : !LINK ? "Not connected to Google Drive yet. Saved on this device only" : S.bad && (me || Object.keys(S.dirty).length) ? S.bad : "";
+  return `<div class="mv"><button data-mv="-7" aria-label="Week before">‹</button><h2>${fmt(ds[0], { day: "numeric", month: "short" })} to ${fmt(ds[6], { day: "numeric", month: "short" })}</h2><button data-mv="7" aria-label="Week after">›</button></div>
+  ${note ? `<p class="mut bad" style="color:var(--red);margin-bottom:10px">${note}</p>` : ""}
+  <div class="tbl"><table><colgroup><col style="width:29%">${ds.map(d => `<col style="width:${d === day ? 13.4 : here ? 9.6 : 10.14}%">`).join("")}</colgroup><thead><tr><th></th>${ds.map(d => `<th scope="col" class="${cls(d)}">${fmt(d, { weekday: "short" })}<b>${+d.slice(8)}</b></th>`).join("")}</tr></thead><tbody>` +
+  secs.map(s => `<tr class="sec"><th colspan="8" scope="rowgroup">${esc(s.n)}</th></tr>` + s.jobs.map(j => `<tr><th scope="row" class="nm">${esc(j.t)}</th>${ds.map(d => { const c = get(ck(d, j.id)); return `<td class="${cls(d)}">${c || live(s, j, d) ? `<button data-cell="${d}|${j.id}" class="${c ? "on" : ""} ${d > day ? "fut" : ""}" aria-label="${esc(s.n + " " + j.t)}, ${nice(d)}, ${c ? "clean at " + c.at + (c.ph ? ", has photo" : "") : "not marked clean"}"><i>${c?.ph ? CAM : TICK}</i>${c && d === day ? `<small>${esc(c.at)}</small>` : ""}</button>` : ""}</td>`; }).join("")}</tr>`).join("")).join("") +
+  `</tbody></table></div><div class="keyrow"><span><i class="g">${TICK}</i>Clean</span><span><i class="g">${CAM}</i>With photo</span><span><i></i>Not done</span></div>` +
+  (me ? `<div class="two"><button class="btn" id="pr">Report a problem</button><button class="btn alt" id="er">Edit rows</button></div>${o.map(i => `<div class="line"><div><b>${esc(i.w)}</b><br>${esc(i.t)}</div><button class="btn alt" data-fix="${i.id}">Fixed</button></div>`).join("")}` : "");
+}
+const edRow = (p, x, i) => `<div class="ed"><input aria-label="Name" maxlength="40" id="e-${x.id}" value="${esc(x.t ?? x.n)}" data-ed="${p}" data-i="${i}"><button aria-label="Move up" data-up="${p}" data-i="${i}">↑</button><button aria-label="Delete" data-del="${p}" data-i="${i}">✕</button></div>`;
+const listAt = p => p === "sec" ? get("rows") : get("rows").find(s => s.id === p).jobs;
+const vEdit = () => `<div class="mv"><h2>Edit rows</h2><button class="btn" id="er" style="width:auto;font-size:17px">Done</button></div>` + get("rows").map((s, i) => s.del ? "" : `<div class="box"><div class="hd">${edRow("sec", s, i)}</div>${s.jobs.map((j, n) => j.del ? "" : edRow(s.id, j, n)).join("")}<button class="btn alt" data-add="${s.id}">Add row</button></div>`).join("") + `<button class="btn" data-add="sec">Add section</button>`;
+function tidy() { const r = get("rows"), ok = x => (x.t ?? x.n).trim(); r.forEach(s => { s.jobs = s.jobs.filter(ok); s.n = ok(s) || "New section"; }); S.items.rows.v = r.filter(s => s.jobs.length); put("rows", get("rows")); }
+const commit = () => { save(); draw(); soon(); };
+
+/* ============ ONE SQUARE ============ */
+function openCell(d, id) {
+  const me = cleaner(), j = jobsOn(d).find(q => q.id === id), c = get(ck(d, id));
+  if (d > day) return toast("That day has not come yet"); if (!c && !me) return toast(d === day ? "Not marked clean yet" : "Not marked clean that day");
+  open = { d, id, c, ph: c?.ph || "", url: c?.url || "", auto: !c };
+  $("cT").textContent = j.t; $("cS").textContent = j.s + ", " + nice(d) + (me && c?.by ? ", by " + c.by : "");
+  $("cW").textContent = "Clean at " + c?.at; $("cW").hidden = me || !c; $("cE").hidden = !me; $("cOff").hidden = !me || !c; $("cH").value = c?.at || hm(); $("cOk").textContent = c ? "Save" : "Mark clean";
+  $("cP").innerHTML = ""; $("cell").showModal(); (me ? $("cOk") : $("cell").querySelector("[data-close]:last-child")).focus(); paint();
+}
+async function paint() {
+  const o = open; if (!o.ph) return;
+  let p = o.data || await getPhoto(o.ph); if (o !== open) return;
+  if (!p && LINK) { $("cP").innerHTML = '<p class="mut">Loading photo</p>'; try { p = "data:image/jpeg;base64," + (await post({ action: "img", id: o.ph })).data; putPhoto(o.ph, p); } catch {} if (o !== open || o.data) return; }
+  $("cP").innerHTML = p ? `<img alt="Photo of the cleaned area" src="${esc(p)}">` : '<p class="mut">The photo is not here yet. Try again in a minute</p>';
+}
+async function picked(e) {
+  const f = e.target.files[0], o = open; if (!f || !o) return;
+  try { const d = await shrink(f); if (o !== open) return; o.data = d; o.ph = o.d + "-" + Date.now().toString(36); o.url = ""; if (o.auto) $("cH").value = hm(); paint(); } catch { toast("That photo could not be opened"); } e.target.value = "";
+}
+$("cam").addEventListener("change", picked); $("gal").addEventListener("change", picked);
+$("cH").addEventListener("input", () => { if (open) open.auto = false; });             // keep a time the cleaner typed
+$("cell").addEventListener("close", () => open = null);
+
+/* ============ SIGN IN ============ */
+async function signIn() {
+  const c = $("cd").value.trim(); if (!c) return $("cd").focus(); const b = $("in"); b.disabled = true;
+  try { if (LINK) await post({ action: "login", code: c }); S.code = c; S.since = 0; S.user = $("nm").value.trim(); S.until = Date.now() + IDLE * 6e4; $("cd").value = "";
+    while (busy) await new Promise(r => setTimeout(r, 100)); await sync();                // fetch the full record before any change
+    $("login").close(); commit(); }
+  catch (e) { toast(e.message === "code" ? "Wrong code" : e.message === "wait" ? "Too many wrong tries. Wait 15 minutes" : "No connection. Check the WiFi"); $("cd").select(); }
+  b.disabled = false;
+}
+function signOut() { if (edit) tidy(); edit = false; S.until = 0; if (!LINK) S.code = ""; document.querySelectorAll("dialog[open]").forEach(d => d.close()); commit(); }
+
+/* ============ TAPS ============ */
+document.addEventListener("click", async e => {
+  if (S.until && !cleaner()) { signOut(); return toast("Signed out. Sign in again to make changes"); }
+  stay(); const b = e.target.closest("button"); if (!b) return; const x = b.dataset, i = +x.i;
+  if (b.id === "key") { if (cleaner()) signOut(); else { $("nm").value = S.user; $("login").showModal(); $("cd").focus(); } }
+  else if (b.id === "in") signIn();
+  else if ("close" in x) b.closest("dialog").close();
+  else if (x.mv) { at = plus(at, +x.mv); draw(); }
+  else if (x.cell) openCell(...x.cell.split("|"));
+  else if (!cleaner()) return;                                                        // everything below changes something
+  else if (b.id === "cOk") { const o = open, t = $("cH").value; if (!t) return toast("Add the time"); if (o.d === day && t > hm() && +t.slice(0, 2) >= 4 && new Date().getHours() >= 4) return toast("That time has not come yet");
+    if (o.data) await putPhoto(o.ph, o.data); put(ck(o.d, o.id), { at: t, by: o.c ? o.c.by || "" : S.user, ...(o.ph ? { ph: o.ph, url: o.url } : {}) }); S.touch[o.d] = 1; $("cell").close(); commit(); }
+  else if (b.id === "cOff") { put(ck(open.d, open.id), null); S.touch[open.d] = 1; $("cell").close(); commit(); }
+  else if (b.id === "pr") { $("iw").innerHTML = [...get("rows").filter(s => !s.del).map(s => s.n), "Other"].map(n => `<option>${esc(n)}</option>`).join(""); $("prob").showModal(); }
+  else if (b.id === "iadd") { const t = $("it").value.trim(); if (!t) return toast("Write what is wrong first"); put("i|" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), { d: day, at: hm(), by: S.user, w: $("iw").value, t }); $("it").value = ""; $("prob").close(); commit(); toast("Problem reported"); }
+  else if (x.fix) { put("i|" + x.fix, { ...get("i|" + x.fix), fixed: { d: day, by: S.user } }); commit(); }
+  else if (b.id === "er") { if (edit) tidy(); edit = !edit; commit(); scrollTo(0, 0); }
+  else if (x.add) { const id = "n" + Date.now().toString(36); listAt(x.add).push(x.add === "sec" ? { id, n: "", from: day, jobs: [{ id: id + "a", t: "", from: day }] } : { id, t: "", from: day }); put("rows", get("rows")); save(); draw(); $("e-" + id).focus(); }
+  else if (x.up) { const l = listAt(x.up); let n = i - 1; while (n >= 0 && l[n].del) n--; if (n >= 0) l.splice(n, 0, l.splice(i, 1)[0]); put("rows", get("rows")); commit(); }
+  else if (x.del) { if (!x.sure) { x.sure = 1; b.style.background = "#B71C1C"; b.style.color = "#fff"; return toast(x.del === "sec" ? "Tap ✕ again to delete this section" : "Tap ✕ again to delete this row"); } listAt(x.del)[i].del = day; put("rows", get("rows")); commit(); }
+});
+document.addEventListener("input", e => { const t = e.target, x = t.dataset; stay(); if (x.ed && cleaner()) { listAt(x.ed)[+x.i][x.ed === "sec" ? "n" : "t"] = t.value; put("rows", get("rows")); save(); } });
+$("login").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); signIn(); } });
+function tick() { if (S.until && !cleaner()) signOut(); if (today() !== day) { if (at === day) at = today(); day = today(); if (!edit) draw(); } if (!document.hidden) sync(); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); }); addEventListener("online", sync); setInterval(tick, 60000);
+
+/* ============ START ============ */
+function start(h) {
+  S = { user: "", code: "", until: 0, bad: "", items: {}, dirty: {}, touch: {}, since: 0, ...(read(KEY) || h?.S || {}) };
+  S.items.rows ||= { v: TABLE, ts: 1 }; if (LINK && S.items.rows.ts === 1) S.dirty.rows = 1;   // the first cleaner to sign in saves the starting rows
+  const cut = plus(day, -200); Object.keys(S.items).forEach(k => { if (!/^(rows$|[cri]\|)/.test(k) || (/^[cr]\|/.test(k) && k.split("|")[1] < cut && !S.dirty[k])) { delete S.items[k]; delete S.dirty[k]; } });
+  photoOp("readwrite", o => { const q = o.openKeyCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (String(c.key).slice(0, 10) < plus(day, -60)) o.delete(c.key); c.continue(); }; });   // photos stay 60 days on the device
+  edit = !!h?.edit; save(); draw(); sync();
+}
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S: { ...S, code: "" }, edit }));
+hot?.ready ? hot.ready(start) : start(hot?.data);
+if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) navigator.serviceWorker.register("sw.js").catch(() => {});   // opens with no WiFi after the first visit
+}
+</script>
+</body>
+</html>
