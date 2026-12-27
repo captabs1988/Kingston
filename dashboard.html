@@ -89,7 +89,7 @@
   .ec .why{margin-top:8px;background:#fafbfc;border-radius:8px;padding:8px 10px;font-size:14px} .ec .why b{color:var(--navy)}
   .who-bars{display:flex;flex-direction:column;gap:6px;padding:0 14px 12px}
   @media (max-width:640px){ header h1{font-size:15px} .tile .v{font-size:26px} th,td{padding:7px 6px} main{padding:10px 8px 60px} .hero{grid-template-columns:1fr;justify-items:center;text-align:center} .chips{justify-content:center} .glance{grid-template-columns:1fr 1fr} .gt .v{font-size:24px} }
-  .looRow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--grid)}
+  .looRow{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--grid)}
   .looRow:last-child{border-bottom:0} .looRow .bar{height:12px}
 </style>
 <script src="config.js"></script>
@@ -602,7 +602,7 @@ setInterval(() => { if (document.visibilityState === "visible") load(); }, 5*600
 
 /* ============ toilet reports (customers scan the QR code in each toilet) ============ */
 const LOO_URL = (window.TK && TK.TOILET_URL) || "";
-const LOO_LIST = Object.values((window.TK && TK.TOILETS) || {ladies:"Ladies", gents:"Gents", accessible:"Accessible"});
+const LOO_LIST = [...new Set(Object.values((window.TK && TK.TOILETS) || {ladies:"Ladies", gents:"Gents", accessible:"Accessible"}).filter(v => !v.old).map(v => v.name || v))];   // the 7 spots
 let LOO = lsGet("tk-loo-cache", null);
 const looBad = r => r.rating === "Dirty" || r.rating === "Very bad";
 async function loadLoo(){

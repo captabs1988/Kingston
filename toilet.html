@@ -91,7 +91,7 @@ footer{max-width:520px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:va
 
 <script>
 {
-const CFG = window.TK || {}, URL_ = CFG.TOILET_URL || "", TOILETS = CFG.TOILETS || {ladies:"Ladies", gents:"Gents", accessible:"Accessible"};
+const CFG = window.TK || {}, URL_ = CFG.TOILET_URL || "", TOILETS = CFG.TOILETS || {ladies:{name:"Ladies",area:"Ladies",type:"both",old:true}, gents:{name:"Gents",area:"Gents",type:"both",old:true}, accessible:{name:"Accessible",area:"Accessible",type:"both",old:true}};
 const $ = id => document.getElementById(id);
 const face = (col, mouth, brows) => `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="${col}"/>${brows||""}<circle cx="22" cy="27" r="4" fill="#17211D"/><circle cx="42" cy="27" r="4" fill="#17211D"/><path d="${mouth}" fill="none" stroke="#17211D" stroke-width="4" stroke-linecap="round"/></svg>`;
 const RATES = [
@@ -100,7 +100,8 @@ const RATES = [
   {k:"dirty", t:"Dirty",    svg: face("#F5A04A", "M21 47 Q32 38 43 47")},
   {k:"bad",   t:"Very bad", svg: face("#E5534B", "M19 49 Q32 36 45 49", '<path d="M15 18 L27 22 M49 18 L37 22" stroke="#17211D" stroke-width="4" stroke-linecap="round"/>')}
 ];
-const ISSUES = ["No toilet paper","No soap","No hand towels","Wet floor","Blocked toilet","Bad smell","Bin full","Dirty seat or floor","Something broken"];
+const ISSUE_SETS = CFG.ISSUES || {both:["No toilet paper","No soap","No hand towels","Wet floor","Blocked toilet","Bad smell","Bin full","Dirty seat or floor","Something broken"]};
+const areaLabel = k => { const a = TOILETS[k].area; return a === "Accessible" ? "Accessible toilet" : a + " toilets"; };   // customers never see the exact spot
 const TICK = '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
 const CROSS = '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg>';
 
@@ -118,17 +119,17 @@ function readToilet(){
 }
 function start(){
   toilet = readToilet(); rating = null; picked.clear();
-  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false")); $("note").value = "";
+  $("note").value = "";
   if (!toilet) { show("vPick"); return; }
-  const name = TOILETS[toilet] + " toilet"; $("whereTxt").textContent = name; $("whereTxt2").textContent = name;
+  const name = areaLabel(toilet); $("whereTxt").textContent = name; $("whereTxt2").textContent = name;
+  $("issueList").innerHTML = (ISSUE_SETS[TOILETS[toilet].type] || ISSUE_SETS.both).map(t => `<button class="chip" aria-pressed="false">${t}</button>`).join("");
   show("vRate");
 }
 
-$("pickList").innerHTML = Object.entries(TOILETS).map(([k,t]) => `<button data-k="${k}">${t}</button>`).join("");
+$("pickList").innerHTML = Object.entries(TOILETS).filter(([k,t]) => t.old).map(([k,t]) => `<button data-k="${k}">${t.area}</button>`).join("");
 $("pickList").addEventListener("click", e => { const b = e.target.closest("button"); if (b) location.hash = b.dataset.k; });
 const renderRates = () => $("rateGrid").innerHTML = RATES.map(r => `<button class="rate" data-k="${r.k}">${r.svg}<span>${r.t}</span></button>`).join("");
 renderRates();
-$("issueList").innerHTML = ISSUES.map(t => `<button class="chip" aria-pressed="false">${t}</button>`).join("");
 
 $("rateGrid").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
