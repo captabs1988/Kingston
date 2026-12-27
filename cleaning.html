@@ -65,18 +65,29 @@ figure{margin:0;position:relative}.pics{display:grid;grid-template-columns:repea
 .pics img{margin:0;height:92px;object-fit:cover;cursor:zoom-in}.pics .full{grid-column:1/-1}.pics .full img{height:auto;max-height:52vh;object-fit:contain;cursor:zoom-out}
 .pics figcaption{font-size:14px;font-weight:700;margin-top:3px;text-align:center}.pics button{position:absolute;top:4px;right:4px;width:44px;min-height:44px;border:2px solid #fff;border-radius:50%;background:#B71C1C;color:#fff;font-weight:900;padding:0}
 .run{border-bottom:1px solid var(--line);padding:12px 0}.run .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.run b{font-size:22px;font-weight:900;color:var(--ok)}.run span{color:var(--mut)}.run .btn{padding:4px 16px}
+.st{border-radius:14px;padding:14px 16px;font-size:20px;font-weight:900;line-height:1.2;background:var(--soft);margin:0 0 14px}.st.g{background:#1F6B47;color:#fff}.st.r{background:#B71C1C;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}.tile{border:2px solid var(--line);border-radius:14px;background:var(--soft);padding:0;overflow:hidden;text-align:center;font-weight:800;position:relative;display:block;margin:0;cursor:pointer}
+.tile .im{height:104px;display:grid;place-items:center;color:var(--mut);overflow:hidden}.tile .im p{font-size:14px;font-weight:500;padding:0 6px}.tile .im img{width:100%;height:104px;object-fit:cover;display:block}.tile .im svg{width:38px;height:38px}
+.tile span{display:block;padding:8px 4px;font-size:16px;line-height:1.15}.tile small{display:block;font-size:14px;color:var(--ok);font-weight:800}.tile.on{border-color:#1F6B47}.tile em{position:absolute;top:6px;right:6px;background:#1F6B47;color:#fff;border-radius:99px;padding:1px 9px;font-style:normal;font-size:15px}
+.sheet{margin:18px -16px 0;width:calc(100% + 32px)}.sheet th{background:var(--green)!important;color:#fff;font-size:14px;position:static;padding:9px 2px}.sheet td{padding:10px 2px;font-size:17px;font-weight:800}.sheet .nt td{padding:0 16px 10px;text-align:left;font-size:15px;font-weight:600;color:var(--mut)}.sheet .up td{border-bottom:0}
+.sheet .y{color:var(--ok)}.sheet .n{color:var(--red)}
+.qs{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:700}.qs div{display:flex;gap:8px;flex:none}
+.qs button,.act{border:2px solid var(--line);border-radius:12px;background:none;font-weight:900;min-width:62px;min-height:50px}.qs .y{background:#1F6B47;border-color:#1F6B47;color:#fff}.qs .n,.act.on{background:#B71C1C;border-color:#B71C1C;color:#fff}
+.act{width:100%;text-align:left;padding:10px 14px;margin-top:8px;font-size:17px;line-height:1.25}.act.go.on{background:#1F6B47;border-color:#1F6B47}
+.sec a{float:right;color:var(--gold);font-size:15px;font-weight:800;padding:2px 0}.all{display:inline-block;margin:18px 0;color:var(--ink);font-weight:800}
 .need{border-color:var(--red)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two .btn{min-height:56px;margin:0;cursor:pointer;text-align:center}.big{width:100%;min-height:60px;font-size:20px;margin-top:14px}
 .pic{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.pic:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
 .was{font-size:20px;font-weight:800;color:var(--ok);margin:10px 0 0}
 </style>
-<header><div class="wrap row top" style="flex-wrap:nowrap"><h1>Cleaning</h1><button id="key"></button></div></header>
+<header><div class="wrap row top" style="flex-wrap:nowrap"><h1 id="ttl">Cleaning</h1><button id="key"></button></div></header>
 <main class="wrap" id="main"></main>
 <div id="toast" role="status" hidden></div>
 
-<dialog id="login"><h2>Cleaner sign in</h2><label for="cd">Code</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" maxlength="20">
-<label for="nm">Your name (optional)</label><input id="nm" maxlength="30" autocomplete="off">
-<button class="btn big" id="in">Sign in</button><button class="btn alt big" data-close>Cancel</button></dialog>
+<dialog id="login"><div id="st1"><h2>Cleaner mode</h2><label for="cd">Passcode</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" maxlength="20">
+<button class="btn big" id="in">Next</button><button class="btn alt big" data-close>Cancel</button></div>
+<div id="st2"><h2>Who are you?</h2><label for="ns">Name</label><select id="ns"></select><div id="nw"><label for="nm">New name</label><input id="nm" maxlength="30" autocomplete="off"></div>
+<button class="btn big" id="nOk">Start</button><button class="btn alt big" data-close>Cancel</button></div></dialog>
 
 <dialog id="cell"><h2 id="cT"></h2><p class="mut" id="cS"></p><div id="cL"></div>
 <div id="cE"><div id="cP"></div><div class="two"><div><input class="pic" type="file" accept="image/*" capture="environment" id="cam"><label class="btn" for="cam">Take photo</label></div><div><input class="pic" type="file" accept="image/*" multiple id="gal"><label class="btn alt" for="gal">Choose photos</label></div></div>
@@ -98,7 +109,7 @@ const J = (id, t) => ({ id, t });
 const TABLE = [                        // starting rows. Cleaners change them with "Edit rows"
   { id: "lad", n: "Ladies toilet", jobs: [J("l1", "Toilet 1"), J("l2", "Toilet 2"), J("lm", "Mirror")] },
   { id: "gen", n: "Gents toilet", jobs: [J("g1", "Toilet 1"), J("g2", "Toilet 2"), J("gm", "Mirror")] },
-  { id: "acc", n: "Accessible toilet", jobs: [J("a1", "Toilet")] },
+  { id: "acc", n: "Accessible toilet", jobs: [J("a1", "Commode"), J("aw", "Wash basin")] },
   { id: "s2", n: "Upstairs", jobs: [J("u1", "Tables"), J("us", "Floor sweep"), J("um", "Floor mop"), J("u3", "Front door"), J("u4", "Windows")] },
   { id: "s3", n: "Downstairs", jobs: [J("b1", "Tables"), J("bs", "Floor sweep"), J("bm", "Floor mop")] },
   { id: "s4", n: "Stairs", jobs: [J("t1", "Main stairs"), J("t2", "Back stairs")] },
@@ -139,6 +150,14 @@ function merge(a, b) {                                                          
   const del = [...new Set([...(a.del || []), ...(b.del || [])])], m = {}; [...runs(b), ...runs(a)].forEach(x => m[x.id] = x);
   return pack(Object.values(m).filter(x => !del.includes(x.id)), { urls: { ...pack(runs(b), b)?.urls, ...pack(runs(a), a)?.urls } }, del);
 }
+/* toilet checks: one item per toilet per day. ph lists the checks: id, t time, n initials, q answers (flushed, flush works, clean), s what happened, a areas photographed */
+const QR = { ladies: "lad", gents: "gen", accessible: "acc", disabled: "acc" };
+const here = () => QR[location.hash.slice(1).toLowerCase()] || "";                    // opened from a toilet's QR code?
+const qk = (d, sec) => "c|" + d + "|q-" + sec, isQ = k => k.includes("|q-"), checks = (d, sec) => get(qk(d, sec))?.ph || [];
+const packQ = (l, who) => { l = [...l].sort((a, b) => night(a.t) < night(b.t) ? -1 : 1); return { at: l.at(-1).t, ph: l, who }; };
+const mergeQ = (a, b) => packQ(Object.values(Object.fromEntries([...b.ph, ...a.ph].map(x => [x.id, x]))), { ...b.who, ...a.who });
+const ini = n => { const w = n.trim().split(/\s+/); return (w.length > 1 ? w.map(x => x[0]).join("").slice(0, 3) : w[0].slice(0, 2)).toUpperCase(); };
+const names = () => get("i|names")?.names || [];
 const cleaner = () => S.until > Date.now();                                           // signed in right now?
 const stay = () => { if (cleaner()) { S.until = Date.now() + IDLE * 6e4; } };
 
@@ -158,7 +177,7 @@ async function sync() {
     else for (let n = 0, again = true; again && n < 4; n++) {
       if (Object.keys(S.dirty).some(k => k.startsWith("c|"))) take(await post({ action: "sync", code: S.code, since: S.since, items: [] }));   // see what others added first
       for (const k of keys("c|")) {                                                   // then photos
-        if (!S.dirty[k]) continue; const [, d, id] = k.split("|"), j = jobsOn(d).find(j => j.id === id);
+        if (!S.dirty[k] || isQ(k)) continue; const [, d, id] = k.split("|"), j = jobsOn(d).find(j => j.id === id);
         for (const p of pics(get(k))) {
           const c = get(k); if (!c || c.urls?.[p.id] || (!Array.isArray(c.ph) && c.url)) continue; const x = runs(c).find(x => x.pics.some(q => q.id === p.id)); const data = await getPhoto(p.id); if (!data) continue;
           const r = await post({ action: "photo", code: S.code, id: p.id, data: data.split(",")[1], job: j ? j.s + " " + j.t : "", by: x?.by || "" }), now = get(k);
@@ -168,16 +187,16 @@ async function sync() {
       makeReports();
       const sent = Object.keys(S.dirty).map(k => ({ k, ...S.items[k] })), r = await post({ action: "sync", code: S.code, since: S.since, items: sent });
       sent.forEach(x => { if (S.items[x.k].ts === x.ts) delete S.dirty[x.k]; });
-      take(r); upgrade(); dropOld(); makeReports(); again = Object.keys(S.dirty).length > 0;
+      take(r); upgrade(); dropOld(); addBasin(); makeReports(); again = Object.keys(S.dirty).length > 0;
     }
     S.bad = "";
-    if (!cleaner() && S.code && !Object.keys(S.dirty).length) { S.code = ""; S.since = 0; }   // signed out and everything is sent
+    if (!entering && !cleaner() && S.code && !Object.keys(S.dirty).length) { S.code = ""; S.since = 0; }   // signed out and everything is sent
   } catch (e) { S.bad = /^(code|wait)$/.test(e.message) ? "Sign in again to save to Drive" : "Not saved to Drive yet. It will try again"; if (e.message === "code") S.until = 0; }
-  busy = false; save(); if (!edit) draw();
+  busy = false; save(); if (!edit && !tf) draw();
 }
 function take(r) {
   r.items.forEach(x => { const o = S.items[x.k];
-    if (o?.v && x.v && S.dirty[x.k] && x.k.startsWith("c|") && x.ts !== o.ts) { const v = o.ts > x.ts ? merge(o.v, x.v) : merge(x.v, o.v); o.ts = Math.max(o.ts, x.ts); put(x.k, v); S.touch[x.k.split("|")[1]] = 1; }
+    if (o?.v && x.v && S.dirty[x.k] && x.k.startsWith("c|") && x.ts !== o.ts) { const m = isQ(x.k) ? mergeQ : merge, v = o.ts > x.ts ? m(o.v, x.v) : m(x.v, o.v); o.ts = Math.max(o.ts, x.ts); put(x.k, v); S.touch[x.k.split("|")[1]] = 1; }
     else if (!o || x.ts > o.ts || (x.ts === o.ts && !S.dirty[x.k])) { if (x.k[0] === "c" && x.ts !== o?.ts) S.touch[x.k.split("|")[1]] = 1; S.items[x.k] = { v: x.v, ts: x.ts }; delete S.dirty[x.k]; } });
   S.since = r.rev;
 }
@@ -195,16 +214,22 @@ function dropOld() {                                                            
   const l = get("rows"), k = "c|2026-12-27|ladies"; if (edit || !l.some(s => s.id === "s1" && s.del)) return;
   put("rows", l.filter(s => s.id !== "s1")); if (get(k)) { put(k, null); S.touch["2026-12-27"] = 1; }
 }
+function addBasin() {                                                                 // the accessible toilet gets two rows: commode and wash basin
+  const l = get("rows"), a = l.find(s => s.id === "acc" && !s.del); if (edit || !a || a.jobs.some(j => j.id === "aw")) return;
+  put("rows", l.map(s => s !== a ? s : { ...s, jobs: [...s.jobs.map(j => j.id === "a1" && j.t === "Toilet" ? { ...j, t: "Commode" } : j), { ...J("aw", "Wash basin"), from: day }] }));
+}
 const soon = () => { clearTimeout(timer); timer = setTimeout(sync, 1200); };
 
 /* ============ DAILY REPORT (goes to Drive by itself) ============ */
 const ck = (d, j) => "c|" + d + "|" + j;
 const live = (s, j, d) => (!j.from || j.from <= d) && (!j.del || j.del > d) && (!s.del || s.del > d);   // was this row in the table on that date?
 const jobsOn = d => get("rows").flatMap(s => s.jobs.filter(j => live(s, j, d) || get(ck(d, j.id))).map(j => ({ ...j, s: s.n })));
-const probs = () => keys("i|").map(k => ({ id: k.slice(2), ...get(k) }));
+const probs = () => keys("i|").filter(k => k !== "i|names").map(k => ({ id: k.slice(2), ...get(k) }));
 function report(d) {
   const all = jobsOn(d), done = all.filter(j => get(ck(d, j.id))), by = [...new Set(done.flatMap(j => runs(get(ck(d, j.id))).map(x => x.by)).filter(Boolean))].sort(), out = ["CLEANING REPORT, TERMINAL KINGSTON", fmt(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" }), "Cleaned by: " + (by.join(", ") || "no names added"), "", `DONE: ${done.length} of ${all.length}`];
   let sec = ""; all.forEach(j => { if (j.s !== sec) out.push("", (sec = j.s).toUpperCase()); const l = runs(get(ck(d, j.id))); out.push(`- ${j.t}: ${l.length ? "clean " + l.map(x => x.at + (x.by ? " " + x.by : "") + (x.pics.length ? ` (${x.pics.length} photo${x.pics.length > 1 ? "s" : ""})` : "")).join(", ") : "NOT DONE"}`); });
+  const yn = (x, t) => t + (x ? " yes" : " NO");
+  for (const sec of ["lad", "gen", "acc"]) { const l = checks(d, sec), w = get(qk(d, sec))?.who || {}; if (l.length) out.push("", (secOf(sec).n + " checks").toUpperCase(), ...l.map(x => `- ${x.t} ${w[x.id] || x.n}: ${x.q ? [yn(x.q[0], "flushed"), yn(x.q[1], "flush working"), yn(x.q[2], "clean")].join(", ") : "photos added"}${NOTE[x.s] ? ". " + NOTE[x.s] : ""}`)); }
   const p = probs().filter(i => i.d === d || (i.d < d && (!i.fixed || i.fixed.d > d))); if (p.length) out.push("", "PROBLEMS", ...p.map(i => `- ${i.w}: ${i.t}${i.fixed && i.fixed.d <= d ? " (fixed)" : ""}`));
   return out.join("\n");
 }
@@ -214,9 +239,11 @@ function makeReports() { S.touch[day] = 1; for (const d of Object.keys(S.touch))
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
 const CAM = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 5l1.500-2h5L16 5h4a2 2 0 012 2v11a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zM12 8a4.500 4.500 0 100 9 4.500 4.500 0 000-9z"/></svg>';
 function draw() {
-  const me = cleaner(); if (!me) edit = false;
-  $("key").textContent = me ? "Sign out" : "Cleaner"; $("key").className = me ? "on" : "";
-  $("main").innerHTML = edit ? vEdit() : vTable(me);
+  const me = cleaner(), q = here(); if (!me) { edit = false; tf = null; } if (q) edit = false;
+  $("ttl").textContent = q ? secOf(q).n : "Cleaning";
+  $("key").textContent = me ? "Sign out" : "Cleaner mode"; $("key").className = me ? "on" : "";
+  $("main").innerHTML = q ? (tf ? vForm(q) : vSheet(q, me)) : edit ? vEdit() : vTable(me);
+  if (q) loadIn($("main"), tf ? Object.values(tf.p).map(l => l.at(-1)).filter(Boolean) : latest(q).map(x => x.p).filter(Boolean));
 }
 function vTable(me) {
   const ds = [0, 1, 2, 3, 4, 5, 6].map(n => plus(monday(at), n)), here = ds.includes(day), cls = d => d === day ? "now" : "";
@@ -225,7 +252,7 @@ function vTable(me) {
   return `<div class="mv"><button data-mv="-7" aria-label="Week before">‹</button><h2>${fmt(ds[0], { day: "numeric", month: "short" })} to ${fmt(ds[6], { day: "numeric", month: "short" })}</h2><button data-mv="7" aria-label="Week after">›</button></div>
   ${note ? `<p class="mut bad" style="color:var(--red);margin-bottom:10px">${note}</p>` : ""}
   <div class="tbl"><table><colgroup><col style="width:29%">${ds.map(d => `<col style="width:${d === day ? 13.4 : here ? 9.6 : 10.14}%">`).join("")}</colgroup><thead><tr><th></th>${ds.map(d => `<th scope="col" class="${cls(d)}">${fmt(d, { weekday: "short" })}<b>${+d.slice(8)}</b></th>`).join("")}</tr></thead><tbody>` +
-  secs.map(s => `<tr class="sec"><th colspan="8" scope="rowgroup">${esc(s.n)}</th></tr>` + s.jobs.map(j => `<tr><th scope="row" class="nm">${esc(j.t)}</th>${ds.map(d => { const c = get(ck(d, j.id)), l = runs(c), n = l.length; return `<td class="${cls(d)}">${c || live(s, j, d) ? `<button data-cell="${d}|${j.id}" class="${c ? "on" : ""} ${d > day ? "fut" : ""}" aria-label="${esc(s.n + " " + j.t)}, ${nice(d)}, ${n ? (n > 1 ? `cleaned ${n} times, last at ` : "clean at ") + l[n - 1].at + (pics(c).length ? ", has photo" : "") : "not marked clean"}"><i>${n > 1 ? n : pics(c).length ? CAM : TICK}</i>${n && d === day ? `<small>${esc(l[n - 1].at)}</small>` : ""}</button>` : ""}</td>`; }).join("")}</tr>`).join("")).join("") +
+  secs.map(s => `<tr class="sec"><th colspan="8" scope="rowgroup">${esc(s.n)}${LINKS[s.id] ? `<a href="#${LINKS[s.id]}">Checks</a>` : ""}</th></tr>` + s.jobs.map(j => `<tr><th scope="row" class="nm">${esc(j.t)}</th>${ds.map(d => { const c = get(ck(d, j.id)), l = runs(c), n = l.length; return `<td class="${cls(d)}">${c || live(s, j, d) ? `<button data-cell="${d}|${j.id}" class="${c ? "on" : ""} ${d > day ? "fut" : ""}" aria-label="${esc(s.n + " " + j.t)}, ${nice(d)}, ${n ? (n > 1 ? `cleaned ${n} times, last at ` : "clean at ") + l[n - 1].at + (pics(c).length ? ", has photo" : "") : "not marked clean"}"><i>${n > 1 ? n : pics(c).length ? CAM : TICK}</i>${n && d === day ? `<small>${esc(l[n - 1].at)}</small>` : ""}</button>` : ""}</td>`; }).join("")}</tr>`).join("")).join("") +
   `</tbody></table></div><div class="keyrow"><span><i class="g">${TICK}</i>Clean</span><span><i class="g">${CAM}</i>With photo</span><span><i class="g">2</i>Cleaned twice</span><span><i></i>Not done</span></div>` +
   (me ? `<div class="two"><button class="btn" id="pr">Report a problem</button><button class="btn alt" id="er">Edit rows</button></div>${o.map(i => `<div class="line"><div><b>${esc(i.w)}</b><br>${esc(i.t)}</div><button class="btn alt" data-fix="${i.id}">Fixed</button></div>`).join("")}` : "");
 }
@@ -234,6 +261,68 @@ const listAt = p => p === "sec" ? get("rows") : get("rows").find(s => s.id === p
 const vEdit = () => `<div class="mv"><h2>Edit rows</h2><button class="btn" id="er" style="width:auto;font-size:17px">Done</button></div>` + get("rows").map((s, i) => s.del ? "" : `<div class="box"><div class="hd">${edRow("sec", s, i)}</div>${s.jobs.map((j, n) => j.del ? "" : edRow(s.id, j, n)).join("")}<button class="btn alt" data-add="${s.id}">Add row</button></div>`).join("") + `<button class="btn" data-add="sec">Add section</button>`;
 function tidy() { const r = get("rows"), ok = x => (x.t ?? x.n).trim(); r.forEach(s => { s.jobs = s.jobs.filter(ok); s.n = ok(s) || "New section"; }); S.items.rows.v = r.filter(s => s.jobs.length); put("rows", get("rows")); }
 const commit = () => { save(); draw(); soon(); };
+
+/* ============ TOILET SHEET (opened by the QR codes) ============ */
+let entering = false;                                                                 // between the passcode and the name
+let tf = null;                                                                        // the check being filled in
+const LINKS = { lad: "ladies", gen: "gents", acc: "accessible" };
+const NOTE = { now: "Was dirty, cleaned straight away", closed: "Closed for now, too busy. Will clean later", later: "Dirty toilet reported. Will clean later", photo: "Cleaned" };
+const secOf = id => get("rows").find(s => s.id === id && !s.del) || TABLE.find(s => s.id === id);
+const areas = sec => { const s = secOf(sec); return s.jobs.filter(j => live(s, j, at) || get(ck(at, j.id))); };
+const latest = sec => areas(sec).map(j => { const l = runs(get(ck(at, j.id))), x = l.at(-1); return { j, x, p: x?.pics.at(-1) }; });   // newest clean of each area
+const note2 = () => !full ? "This device is full. Changes are not being saved" : !LINK ? "Not connected to Google Drive yet. Saved on this device only" : S.bad && Object.keys(S.dirty).length ? S.bad : "";
+function vSheet(sec, me) {
+  const l = checks(at, sec), la = latest(sec), c = l.at(-1), cl = la.filter(x => x.x).map(x => x.x.at).sort((a, b) => night(a) < night(b) ? -1 : 1).at(-1), dirty = c && (c.s === "closed" || c.s === "later") && !(cl && night(cl) > night(c.t));
+  const [k, t] = dirty ? ["r", c.s === "closed" ? "Closed for now" : "Needs cleaning"] : c?.q && !c.q[1] ? ["r", "Flush not working"] : c && (!cl || night(c.t) >= night(cl)) ? ["g", (c.s === "photo" || c.s === "now" ? "Cleaned at " : "Checked and clean at ") + c.t] : cl ? ["g", "Cleaned at " + cl] : ["", at === day ? "Not checked yet today" : "No checks that day"];
+  const m = v => v ? '<td class="y" aria-label="Yes">✓</td>' : '<td class="n" aria-label="No">✕</td>', n = note2();
+  return `<div class="mv"><button data-mv="-1" aria-label="Day before">‹</button><h2>${fmt(at, { weekday: "short", day: "numeric", month: "short" })}</h2><button data-mv="1" aria-label="Day after">›</button></div>${n ? `<p class="mut" style="color:var(--red);margin-bottom:10px">${n}</p>` : ""}
+  <p class="st ${k}">${t}</p>${me && at === day ? `<button class="btn big" id="tnew" style="margin:0 0 16px">New check</button>` : ""}
+  <div class="tiles">${la.map(({ j, x, p }) => `<button class="tile ${x ? "on" : ""}" data-cell="${at}|${j.id}"><div class="im" ${p ? `data-p="${esc(p.id)}"` : ""}>${p ? "<p>Loading photo</p>" : x ? TICK : "<p>No photo</p>"}</div><span>${esc(j.t)}${x ? `<small>${esc(x.at)}</small>` : ""}</span></button>`).join("")}</div>
+  <table class="sheet"><thead><tr><th scope="col">Time</th><th scope="col">Initials</th><th scope="col">Flushed</th><th scope="col">Flush works</th><th scope="col">Clean</th></tr></thead><tbody>${[...l].reverse().map(x => `<tr class="${NOTE[x.s] ? "up" : ""}"><td>${esc(x.t)}</td><td>${esc(x.n)}</td>${x.q ? x.q.map(m).join("") : '<td colspan="3" class="y">Photos</td>'}</tr>${NOTE[x.s] ? `<tr class="nt"><td colspan="5">${NOTE[x.s]}</td></tr>` : ""}`).join("") || `<tr><td colspan="5" style="color:var(--mut);font-weight:600">No checks yet</td></tr>`}</tbody></table>
+  <a class="all" href="#week">See all cleaning</a>`;
+}
+const QS = ["Did you flush the toilets?", "Is the flush working?", "Is the toilet clean?"];
+function vForm(sec) {
+  const f = tf, no = f.q[2] === 0, acts = [["now", "I will clean it now and add photos"], ["closed", "Closed for now, we are busy. I will clean later"], ["later", "I reported it dirty. I will clean later"]], show = !no || f.s === "now";
+  return `<p class="mut" style="margin:14px 0 2px">${esc(S.user)}, ${nice(day)}</p>${QS.map((t, i) => `<div class="qs"><span>${t}</span><div>${["Yes", "No"].map((w, n) => `<button data-q="${i}|${1 - n}" aria-pressed="${f.q[i] === 1 - n}" class="${f.q[i] === 1 - n ? (n ? "n" : "y") : ""}">${w}</button>`).join("")}</div></div>`).join("")}
+  ${no ? `<h3>What will you do?</h3>${acts.map(([k, t]) => `<button class="act ${k === "now" ? "go" : ""} ${f.s === k ? "on" : ""}" aria-pressed="${f.s === k}" data-act="${k}">${t}</button>`).join("")}` : ""}
+  ${show ? `<h3>${no ? "Photos after cleaning" : "Photos (if you cleaned)"}</h3><div class="tiles">${areas(sec).map(j => { const l = f.p[j.id] || [], p = l.at(-1); return `<div><input class="pic" type="file" accept="image/*" multiple id="t-${j.id}" data-tile="${j.id}"><label class="tile ${p ? "on" : ""}" for="t-${j.id}"><div class="im" ${p ? `data-p="${p.id}"` : ""}>${CAM}</div>${l.length > 1 ? `<em>${l.length}</em>` : ""}<span>${esc(j.t)}${p?.t ? `<small>${p.t}</small>` : ""}</span></label>${p ? `<button class="btn alt" data-trm="${j.id}" style="width:100%;margin-top:6px;padding:6px">Remove</button>` : ""}</div>`; }).join("")}</div>` : ""}
+  <label for="tH">Time</label><input id="tH" type="time" value="${f.t}"><p class="mut" id="tN" style="margin-top:6px;color:var(--red)">${f.hint}</p>
+  <button class="btn big" id="tsave">Save</button><button class="btn alt big" id="tno">Cancel</button>`;
+}
+const newForm = () => { at = day; tf = { q: [null, null, null], s: "", p: {}, t: hm(), hint: "" }; draw(); scrollTo(0, 0); };
+async function tilePicked(e) {
+  const box = e.target, f = tf, id = box.dataset.tile, files = [...box.files]; if (!files.length || !f) return; let old = "", none = 0, bad = 0;
+  $("tsave").disabled = true; const l = f.p[id] ||= [];
+  for (const x of files.slice(0, MAX - l.length)) {
+    let w = await takenAt(x); if (!w && Math.abs(Date.now() - x.lastModified) < 6e5) w = iso(new Date()) + " " + hm();      // no time inside, but it was made just now
+    const [d, t] = w.split(" "); if (w && (t < "04:00" ? plus(d, -1) : d) !== day) { old = d; continue; } if (!w) none++;
+    try { l.push({ id: day + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: t || "", data: await shrink(x) }); } catch { bad++; }
+  }
+  if (!l.length) delete f.p[id]; if (f !== tf) return;
+  f.hint = old ? `That photo is from ${fmt(old, { weekday: "short", day: "numeric", month: "short" })}. Please take a new one` : bad ? "That photo could not be opened" : none ? "No time saved in the photo. Check the time below" : ""; draw();
+}
+document.addEventListener("change", e => { if (e.target.dataset.tile) tilePicked(e); else if (e.target.id === "ns") newName(); });
+function problem(sec, kind, text) {                                                   // opens a problem in the cleaning app, or closes it when text is empty
+  const open = probs().filter(i => i.id.startsWith(`q-${sec}-${kind}-`) && !i.fixed);
+  if (!text) open.forEach(({ id, ...i }) => put("i|" + id, { ...i, fixed: { d: day, by: S.user } }));
+  else if (!open.length) put(`i|q-${sec}-${kind}-${Date.now().toString(36)}`, { d: day, at: hm(), by: S.user, w: secOf(sec).n, t: text });
+}
+async function saveCheck(b) {
+  const f = tf, sec = here(), done = f.q.every(x => x !== null), some = f.q.some(x => x !== null), show = f.q[2] !== 0 || f.s === "now", ph = show ? Object.entries(f.p) : [];
+  const say = m => { f.hint = m; $("tN").textContent = m; toast(m); };
+  if (some && !done || !some && !ph.length) return say("Answer all 3 questions"); if (f.q[2] === 0 && !f.s) return say("Choose what you will do"); if (f.s === "now" && f.q[2] === 0 && !ph.length) return say("Add a photo after cleaning");
+  if (!f.t) return say("Enter the time"); if (f.t > hm() && f.t >= "04:00" && hm() >= "04:00") return say("That time has not come yet");
+  b.disabled = true; const s = !done ? "photo" : f.q[2] ? (ph.length ? "photo" : "ok") : f.s, uid = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  for (const [id, l] of ph) {                                                         // photos go to the cleaning calendar
+    for (const p of l) await putPhoto(p.id, p.data); const k = ck(day, id), old = get(k), t = l.map(p => p.t).filter(Boolean).sort((a, b) => night(a) < night(b) ? -1 : 1).at(-1) || f.t;
+    put(k, pack([...runs(old), { id: uid(), at: t, by: S.user, pics: l }], old, old?.del));
+  }
+  const k = qk(day, sec), old = get(k), id = uid(); put(k, packQ([...(old?.ph || []), { id, t: f.t, n: ini(S.user || "?"), q: done ? [f.q[0], f.q[1], f.s === "now" && !f.q[2] ? 1 : f.q[2]] : null, s }], { ...old?.who, [id]: S.user }));
+  if (done) problem(sec, "flush", f.q[1] ? "" : "Flush not working");
+  problem(sec, "dirty", s === "closed" ? "Closed for now, needs cleaning" : s === "later" ? "Dirty, needs cleaning" : "");
+  S.touch[day] = 1; tf = null; at = day; commit(); scrollTo(0, 0); toast("Saved. Thank you");
+}
 
 /* ============ ONE SQUARE ============ */
 const thumbs = (l, edit, big) => l.map((p, i) => `<figure class="${big ? "full" : ""}"><div data-p="${esc(p.id)}"><p class="mut">Loading photo</p></div>${edit && p.t ? `<figcaption>${esc(p.t)}</figcaption>` : ""}${edit ? `<button data-rm="${i}" aria-label="Remove photo ${i + 1}">✕</button>` : ""}</figure>`).join("");
@@ -255,12 +344,13 @@ function form(run) {                                                            
 }
 const hint = (t, bad) => { $("cN").textContent = t; $("cN").style.color = bad ? "var(--red)" : ""; $("cH").className = bad ? "need" : ""; };
 const paint = () => { $("cP").className = "pics"; $("cP").innerHTML = thumbs(open.pics, true); load(open.pics); };
-async function load(l) {
+const load = l => loadIn($("cell"), l);
+async function loadIn(box, l) {
   const o = open;
   for (const p of l) {
     let x = p.data || await getPhoto(p.id);
     if (!x && LINK) try { x = "data:image/jpeg;base64," + (await post({ action: "img", id: p.id })).data; putPhoto(p.id, x); } catch {}
-    if (o !== open) return; const b = $("cell").querySelector(`[data-p="${p.id}"]`); if (b) b.innerHTML = x ? `<img alt="Photo of the cleaned area" src="${esc(x)}">` : '<p class="mut">Not here yet. Try again in a minute</p>';
+    if (box.id === "cell" && o !== open) return; const b = box.querySelector(`[data-p="${p.id}"]`); if (b) b.innerHTML = x ? `<img alt="Photo of the cleaned area" src="${esc(x)}">` : '<p class="mut">Not here yet. Try again in a minute</p>';
   }
 }
 $("cell").addEventListener("click", e => { if (e.target.tagName === "IMG") e.target.closest("figure").classList.toggle("full"); });
@@ -301,21 +391,34 @@ $("cell").addEventListener("close", () => open = null);
 
 /* ============ SIGN IN ============ */
 async function signIn() {
-  const c = $("cd").value.trim(); if (!c) return $("cd").focus(); const b = $("in"); b.disabled = true;
-  try { if (LINK) await post({ action: "login", code: c }); S.code = c; S.since = 0; S.user = $("nm").value.trim(); S.until = Date.now() + IDLE * 6e4; $("cd").value = "";
+  const c = $("cd").value.trim(); if (!c) return $("cd").focus(); const b = $("in"); b.disabled = true; b.textContent = "Checking";
+  try {
+    if (LINK) await post({ action: "login", code: c }); S.code = c; S.since = 0; entering = true; $("cd").value = "";
     while (busy) await new Promise(r => setTimeout(r, 100)); await sync();                // fetch the full record before any change
-    $("login").close(); commit(); }
-  catch (e) { toast(e.message === "code" ? "Wrong code" : e.message === "wait" ? "Too many wrong tries. Wait 15 minutes" : "No connection. Check the WiFi"); $("cd").select(); }
-  b.disabled = false;
+    if ($("login").open) step2();
+  } catch (e) { toast(e.message === "code" ? "Wrong passcode" : e.message === "wait" ? "Too many wrong tries. Wait 15 minutes" : "No connection. Check the WiFi"); $("cd").select(); }
+  b.disabled = false; b.textContent = "Next";
 }
-function signOut() { if (edit) tidy(); edit = false; S.until = 0; if (!LINK) S.code = ""; document.querySelectorAll("dialog[open]").forEach(d => d.close()); commit(); }
+function step2() {
+  const l = [...new Set([...names(), S.user].filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  $("ns").innerHTML = `<option value="">Choose your name</option>${l.map(n => `<option ${n === S.user ? "selected" : ""}>${esc(n)}</option>`).join("")}<option value="+">Add a new name</option>`; if (!l.length) $("ns").value = "+";
+  $("nm").value = ""; $("st1").hidden = true; $("st2").hidden = false; newName();
+}
+function newName() { const n = $("ns").value === "+"; $("nw").hidden = !n; if (n) $("nm").focus(); }
+function start2() {
+  const n = $("ns").value === "+" ? $("nm").value.trim() : $("ns").value; if (!n) return toast("Choose your name or add a new one");
+  if (!names().includes(n)) put("i|names", { names: [...names(), n] });
+  S.user = n; S.until = Date.now() + IDLE * 6e4; $("login").close(); save(); if (here()) newForm(); else draw(); soon();
+}
+function signOut() { if (edit) tidy(); edit = false; tf = null; S.until = 0; if (!LINK) S.code = ""; document.querySelectorAll("dialog[open]").forEach(d => d.close()); commit(); }
 
 /* ============ TAPS ============ */
 document.addEventListener("click", async e => {
   if (S.until && !cleaner()) { signOut(); return toast("Signed out. Sign in again to make changes"); }
   stay(); const b = e.target.closest("button"); if (!b) return; const x = b.dataset, i = +x.i;
-  if (b.id === "key") { if (cleaner()) signOut(); else { $("nm").value = S.user; $("login").showModal(); $("cd").focus(); } }
+  if (b.id === "key") { if (cleaner()) signOut(); else { $("st1").hidden = false; $("st2").hidden = true; $("login").showModal(); $("cd").focus(); } }
   else if (b.id === "in") signIn();
+  else if (b.id === "nOk") start2();
   else if ("close" in x) b.closest("dialog").close();
   else if (x.mv) { at = plus(at, +x.mv); draw(); }
   else if (x.cell) openCell(...x.cell.split("|"));
@@ -325,6 +428,12 @@ document.addEventListener("click", async e => {
     const k = ck(o.d, o.id), old = get(k), l = runs(old), i = l.findIndex(q => q.id === o.run), run = { id: o.run || "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: t, by: i < 0 ? S.user : l[i].by, pics: o.pics };
     if (i < 0) l.push(run); else l[i] = run; put(k, pack(l, old, old?.del)); S.touch[o.d] = 1; $("cell").close(); commit(); }
   else if (x.rm) { open.pics.splice(+x.rm, 1); paint(); }
+  else if (b.id === "tnew") newForm();
+  else if (b.id === "tno") { tf = null; draw(); }
+  else if (b.id === "tsave") saveCheck(b);
+  else if (x.q) { const [n, v] = x.q.split("|"); tf.q[+n] = +v; if (+n === 2 && +v) tf.s = ""; tf.hint = ""; draw(); }
+  else if (x.act) { tf.s = x.act; tf.hint = ""; draw(); }
+  else if (x.trm) { delete tf.p[x.trm]; draw(); }
   else if (b.id === "cAdd") form();
   else if (x.run) form(x.run);
   else if (b.id === "cOff") { if (!x.sure) { x.sure = 1; b.textContent = "Tap again to delete"; return; } const k = ck(open.d, open.id), old = get(k); put(k, pack(runs(old).filter(q => q.id !== open.run), old, [...(old?.del || []), open.run])); S.touch[open.d] = 1; $("cell").close(); commit(); }
@@ -336,10 +445,11 @@ document.addEventListener("click", async e => {
   else if (x.up) { const l = listAt(x.up); let n = i - 1; while (n >= 0 && l[n].del) n--; if (n >= 0) l.splice(n, 0, l.splice(i, 1)[0]); put("rows", get("rows")); commit(); }
   else if (x.del) { if (!x.sure) { x.sure = 1; b.style.background = "#B71C1C"; b.style.color = "#fff"; return toast(x.del === "sec" ? "Tap ✕ again to delete this section" : "Tap ✕ again to delete this row"); } listAt(x.del)[i].del = day; put("rows", get("rows")); commit(); }
 });
-document.addEventListener("input", e => { const t = e.target, x = t.dataset; stay(); if (x.ed && cleaner()) { listAt(x.ed)[+x.i][x.ed === "sec" ? "n" : "t"] = t.value; put("rows", get("rows")); save(); } });
-$("login").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); signIn(); } });
-function tick() { if (S.until && !cleaner()) signOut(); if (today() !== day) { if (at === day) at = today(); day = today(); if (!edit) draw(); } if (!document.hidden) sync(); }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); }); addEventListener("online", sync); setInterval(tick, 60000);
+document.addEventListener("input", e => { const t = e.target, x = t.dataset; stay(); if (t.id === "tH" && tf) tf.t = t.value; if (x.ed && cleaner()) { listAt(x.ed)[+x.i][x.ed === "sec" ? "n" : "t"] = t.value; put("rows", get("rows")); save(); } });
+$("login").addEventListener("close", () => entering = false);
+$("login").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); e.target.id === "nm" ? start2() : signIn(); } });
+function tick() { if (S.until && !cleaner()) signOut(); if (today() !== day) { if (at === day) at = today(); day = today(); if (!edit && !tf) draw(); } if (!document.hidden) sync(); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); }); addEventListener("online", sync); addEventListener("hashchange", () => { if (edit) { tidy(); edit = false; } tf = null; at = day; draw(); scrollTo(0, 0); }); setInterval(tick, 60000);
 
 /* ============ START ============ */
 function start(h) {
