@@ -168,7 +168,7 @@ async function sync() {
       makeReports();
       const sent = Object.keys(S.dirty).map(k => ({ k, ...S.items[k] })), r = await post({ action: "sync", code: S.code, since: S.since, items: sent });
       sent.forEach(x => { if (S.items[x.k].ts === x.ts) delete S.dirty[x.k]; });
-      take(r); upgrade(); makeReports(); again = Object.keys(S.dirty).length > 0;
+      take(r); upgrade(); dropOld(); makeReports(); again = Object.keys(S.dirty).length > 0;
     }
     S.bad = "";
     if (!cleaner() && S.code && !Object.keys(S.dirty).length) { S.code = ""; S.since = 0; }   // signed out and everything is sent
@@ -190,6 +190,10 @@ function upgrade() {                                                            
     out.push({ ...s, jobs: s.jobs.flatMap(j => swap[j.id] ? [...fresh(...swap[j.id]), { ...j, del: j.del || day }] : /^(u5|b3|w1)$/.test(j.id) ? [{ ...j, del: j.del || day }] : [j]) });
   }
   put("rows", out);
+}
+function dropOld() {                                                                  // 27 Dec 2026: takes out the old "Toilets" section and its test tick
+  const l = get("rows"), k = "c|2026-12-27|ladies"; if (edit || !l.some(s => s.id === "s1" && s.del)) return;
+  put("rows", l.filter(s => s.id !== "s1")); if (get(k)) { put(k, null); S.touch["2026-12-27"] = 1; }
 }
 const soon = () => { clearTimeout(timer); timer = setTimeout(sync, 1200); };
 
@@ -216,7 +220,7 @@ function draw() {
 }
 function vTable(me) {
   const ds = [0, 1, 2, 3, 4, 5, 6].map(n => plus(monday(at), n)), here = ds.includes(day), cls = d => d === day ? "now" : "";
-  const secs = get("rows").map(s => ({ ...s, jobs: s.jobs.filter(j => ds.some(d => get(ck(d, j.id))) || (here ? live(s, j, day) : ds.some(d => live(s, j, d)))) })).filter(s => s.jobs.length);
+  const secs = get("rows").filter(s => s.id !== "s1" || !s.del).map(s => ({ ...s, jobs: s.jobs.filter(j => ds.some(d => get(ck(d, j.id))) || (here ? live(s, j, day) : ds.some(d => live(s, j, d)))) })).filter(s => s.jobs.length);
   const o = me ? probs().filter(i => !i.fixed) : [], note = !full ? "This device is full. Changes are not being saved" : !LINK ? "Not connected to Google Drive yet. Saved on this device only" : S.bad && (me || Object.keys(S.dirty).length) ? S.bad : "";
   return `<div class="mv"><button data-mv="-7" aria-label="Week before">‹</button><h2>${fmt(ds[0], { day: "numeric", month: "short" })} to ${fmt(ds[6], { day: "numeric", month: "short" })}</h2><button data-mv="7" aria-label="Week after">›</button></div>
   ${note ? `<p class="mut bad" style="color:var(--red);margin-bottom:10px">${note}</p>` : ""}
