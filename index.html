@@ -1418,14 +1418,17 @@ function compress(file, max=1280, q=0.6){
     img.onerror = rej; img.src = url;
   });
 }
+const sendingPhoto = {};                                     // a photo already on its way is not sent a second time (tried again after 90 seconds)
 async function uploadPhoto(pk){
-  if (!SCRIPT_URL || !pendingPhotos[pk] || !navigator.onLine) return;
-  const [date, id] = pk.split("|");
-  try { const r = await post({action:"photo", date, key:id, name:USER?USER.name:"", data:pendingPhotos[pk]});
-        if (r.ok){ delete pendingPhotos[pk]; lsSet("tk-pending-photos", pendingPhotos);
+  const pic = pendingPhotos[pk], on = sendingPhoto[pk];
+  if (!SCRIPT_URL || !pic || !navigator.onLine || (on && on.pic === pic && Date.now() - on.at < 90000)) return;
+  const [date, id] = pk.split("|"), job = sendingPhoto[pk] = {pic, at: Date.now()};
+  try { const r = await post({action:"photo", date, key:id, name:USER?USER.name:"", data:pic});
+        if (r.ok && pendingPhotos[pk] === pic){ delete pendingPhotos[pk]; lsSet("tk-pending-photos", pendingPhotos);
           if (S.date===date) { p("ph:"+id, r.url); renderLive(); syncSoon(); }
           else { const o = lsGet("tk-day-"+date, null); if (o) { o.kv["ph:"+id] = {v:r.url, t:Date.now(), d:DEVICE.id}; lsSet("tk-day-"+date, o); } } } }
   catch(e){}
+  if (sendingPhoto[pk] === job) delete sendingPhoto[pk];
 }
 function missedList(){
   const out = allTickRows().filter(i => !tick(i.id)).map(i => i.label || plain(i.text));
