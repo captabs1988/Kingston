@@ -485,8 +485,6 @@
     <section class="card"><h2>📊 OWNER REPORTS</h2>
       <div class="pad">
         <div class="btnrow" style="padding:0"><button class="btn dark" id="dashOpen">Open owner dashboard</button><button class="btn" id="dashBtn">Update Sheet dashboard tab</button></div>
-        <label class="f">Monthly food safety report (PDF for Environmental Health)</label>
-        <div class="row2"><input type="month" id="monthIn"><button class="btn green" id="monthBtn">Make report</button></div>
         <div class="note" id="repNote"></div>
       </div>
     </section>
@@ -1728,8 +1726,7 @@ function renderArchive(){
   const q = ($("archFind").value || "").trim();
   const box = $("archBox"), A = ARCH;
   const total = A.months.reduce((n,m) => n + m.files.length, 0);
-  let html = `<div class="pad" style="display:flex;gap:8px;flex-wrap:wrap">${A.allUrl ? `<a class="btn green" href="${esc(A.allUrl)}" target="_blank">📁 Open everything (one folder)</a>` : ""}<a class="btn dark" href="${esc(A.rootUrl)}" target="_blank">📁 Daily PDFs</a><a class="btn" href="${esc(A.reportsUrl)}" target="_blank">📁 Monthly reports</a><a class="btn" href="${esc(A.photosUrl)}" target="_blank">📁 Photos</a></div>`;
-  if (A.reports.length && !q) html += `<div class="pad" style="padding-top:0"><b>📊 Monthly food safety reports</b>${A.reports.map(r => `<div class="arow"><a href="${esc(r.url)}" target="_blank">📄 ${esc(r.name)}</a></div>`).join("")}</div>`;
+  let html = `<div class="pad" style="display:flex;gap:8px;flex-wrap:wrap">${A.allUrl ? `<a class="btn green" href="${esc(A.allUrl)}" target="_blank">📁 Open everything (one folder)</a>` : ""}<a class="btn dark" href="${esc(A.rootUrl)}" target="_blank">📁 Daily PDFs</a><a class="btn" href="${esc(A.photosUrl)}" target="_blank">📁 Photos</a></div>`;
   let shown = 0;
   A.months.forEach(m => {
     const files = m.files.filter(f => !q || f.date === q || f.name.toLowerCase().includes(q.toLowerCase()));
@@ -1854,7 +1851,7 @@ function showMgr(m){
   if (m==="arch") loadArchive(false);
   if (m==="logs") { if (!$("logDate").value) $("logDate").value = S.date; loadLogs(); }
   if (m==="flash") { renderEditor(); openCpEdit(); renderDevices(); }
-  if (m==="set") { $("devName").value = DEVICE.name; applyLayout(); renderDevices(); $("urlIn").value = SCRIPT_URL; $("monthIn").value = todayISO().slice(0,7); renderEditor(); loadVersions(); loadFaults(); loadHistory(); }
+  if (m==="set") { $("devName").value = DEVICE.name; applyLayout(); renderDevices(); $("urlIn").value = SCRIPT_URL; renderEditor(); loadVersions(); loadFaults(); loadHistory(); }
   window.scrollTo(0,0);
 }
 function lockMgr(){ unlocked = false; DRAFT = null; }
@@ -2039,7 +2036,6 @@ $("loadHist").addEventListener("click", loadHistory);
 $("dashBtn").addEventListener("click", () => report("dashboard", {}));
 $("dashOpen").addEventListener("click", () => window.open("dashboard.html", "_blank"));
 $("lockNow") && $("lockNow").addEventListener("click", () => { lockMgr(); openMgr(); });
-$("monthBtn").addEventListener("click", () => report("monthly", {month: $("monthIn").value}));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState==="visible") { if (cockpitOn) keepAwake(); if (S && S.date!==todayISO() && $("date").value===S.date && new Date().getHours() >= 6) init(todayISO()); tick2(); syncNow(); } });
 // first tap anywhere unlocks sound for checkpoint chimes (browsers only allow sound after a tap)
 document.addEventListener("click", () => { try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); }catch(e){} }, {once:true});
