@@ -64,7 +64,7 @@ main{padding:12px 12px 20px}
 <script>
 {
 /* The Headquarters script. On its own this address opens nothing: every look needs a private link or a passcode. */
-const LINK = "https://script.google.com/macros/s/AKfycbw0Dpuauyzm92FE4BBmFWhjNh5RdfSKghoXGsY7B9u_N_tivdy_syPtbPhmQJxX1YKZ/exec", HQ = "/kingston-headquarters/";
+const LINK = "https://script.google.com/macros/s/AKfycbw0Dpuauyzm92FE4BBmFWhjNh5RdfSKghoXGsY7B9u_N_tivdy_syPtbPhmQJxX1YKZ/exec", HOME = "/kingston-headquarters/";
 const LOO = { lad: "Ladies toilet", gen: "Gents toilet", acc: "Disabled toilet" }, QR = { ladies: "lad", gents: "gen", disabled: "acc", accessible: "acc" };
 const FLOOR = { ground: "Ground floor", basement: "Basement" };
 const ZONE = { G1: ["Window row", "Tables 1 to 4 and the tree"], G2: ["Middle row", "Tables 5 to 9"], G3: ["Bar side row", "Tables 10 and 12 to 17"], G4: ["Between the two doors", "Mat, floor and glass"], G5: ["Disabled toilet", "The toilet and the floor in front of it"], B1: ["Left", "Tables 18 to 25"], B2: ["Middle", "Tables 26 to 30 and A to D"], B3: ["Mural wall", "Tables E to H"], B4: ["Cold storage and CCTV room", "Freezer, both chillers, CCTV room, corridor"], B5: ["Ladies, Gents and corridor", "Cleaned together"], S1: ["Spiral stairs", "And the floor next to them"], S2: ["Back stairs", "And the floor next to them"] };
@@ -88,13 +88,18 @@ let tt; const toast = m => { $("toast").textContent = m; $("toast").hidden = fal
 const AS = new URLSearchParams(location.search).get("as") || (IN ? "staff" : "");
 let K = null, V = {}, F = null, D = { names: [], last: {}, start: "", set: null }, E = {}, got = [], bad = "";
 function key() {
-  const h = get("hq.keys") || {}, m = get("tkc.key"), hq = r => h.u && h[r] ? { u: h.u, c: h[r], r } : null;
+  const h = get("hq.keys") || {}, m = get("tkc.key"), hq = r => { const c = h[r] || (r && r === AS && h.staff); return h.u && c ? { u: h.u, c, r } : null; };      // link 1 opens every door
   return hq(AS) || (m && m.c ? { ...m, u: LINK } : null) || hq("staff") || hq("owner") || hq("vendor");
 }
 const edits = () => !!K && (K.r === "staff" || K.r === "owner"), writes = () => edits() || (!!K && K.r === "cleaner");
-async function api(a, more, k) {
-  k = k || K; const stop = new AbortController(), t = setTimeout(() => stop.abort(), 60000); let j;
-  try { j = await (await fetch(k ? k.u : LINK, { method: "POST", body: JSON.stringify({ ...more, a, c: k ? k.c : "" }), signal: stop.signal })).json(); } catch { throw Error("offline"); } finally { clearTimeout(t); }
+/* Somebody with a private link also types the passcode of that door, once a day. The same screen as in Headquarters */
+const DOOR = ["staff", "owner", "vendor"]; let lib;
+const asks = () => lib = lib || new Promise((ok, no) => { const s = document.createElement("script"); s.src = HOME + "hq.js?v=8"; s.onload = ok; s.onerror = () => { lib = null; s.remove(); no(Error("offline")); }; document.head.append(s); });
+async function api(a, more, k, again) {
+  k = k || K; const door = k && DOOR.includes(k.r) ? k.r : ""; if (door) { await asks(); await HQ.gate(door); }
+  const c = door ? HQ.token(k.c, door) : k ? k.c : "", stop = new AbortController(), t = setTimeout(() => stop.abort(), 60000); let j;
+  try { j = await (await fetch(k ? k.u : LINK, { method: "POST", body: JSON.stringify({ ...more, a, c }), signal: stop.signal })).json(); } catch { throw Error("offline"); } finally { clearTimeout(t); }
+  if (j.error === "pass" && door) { await HQ.refused(door, c.split("~")[2]); if (again) throw Error("Close this page and open it again"); return api(a, more, k, 1); }
   if (!j.ok) throw Error(j.error || "Something went wrong"); return j;
 }
 const plain = e => e.message === "offline" ? "No signal. Try again in a moment" : e.message;
@@ -234,7 +239,7 @@ const PAGE = {
   log() { return F.w === "toilet" ? looForm() : floorForm(); },
   set() {
     head(K.r === "staff" ? "Names and passcodes" : "Cleaners' names", ""); return back("Back", "day") +
-      (K.r === "staff" ? [["cleaner", "Cleaner passcode"], ["vendor", "Vendor passcode"]].map(p => `<section class="card"><h2>${p[1]}</h2><p class="${D.set && D.set[p[0]] ? "y" : "n"}" style="margin-bottom:10px">${D.set && D.set[p[0]] ? "✓ Set" : "Not set yet"}</p><input class="in" id="p-${p[0]}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" aria-label="${p[1]}" placeholder="Type ${D.set && D.set[p[0]] ? "a new one" : "it here"}"><p class="red" id="e-${p[0]}" role="status"></p><button class="btn" style="margin-top:10px" data-pass="${p[0]}">Save</button>${D.set && D.set[p[0]] ? '<p class="mut">A new passcode signs every phone out.</p>' : ""}</section>`).join("") : "") +
+      (K.r === "staff" ? `<p class="note">Staff, owners and vendors: asked once a day, after the private link. Capitals and spaces do not matter.</p>` + [["staff", "Staff passcode", "For you. It opens everything."], ["owner", "Owners' passcode", "For link 2."], ["vendor", "Vendors' passcode", "For link 3, and for the QR codes in the toilets."], ["cleaner", "Cleaners' passcode", "For the QR codes only."]].map(p => `<section class="card"><h2>${p[1]}</h2><p class="mut">${p[2]}</p><p class="${D.set && D.set[p[0]] ? "y" : "n"}" style="margin-bottom:10px">${D.set && D.set[p[0]] ? "✓ Set" : "Not set yet"}</p><input class="in" id="p-${p[0]}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" aria-label="${p[1]}" placeholder="Type ${D.set && D.set[p[0]] ? "a new one" : "it here"}"><p class="red" id="e-${p[0]}" role="status"></p><button class="btn" style="margin-top:10px" data-pass="${p[0]}">Save</button>${D.set && D.set[p[0]] ? '<p class="mut">A new passcode signs every other phone out.</p>' : ""}</section>`).join("") + (D.set && D.set.staff ? `<section class="card"><h2>Lock now</h2><p class="mut">Before you hand this phone to somebody. Headquarters asks for the passcode again.</p><button class="btn alt" style="margin-top:10px" data-lock="1">Lock Headquarters</button></section>` : "") : "") +
       `<section class="card"><h2>Saved names</h2>${D.names.length ? D.names.map(n => `<div class="line"><div><b>${esc(n)}</b></div><button class="sm" data-drop="${esc(n)}">Remove</button></div>`).join("") : "<p>No names yet. A name is saved the first time a cleaner uses it.</p>"}<p class="mut" style="margin-top:10px">Removing a name takes it off the list only. The cleaning already recorded stays.</p></section>`;
   }
 };
@@ -338,9 +343,9 @@ document.addEventListener("click", async e => {
   if (x.slot) { F.s = x.slot; F.k = [0, 0, 0]; F.sure = ""; return sameForm(); } if (x.tick) { F.k[x.tick] = F.k[x.tick] ? 0 : 1; F.sure = ""; return sameForm(); }
   if (x.floor) { F.fl = x.floor; if (F.w === "mop") F.p = x.floor; else if (F.p && !ON[x.floor].includes(F.p)) { F.p = ""; F.w = ""; } return sameForm(); } if (x.mop) { F.w = "mop"; F.p = F.fl; F.sure = ""; return sameForm(); } if (x.zone) { F.w = "deep"; F.p = x.zone; F.sure = ""; return sameForm(); }
   if (x.rm) { delete F.f[x.rm]; return sameForm(); } if (x.hand) { F.by = "hand"; F.t = F.t || hm(); return sameForm(); } if (b.id === "save") return save(); if (x.prob) return problem(x.prob);
-  if (x.edit && E[x.edit]) return change(E[x.edit]); if (x.lose) { Q = Q.filter(q => q.body.id !== x.lose); await lose(x.lose); return draw(); }
+  if (x.lock) return HQ.lockNow(); if (x.edit && E[x.edit]) return change(E[x.edit]); if (x.lose) { Q = Q.filter(q => q.body.id !== x.lose); await lose(x.lose); return draw(); }
   if (x.drop) { if (!x.sure) { x.sure = "1"; b.textContent = "Tap again"; return; } b.disabled = true; try { D.names = (await api("cname", { n: x.drop })).names; draw(); } catch (err) { b.disabled = false; toast(plain(err)); } return; }
-  if (x.pass) { const i = $("p-" + x.pass), no = $("e-" + x.pass); if (!i.value.trim()) return i.focus(); b.disabled = true; no.textContent = ""; try { await api("setpass", { who: x.pass, p: i.value }); D.set = { ...D.set, [x.pass]: true }; draw(); toast("Saved"); } catch (err) { no.textContent = plain(err); b.disabled = false; } }
+  if (x.pass) { const i = $("p-" + x.pass), no = $("e-" + x.pass); if (!i.value.trim()) return i.focus(); b.disabled = true; no.textContent = ""; try { const r = await api("setpass", { who: x.pass, p: i.value }); if (r.k) await HQ.opened(x.pass, r.k, i.value); D.set = { ...D.set, [x.pass]: true }; draw(); toast("Saved"); } catch (err) { no.textContent = plain(err); b.disabled = false; } }
 });
 document.addEventListener("input", e => { const t = e.target; if (!F) return; if (t.id === "nn") { F.add = t.value || " "; F.n = ""; } if (t.id === "tm") F.t = t.value; });
 document.addEventListener("change", e => { const t = e.target; if (t.dataset.shot) return picked(e); if (t.id === "nm") { if (t.value === "+") { F.add = " "; F.n = ""; sameForm(); $("nn").focus(); } else { F.add = ""; F.n = t.value; sameForm(); } } });
@@ -355,8 +360,10 @@ function begin() {
 }
 async function start() {
   const h = location.hash.slice(1).toLowerCase(); start.q = { loo: QR[h] || "", deep: h === "deepclean" }; K = key();
-  if (!IN && ["owner", "vendor"].includes(AS)) { if (AS === "owner") { $("door").hidden = false; $("door").className = "door"; $("door").innerHTML = `<a href="${HQ}owners/">Live log</a><a href="${HQ}docs/">Documents</a><a aria-current="page">Cleaning</a>`; } else { $("home").hidden = false; $("home").href = HQ + "vendors/"; } }
-  Q = (await store("readonly", o => o.getAll())) || []; if (!Array.isArray(Q)) Q = []; if (!K) return out(); begin();
+  if (!IN && ["owner", "vendor"].includes(AS)) { if (AS === "owner") { $("door").hidden = false; $("door").className = "door"; $("door").innerHTML = `<a href="${HOME}owners/">Live log</a><a href="${HOME}docs/">Documents</a><a aria-current="page">Cleaning</a>`; } else { $("home").hidden = false; $("home").href = HOME + "vendors/"; } }
+  Q = (await store("readonly", o => o.getAll())) || []; if (!Array.isArray(Q)) Q = []; if (!K) return out();
+  if (DOOR.includes(K.r) && (p => p && p.need)((get("hq.pass") || {})[K.r])) try { await asks(); await HQ.gate(K.r); } catch {}
+  begin();
 }
 addEventListener("hashchange", start); addEventListener("online", flush); addEventListener("storage", e => { if (e.key === "hq.keys" && !K) start(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (!K) { if (key()) start(); return; } load(); flush(); } }); setInterval(() => { if (!document.hidden && K) { load(); flush(); } }, 60000);
