@@ -337,7 +337,7 @@ function renderOverview(){
     gt(pcT===null?"":pcT>=100?"good":pcT>=90?"warn":"bad", "📋", pcT===null?"–":pcT+"%", "Today's checklist", today ? `${missedT.length} missed so far` : "not started", "shifts") +
     gt(avg===null?"":avg>=95?"good":avg>=85?"warn":"bad", "📈", avg===null?"–":avg+"%", "Last 7 days", `${full7} of ${last7.length} days at 100%`, "shifts") +
     gt(warm?"bad":"good", "🌡️", warm ? warm : "✓", "Fridges & freezer", warm ? "warm readings this week" : "all in range this week", "temps") +
-    gt(!today?"":toiletsDone>=slotsT.length?"good":"warn", "🚻", today ? `${toiletsDone}/${slotsT.length}` : "–", "Toilet checks", "today", "shifts") +
+    gt(!today?"":toiletsDone>=slotsT.length?"good":"warn", "🌡️", today ? `${toiletsDone}/${slotsT.length}` : "–", "Fridge checks", "today", "shifts") +
     gt(!today||!cpsT.length?"info":cpsDone>=cpsT.length?"good":"warn", "⚡", today && cpsT.length ? `${cpsDone}/${cpsT.length}` : "–", "Flashes done", "today", "") +
     gt(urgent.length?"bad":openF.length?"warn":"good", "🛠", openF.length, "Open faults", urgent.length ? `${urgent.length} urgent` : "none urgent", "faults") +
     gt(need.length?"warn":"good", "📦", need.length, "Need to order", sup.date ? "checked " + fmtDate(sup.date) : "no check yet", "sup") +

@@ -331,7 +331,7 @@
     <div id="cpBody" hidden><div id="cpList"></div>
     <div class="pad note" id="devLine"></div></div>
   </section>
-  <section class="card"><h2>🌡️ TOILET AND FRIDGE CHECKS</h2>
+  <section class="card"><h2>🌡️ FRIDGE CHECKS</h2>
     <div class="pad note"><b>Limits:</b> Freezer -18°C or colder · Fridges 5°C or below (legal max 8°C). Scroll each dial to the reading, or tap the number. Out of range? Recheck in 15 min and tell the manager.</div>
     <div id="slots"></div>
   </section>
@@ -501,7 +501,7 @@
       <div class="btnrow"><button class="btn" data-add="opening" data-t="i">+ Step</button><button class="btn" data-add="opening" data-t="h">+ Heading</button><button class="btn" data-add="opening" data-t="w">+ Red warning</button></div>
     </section>
 
-    <section class="card"><h2>CHECK TIMES (toilets + fridges)</h2>
+    <section class="card"><h2>CHECK TIMES (fridges)</h2>
       <div id="edSlots"></div>
       <div class="btnrow"><button class="btn" id="addSlot">+ Time</button></div>
     </section>
@@ -709,6 +709,10 @@ let SCRIPT_URL = lsGet("tk-script-url", "");
 try { const q = new URLSearchParams(location.search).get("connect"); if (q) { SCRIPT_URL = q; lsSet("tk-script-url", q); history.replaceState(null,"",location.pathname); } } catch(e) {}
 let TPL = Object.assign(clone(DEFAULT_TEMPLATE), lsGet("tk-template", {}) || {});
 function migrate(T){   // bring older saved templates up to date
+  (T.checkpoints||[]).forEach(c => {                                                             // Jan 2: toilet checks moved to the Cleaning app. The alarm only reminds
+    const i = (c.items||[]).indexOf("Toilets clean and flushing"); if (i < 0) return;
+    if (c.time === "21:00") { c.items.splice(i, 1); c.title = c.title.replace(/^Toilet \+ fridge/, "Fridge"); } else c.items[i] = "Toilets: scan the QR code in each toilet drawer";
+  });
   (T.closing||[]).forEach(it => { if (it.id==="c16") { it.photo = false; } if (it.id==="ch5") it.text = "Switch off (📷 photo where asked)"; });
   if (!T.mig4) { (T.checkpoints||[]).forEach(c => { if (c.id==="k2" && c.time==="10:50") Object.assign(c, {time:"10:58", title:"OPEN: main door + flap", items:["Open the main door","Turn the flap to OPEN"], go:"live"}); if (c.id==="k1" && !c.go) c.go = "open"; }); T.mig4 = true; }
   if (!T.mig5) {
@@ -1053,9 +1057,9 @@ function renderSlots(){
   TPL.slots.forEach((t, i) => {
     const [dark, light] = SLOT_COLORS[i % SLOT_COLORS.length];
     const at = g(`s:${t}:at`, null);
-    const d = document.createElement("div"); d.className = "slot"; d.id = "slot-"+t.replace(":",""); d.style.background = light; d.dataset.fz = "slot:"+t; d.dataset.fzl = t+" toilet + fridge check";
+    const d = document.createElement("div"); d.className = "slot"; d.id = "slot-"+t.replace(":",""); d.style.background = light; d.dataset.fz = "slot:"+t; d.dataset.fzl = t+" fridge check";
     d.innerHTML = `<div class="t"><span class="pill" style="background:${dark}">${t}</span><small id="sh-${t.replace(":","")}" style="color:${dark};flex:1">${at?`✓ <span class="tstamp">${at.at} </span>by ${esc(at.by)}`:"not done yet"}</small><button class="fzb" data-fzbtn></button></div>
-      <div class="toggles"><div class="tg ${g(`s:${t}:toilets`)?"on":""}" data-s="${t}" data-k="toilets">🚻 Toilets OK</div><div class="tg ${g(`s:${t}:doors`)?"on":""}" data-s="${t}" data-k="doors">🧊 Fridge doors closed</div></div>
+      <div class="toggles"><div class="tg ${g(`s:${t}:doors`)?"on":""}" data-s="${t}" data-k="doors">🧊 Fridge doors closed</div></div>
       <div class="temps"></div>`;
     const temps = d.querySelector(".temps");
     [FREEZER, ...FRIDGES].forEach(c => temps.appendChild(wheel(c, t)));   // left: freezer, middle: fridge 1, right: fridge 2
@@ -1064,8 +1068,8 @@ function renderSlots(){
   el.querySelectorAll(".tg").forEach(b => b.addEventListener("click", () => {
     if(!needUser() || !guard(`${b.dataset.s} ${b.dataset.k}`)) return;
     const k = `s:${b.dataset.s}:${b.dataset.k}`;
-    if (g(k) && askReason("Delete", `${b.dataset.s} ${b.dataset.k==="toilets" ? "Toilets OK" : "Fridge doors closed"} tick`) === null) return;
-    p(k, !g(k)); stamp(b.dataset.s); logEv(g(k) ? "Ticked" : "Unticked", `${b.dataset.s} ${b.dataset.k==="toilets" ? "Toilets OK" : "Fridge doors closed"}`); b.classList.toggle("on", !!g(k)); updateSlotHead(b.dataset.s); progress(); syncNow(); }));
+    if (g(k) && askReason("Delete", `${b.dataset.s} Fridge doors closed tick`) === null) return;
+    p(k, !g(k)); stamp(b.dataset.s); logEv(g(k) ? "Ticked" : "Unticked", `${b.dataset.s} Fridge doors closed`); b.classList.toggle("on", !!g(k)); updateSlotHead(b.dataset.s); progress(); syncNow(); }));
 }
 function stamp(t){ p(`s:${t}:at`, {at: nowHM(), by: USER ? USER.name : ""}); }
 function renderStock(){
@@ -1227,12 +1231,13 @@ function pastDayHTML(d){
   if (!row) return `<div class="pday${unf}" data-act="${d}">${head}${btn}</div>`;
   const val = k => row[k] == null ? "" : String(row[k]);
   const lo = rowLookup(row, "Opening "), lc = rowLookup(row, "Closing ");
+  const loo = TPL.slots.some(s => val(s+" Toilets OK") === "✓");      // days before 2 Jan 2027
   const slots = TPL.slots.map(s => { const w = (k, lim) => { const v = parseFloat(val(s+" "+k)); return !isNaN(v) && v > lim ? ' class="w"' : ""; };
-    return `<tr><td><b>${s}</b></td><td>${esc(val(s+" Toilets OK"))||"✕"}</td><td${w("Fridge 1 °C",5)}>${esc(val(s+" Fridge 1 °C"))}</td><td${w("Fridge 2 °C",5)}>${esc(val(s+" Fridge 2 °C"))}</td><td${w("Freezer °C",-18)}>${esc(val(s+" Freezer °C"))}</td><td style="font-size:12px"><span class="tstamp">${esc(val(s+" Checked by"))}</span></td></tr>`; }).join("");
+    return `<tr><td><b>${s}</b></td>${loo ? `<td>${esc(val(s+" Toilets OK"))||"✕"}</td>` : ""}<td${w("Fridge 1 °C",5)}>${esc(val(s+" Fridge 1 °C"))}</td><td${w("Fridge 2 °C",5)}>${esc(val(s+" Fridge 2 °C"))}</td><td${w("Freezer °C",-18)}>${esc(val(s+" Freezer °C"))}</td><td style="font-size:12px"><span class="tstamp">${esc(val(s+" Checked by"))}</span></td></tr>`; }).join("");
   const photos = Object.keys(row).filter(k => k.indexOf("Photo: ") === 0 && row[k]).length;
   return `<div class="pday${unf}" data-act="${d}">${head}
     <section class="card open" data-part="secOpen"><h2>🌅 OPENING</h2>${pItems(liveRows(TPL.opening), lo)}</section>
-    <section class="card" data-part="secLive"><h2>☀️ LIVE DAY</h2><table class="ptab"><tr><th>Time</th><th>🚻</th><th>Fridge 1</th><th>Fridge 2</th><th>Freezer</th><th>By</th></tr>${slots}</table></section>
+    <section class="card" data-part="secLive"><h2>☀️ LIVE DAY</h2><table class="ptab"><tr><th>Time</th>${loo ? "<th>🚻</th>" : ""}<th>Fridge 1</th><th>Fridge 2</th><th>Freezer</th><th>By</th></tr>${slots}</table></section>
     <section class="card close" data-part="secClose"><h2>🌙 CLOSING</h2>
       <div class="pinfo">🏪 Last vendor: <b>${esc(val("Last vendor"))||"–"}</b> at ${esc(val("Stopped serving at"))||"–"} · Closed early: ${esc(val("Closed early?"))||"–"} ${esc(val("Early reason"))}<br>🧽 Cleaning started ${esc(val("Cleaning started"))||"–"} · 📷 ${photos} photos${val("PDF") ? ` · <a href="${esc(val("PDF"))}" target="_blank">📄 PDF</a>` : ""}</div>
       ${pItems(liveRows(TPL.closing), lc)}
@@ -1432,7 +1437,7 @@ async function uploadPhoto(pk){
 }
 function missedList(){
   const out = allTickRows().filter(i => !tick(i.id)).map(i => i.label || plain(i.text));
-  TPL.slots.forEach(t => { if (!g(`s:${t}:at`)) out.push(`${t} toilet + fridge check`); });
+  TPL.slots.forEach(t => { if (!g(`s:${t}:at`)) out.push(`${t} fridge check`); });
   todayCps().filter(c => !c.slot && !cpDone(c)).forEach(c => out.push(`Checkpoint ${c.time} ${c.title}`));
   return out;
 }
@@ -1453,7 +1458,8 @@ function record(){
       if (it.photo) rec[`Photo: ${label}`] = g("ph:"+it.id, ""); }); };
   add("Opening", liveRows(TPL.opening));
   TPL.slots.forEach(t => { const at = g(`s:${t}:at`, null);
-    rec[`${t} Toilets OK`]=g(`s:${t}:toilets`)?"✓":""; rec[`${t} Freezer °C`]=g(`s:${t}:fz`,""); rec[`${t} Fridge 1 °C`]=g(`s:${t}:f1`,""); rec[`${t} Fridge 2 °C`]=g(`s:${t}:f2`,"");
+    rec[`${t} Toilets OK`]=g(`s:${t}:toilets`)?"✓":at?"In Cleaning":"";   // toilet checks are in the Cleaning app since 2 Jan 2027
+    rec[`${t} Freezer °C`]=g(`s:${t}:fz`,""); rec[`${t} Fridge 1 °C`]=g(`s:${t}:f1`,""); rec[`${t} Fridge 2 °C`]=g(`s:${t}:f2`,"");
     rec[`${t} Doors closed`]=g(`s:${t}:doors`)?"✓":""; rec[`${t} Checked by`]=at?`${at.by} ${at.at}`:""; });
   todayCps().forEach(c => { const d = cpDone(c); rec[`Checkpoint ${c.time} ${c.title}`] = d ? `✓ ${d.at} ${d.by||""}`.trim() : ""; });
   add("Deep", deepRows());

@@ -1,467 +1,367 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Terminal Kingston cleaning</title>
-<meta name="claude:search" content="Weekly cleaning calendar for the Terminal Kingston food hall. Dates run across the top and areas down the side, with a green tick where an area is clean. Vendors look and open photos; cleaners sign in with a code to tick boxes and add photos. Green and gold. Also known as a cleaning rota, checklist or log.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1F3D33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TK Cleaning">
+<title>Cleaning, Terminal Kingston</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* Same green and gold as toilet.html */
-:root{color-scheme:light dark;--green:#1F3D33;--gold:#D4B25E;--bg:light-dark(#fff,#101A16);--ink:light-dark(#17211D,#EDF3F0);--mut:light-dark(#55605B,#A3B2AB);--line:light-dark(#D5DDD9,#31423B);--soft:light-dark(#EDF2EF,#1A2822);--ok:light-dark(#1F6B47,#7FD3A6);--red:light-dark(#B71C1C,#FF9A91)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 Archivo,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:root{color-scheme:light dark;--green:#1F3D33;--gold:#D4B25E;--bg:light-dark(#E3ECE5,#0C1512);--card:light-dark(#fff,#15211C);--ink:light-dark(#17211D,#EDF3F0);--mut:light-dark(#4E5A55,#A3B2AB);--line:light-dark(#CFDAD3,#2C3B35);--edge:light-dark(#8AA196,#54685F);--ok:light-dark(#146B36,#7FD3A6);--okbg:light-dark(#CFE8D6,#1D3B2B);--no:light-dark(#8A4B00,#F2B66B);--red:light-dark(#A3221A,#FF9A91)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 Archivo,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:calc(88px + env(safe-area-inset-bottom));overflow-x:clip}
+button,input,select,textarea,a{font:inherit;color:inherit}button,a,label{touch-action:manipulation;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
-.wrap{max-width:860px;margin:auto;padding:0 16px}
-h2{font-size:24px;line-height:1.1;font-weight:900;margin:26px 0 4px}h3{font-size:17px;font-weight:800;margin:22px 0 4px}
-.mut{color:var(--mut);font-size:15px;margin:0}
-.btn{border:2px solid var(--green);background:var(--green);color:#fff;border-radius:12px;padding:10px 18px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn.alt{background:none;color:var(--ink);border-color:var(--line)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.top{justify-content:space-between}main>.top{margin-top:20px}main>.top h2{margin:0}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3,p{margin:0}h2{font-size:21px;line-height:1.15;font-weight:900}
+header{background:var(--green);color:#fff;border-bottom:4px solid var(--gold);padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header>div,main{max-width:640px;margin:auto}header>div{display:flex;align-items:center;gap:12px}header h1{font-size:27px;line-height:1.1;font-weight:900}header p{font-size:15px;color:#C9D8D0}header .tx{flex:1}
+#top{flex:none;min-height:48px;padding:0 15px;border:0;border-radius:13px;background:#fff;color:#1F3D33;font-weight:800}
+.home{flex:none;width:46px;height:46px;border-radius:13px;background:#ffffff22;display:grid;place-items:center}.home svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.door{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:12px}.door a{display:grid;place-items:center;min-height:44px;border-radius:12px;background:#ffffff14;color:#CFE0D9;font-weight:700;text-decoration:none}.door a[aria-current]{background:#fff;color:#1F3D33}
+main{padding:12px 12px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}.card>h2{margin-bottom:8px}
+.mut{color:var(--mut);font-size:15px}.red{color:var(--red);font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin:0 0 10px;padding:8px 16px;border:2px solid var(--green);border-radius:15px;background:var(--green);color:#fff;font-size:19px;font-weight:800;text-align:center;text-decoration:none}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--edge)}.btn.warn{background:var(--card);color:var(--red);border-color:var(--red)}.btn:disabled{opacity:.55}.btn:last-child{margin-bottom:0}
+.sm{min-height:44px;padding:0 14px;border:2px solid var(--edge);border-radius:12px;background:none;font-weight:800;font-size:16px;flex:none}
+.back{display:inline-flex;align-items:center;min-height:46px;margin:-4px 0 4px;padding:0 8px 0 2px;border:0;background:none;font-weight:800;font-size:18px}
+.line{min-height:52px;display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}.line:first-of-type{border-top:0}.line>span:first-child,.line>div:first-child{flex:1}.line b{display:block;font-size:19px;font-weight:800;line-height:1.2}.line:last-child{padding-bottom:2px}
+.go{color:var(--mut);font-weight:900;font-size:22px;flex:none}.y{color:var(--ok);font-weight:800;flex:none}.n{color:var(--no);font-weight:800;flex:none}
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px}.dots i{font-style:normal;text-align:center;font-size:13px;font-weight:700;line-height:1.2;padding:5px 0 6px;border-radius:9px;border:1.5px solid var(--line);color:var(--mut)}.dots i.d{background:#1F6B47;border-color:#1F6B47;color:#fff}.dots i.w{background:#8A4B00;border-color:#8A4B00;color:#fff}.dots i.m{border-color:var(--no);color:var(--no)}.dots em{display:block;font-style:normal;font-size:14px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}.slots button{min-height:68px;padding:6px 4px;border:2px solid var(--edge);border-radius:15px;background:var(--card);font-weight:900;font-size:19px;line-height:1.15}.slots small{display:block;font-size:14px;font-weight:600}.slots .d{background:var(--okbg);border-color:var(--ok)}.slots [aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.slots .ex{grid-column:1/-1;min-height:50px;font-size:17px}
+.tick{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:6px 0;border:0;background:none;text-align:left;font-size:20px;font-weight:800}.tick i{flex:none;width:44px;height:44px;border:2.5px solid var(--edge);border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:26px;color:transparent}.tick[aria-pressed=true] i{background:#146B36;border-color:#146B36;color:#fff}
+.ph{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ph label{position:relative;display:grid;place-content:center;justify-items:center;gap:2px;min-height:118px;border:2px dashed var(--edge);border-radius:15px;font-weight:800;text-align:center;overflow:hidden;padding:6px}.ph label b{font-size:30px;line-height:1}.ph label.on{border:3px solid #146B36}.ph label.on span{position:absolute;left:0;right:0;bottom:0;padding:5px 4px;background:#146B36;color:#fff;font-size:15px}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph .x{position:absolute;top:4px;right:4px;z-index:1;width:44px;height:44px;border:2px solid #fff;border-radius:50%;background:#A3221A;color:#fff;font-weight:900}.ph>div{position:relative}.ph input,.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.ph input:focus-visible+label{outline:3px solid var(--gold)}
+.in{display:block;width:100%;min-height:56px;padding:8px 14px;border:2px solid var(--edge);border-radius:14px;background:var(--card);font-size:19px;font-weight:700}textarea.in{min-height:96px;font-weight:500}select.in{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 6h14l-7 9z' fill='%23809488'/%3E%3C/svg%3E") no-repeat right 14px center/18px}
+.in+.in{margin-top:10px}.time{display:flex;align-items:center;gap:10px;margin-top:12px}.time p{flex:1}
+.note{background:light-dark(#FBF0D2,#332A12);border-radius:13px;padding:11px 13px;margin:0 0 12px;font-weight:700;font-size:16px}.good{background:var(--okbg);color:var(--ok)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:9px}.seg button{min-height:54px;border:2px solid var(--green);border-radius:14px;background:var(--card);font-weight:800;font-size:18px;border-color:var(--edge)}.seg [aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.map{display:block;width:100%;background:#fff;border-radius:12px;font-family:Archivo,Arial,sans-serif}.map *{pointer-events:none}.map [data-z]{pointer-events:auto;cursor:pointer}.ol{fill:none;stroke:none}.ol.on{stroke:#C62828;stroke-width:11;stroke-linejoin:round}
+.tag{flex:none;display:grid;place-items:center;min-width:52px;height:40px;border-radius:11px;color:#fff;font-weight:900;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:46px;padding:0 15px;border:2px solid var(--edge);border-radius:99px;background:none;font-weight:700}.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.en{padding:14px 0;border-top:1px solid var(--line)}.en:first-of-type{border-top:0}.en .eh{display:flex;align-items:center;gap:10px}.en .eh div{flex:1}.en b{font-size:20px;font-weight:900}.en p{margin-top:3px}.en details{margin-top:6px}.en summary{min-height:36px;padding:6px 0;font-weight:700;color:var(--mut);cursor:pointer}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}.pics button{padding:0;border:0;background:none;font-size:14px;font-weight:700}.pics span{display:grid;place-items:center;height:96px;border-radius:12px;background:var(--line);overflow:hidden;color:var(--mut);font-weight:500}.pics img{width:100%;height:96px;object-fit:cover;display:block}
+.bars{display:grid;gap:4px;margin-top:10px}.bars button{display:grid;grid-template-columns:72px 1fr 70px;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;text-align:left;font-weight:700}.bars .tr{height:18px;border-radius:4px;background:var(--line);overflow:hidden}.bars .tr i{display:block;height:100%;background:light-dark(#1F6B47,#5DBB8A);border-radius:0 4px 4px 0}.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.sum .card{margin:0}.sum b{display:block;font-size:30px;font-weight:900;line-height:1.1}.sum b small{font-size:17px;font-weight:700;color:var(--mut)}
+.mv{display:flex;align-items:center;gap:8px;margin-bottom:10px}.mv h2{flex:1;text-align:center}.mv button{width:52px;height:48px;border:2px solid var(--edge);border-radius:13px;background:var(--card);font-size:24px;font-weight:900;line-height:1}.mv button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal span{text-align:center;font-size:14px;font-weight:700;color:var(--mut)}.cal button{min-height:58px;padding:4px 0;border:2px solid var(--line);border-radius:12px;background:none;font-size:18px;font-weight:800;line-height:1.1}.cal small{display:block;font-size:13px;font-weight:700}.cal .a{background:#1F6B47;border-color:#1F6B47;color:#fff}.cal .b{background:var(--okbg);border-color:var(--ok)}.cal .c{border-color:var(--no);color:var(--no)}.cal .t{box-shadow:0 0 0 3px var(--gold)}.cal button:disabled{opacity:.4}
+#over{position:fixed;left:0;right:0;bottom:0;z-index:4;border:0;border-top:3px solid var(--gold);background:var(--green);color:#fff;min-height:64px;padding:0 0 env(safe-area-inset-bottom);font-weight:800;font-size:19px;width:100%}
+#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:#17211D;color:#fff;border:1px solid var(--gold);border-radius:13px;padding:13px 18px;font-weight:700;width:max-content;max-width:92vw}
+.mask{position:fixed;inset:0;z-index:20;background:#000a;overflow:auto;padding:14px;display:grid;align-items:center}.mask>.card{width:100%;max-width:480px;margin:auto}.mask h2{font-size:25px;margin-bottom:10px}.mask .lab{display:block;font-weight:800;margin:14px 0 6px}
+.big{position:fixed;inset:0;z-index:25;width:100%;border:0;background:#000e;display:grid;place-items:center;padding:10px;color:#fff}.big img{max-width:100%;max-height:88dvh;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<style>
-header{background:var(--green);color:#fff;padding:max(12px,env(safe-area-inset-top)) 0 12px;border-bottom:5px solid var(--gold)}
-header h1{font-size:22px;line-height:1.1;font-weight:900;margin:0}
-#key{background:none;border:2px solid var(--gold);color:#fff;border-radius:99px;padding:6px 18px;font-weight:800;flex:none}
-#key.on{background:var(--gold);color:#17211D}
-body{padding-bottom:max(24px,env(safe-area-inset-bottom))}
-.mv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.mv h2{margin:0;font-size:22px;text-align:center}
-.mv button{width:52px;border:2px solid var(--line);border-radius:12px;background:none;font-size:24px;font-weight:900;line-height:1}
-.tbl{margin:0 -16px}
-table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
-th,td{padding:0;border-bottom:1px solid var(--line);text-align:center}
-.nm{text-align:left;padding:6px 6px 6px 16px;font-size:16px;line-height:1.2;font-weight:600;overflow-wrap:break-word}
-thead th{font-size:13px;font-weight:700;padding:8px 0;line-height:1.15;color:var(--mut);position:sticky;top:0;background:var(--bg);z-index:2}
-thead b{display:block;font-size:19px;font-weight:900;color:var(--ink)}
-.now{background:light-dark(#FBF3DC,#2E2A18)}thead .now,thead .now b{background:var(--gold);color:#17211D}
-.sec th{background:var(--green);color:#fff;font-size:17px;font-weight:900;border:0;text-align:left;padding:8px 16px}
-td button{display:block;width:100%;min-height:54px;border:0;background:none;padding:0;line-height:1.1}
-td i{display:grid;place-items:center;width:28px;height:28px;margin:auto;border:2px solid var(--line);border-radius:7px}
-td i{font-style:normal;font-size:18px;font-weight:900}.now i{font-size:22px}.keyrow i{font-style:normal}
-td svg{width:18px;height:18px;display:none}.on i{background:#1F6B47;border-color:#1F6B47;color:#fff}.on svg{display:block}
-.now i{width:36px;height:36px;border-color:var(--mut)}.now .on i{border-color:#1F6B47}.now svg{width:22px;height:22px}
-td small{display:block;font-size:13px;font-weight:700;margin-top:2px}.fut{opacity:.4}
-.keyrow{display:flex;gap:10px 18px;margin:14px 0 0;font-size:15px;font-weight:700;flex-wrap:wrap}.keyrow span{display:flex;gap:7px;align-items:center}
-.keyrow i{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;border:2px solid var(--line)}.keyrow .g{background:#1F6B47;border-color:#1F6B47;color:#fff}.keyrow svg{width:15px;height:15px}
-.line{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.line>div{flex:1}.line button{flex:none}
-.ed{display:flex;gap:6px;margin:8px 0}.ed input{flex:1}.ed button{flex:none;width:48px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-weight:900}
-.box{background:var(--soft);border-radius:14px;padding:6px 12px 12px;margin:12px 0}.box .hd input{font-weight:900}
-label{display:block;font-weight:800;margin:14px 0 6px}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#17211D;color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px 18px;font-weight:700;width:max-content;max-width:90vw;z-index:9}
-dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding:20px;width:min(440px,94vw)}dialog::backdrop{background:#000a}
-dialog h2{margin:0;font-size:26px}dialog img{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:12px;background:var(--soft);margin-top:14px}
-figure{margin:0;position:relative}.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.pics img{margin:0;height:92px;object-fit:cover;cursor:zoom-in}.pics .full{grid-column:1/-1}.pics .full img{height:auto;max-height:52vh;object-fit:contain;cursor:zoom-out}
-.pics figcaption{font-size:14px;font-weight:700;margin-top:3px;text-align:center}.pics button{position:absolute;top:4px;right:4px;width:44px;min-height:44px;border:2px solid #fff;border-radius:50%;background:#B71C1C;color:#fff;font-weight:900;padding:0}
-.run{border-bottom:1px solid var(--line);padding:12px 0}.run .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.run b{font-size:22px;font-weight:900;color:var(--ok)}.run span{color:var(--mut)}.run .btn{padding:4px 16px}
-.st{border-radius:14px;padding:14px 16px;font-size:20px;font-weight:900;line-height:1.2;background:var(--soft);margin:0 0 14px}.st.g{background:#1F6B47;color:#fff}.st.r{background:#B71C1C;color:#fff}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}.tile{border:2px solid var(--line);border-radius:14px;background:var(--soft);padding:0;overflow:hidden;text-align:center;font-weight:800;position:relative;display:block;margin:0;cursor:pointer}
-.tile .im{height:104px;display:grid;place-items:center;color:var(--mut);overflow:hidden}.tile .im p{font-size:14px;font-weight:500;padding:0 6px}.tile .im img{width:100%;height:104px;object-fit:cover;display:block}.tile .im svg{width:38px;height:38px}
-.tile span{display:block;padding:8px 4px;font-size:16px;line-height:1.15}.tile small{display:block;font-size:14px;color:var(--ok);font-weight:800}.tile.on{border-color:#1F6B47}.tile em{position:absolute;top:6px;right:6px;background:#1F6B47;color:#fff;border-radius:99px;padding:1px 9px;font-style:normal;font-size:15px}
-.sheet{margin:18px -16px 0;width:calc(100% + 32px)}.sheet th{background:var(--green)!important;color:#fff;font-size:14px;position:static;padding:9px 2px}.sheet td{padding:10px 2px;font-size:17px;font-weight:800}.sheet .nt td{padding:0 16px 10px;text-align:left;font-size:15px;font-weight:600;color:var(--mut)}.sheet .up td{border-bottom:0}
-.sheet .y{color:var(--ok)}.sheet .n{color:var(--red)}
-.qs{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:700}.qs div{display:flex;gap:8px;flex:none}
-.qs button,.act{border:2px solid var(--line);border-radius:12px;background:none;font-weight:900;min-width:62px;min-height:50px}.qs .y{background:#1F6B47;border-color:#1F6B47;color:#fff}.qs .n,.act.on{background:#B71C1C;border-color:#B71C1C;color:#fff}
-.act{width:100%;text-align:left;padding:10px 14px;margin-top:8px;font-size:17px;line-height:1.25}.act.go.on{background:#1F6B47;border-color:#1F6B47}
-.sec a{float:right;color:var(--gold);font-size:15px;font-weight:800;padding:2px 0}.all{display:inline-block;margin:18px 0;color:var(--ink);font-weight:800}
-.need{border-color:var(--red)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two .btn{min-height:56px;margin:0;cursor:pointer;text-align:center}.big{width:100%;min-height:60px;font-size:20px;margin-top:14px}
-.pic{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.pic:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
-.was{font-size:20px;font-weight:800;color:var(--ok);margin:10px 0 0}
-</style>
-<header><div class="wrap row top" style="flex-wrap:nowrap"><h1 id="ttl">Cleaning</h1><button id="key"></button></div></header>
-<main class="wrap" id="main"></main>
+<header><div id="door" hidden></div><div><a class="home" id="home" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a><div class="tx"><h1 id="ttl">Cleaning</h1><p id="sub"></p></div><button id="top" hidden></button></div></header>
+<main id="main"><p class="card" role="status">Loading</p></main>
+<button id="over" hidden>Overview</button>
 <div id="toast" role="status" hidden></div>
-
-<dialog id="login"><div id="st1"><h2>Cleaner mode</h2><label for="cd">Passcode</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" maxlength="20">
-<button class="btn big" id="in">Next</button><button class="btn alt big" data-close>Cancel</button></div>
-<div id="st2"><h2>Who are you?</h2><label for="ns">Name</label><select id="ns"></select><div id="nw"><label for="nm">New name</label><input id="nm" maxlength="30" autocomplete="off"></div>
-<button class="btn big" id="nOk">Start</button><button class="btn alt big" data-close>Cancel</button></div></dialog>
-
-<dialog id="cell"><h2 id="cT"></h2><p class="mut" id="cS"></p><div id="cL"></div>
-<div id="cE"><div id="cP"></div><div class="two"><div><input class="pic" type="file" accept="image/*" capture="environment" id="cam"><label class="btn" for="cam">Take photo</label></div><div><input class="pic" type="file" accept="image/*" multiple id="gal"><label class="btn alt" for="gal">Choose photos</label></div></div>
-<label for="cH">Time cleaned</label><input id="cH" type="time"><p class="mut" id="cN" style="margin-top:6px"></p>
-<button class="btn big" id="cOk"></button></div>
-<button class="btn big" id="cAdd">Clean again</button>
-<div class="two" id="cB"><button class="btn alt" id="cOff">Delete</button><button class="btn alt" data-close>Close</button></div></dialog>
-
-<dialog id="prob"><h2>Report a problem</h2><label for="iw">Where</label><select id="iw"></select><label for="it">What is wrong</label><textarea id="it" rows="3" maxlength="300"></textarea>
-<button class="btn big" id="iadd">Send</button><button class="btn alt big" data-close>Cancel</button></dialog>
-
+<div id="login" hidden></div>
+<script src="config.js"></script>
 <script>
 {
-/* ============ SETTINGS ============ */
-const LINK = "https://script.google.com/macros/s/AKfycbzYPG4aOQ-3nSYKCsiSfnwwzbgw6FXfUF_wFolR9NCGr9lHoXsFzNascuPEoV0lB81GTg/exec";                       // the /exec link of the "TK Cleaning" Google script. On its own it only lets people look.
-const MAX = 10;                        // photos in one square
-const IDLE = 30;                       // minutes without a tap before the cleaner is signed out
-const J = (id, t) => ({ id, t });
-const TABLE = [                        // starting rows. Cleaners change them with "Edit rows"
-  { id: "lad", n: "Ladies toilet", jobs: [J("l1", "Toilet 1"), J("l2", "Toilet 2"), J("lm", "Mirror")] },
-  { id: "gen", n: "Gents toilet", jobs: [J("g1", "Toilet 1"), J("g2", "Toilet 2"), J("gm", "Mirror")] },
-  { id: "acc", n: "Accessible toilet", jobs: [J("a1", "Commode"), J("aw", "Wash basin")] },
-  { id: "s2", n: "Upstairs", jobs: [J("u1", "Tables"), J("us", "Floor sweep"), J("um", "Floor mop"), J("u3", "Front door"), J("u4", "Windows")] },
-  { id: "s3", n: "Downstairs", jobs: [J("b1", "Tables"), J("bs", "Floor sweep"), J("bm", "Floor mop")] },
-  { id: "s4", n: "Stairs", jobs: [J("t1", "Main stairs"), J("t2", "Back stairs")] },
-  { id: "s5", n: "Bins", jobs: [J("w2", "Back bin area")] }
-];
+/* The Headquarters script. On its own this address opens nothing: every look needs a private link or a passcode. */
+const LINK = "https://script.google.com/macros/s/AKfycbw0Dpuauyzm92FE4BBmFWhjNh5RdfSKghoXGsY7B9u_N_tivdy_syPtbPhmQJxX1YKZ/exec", HQ = "/kingston-headquarters/";
+const LOO = { lad: "Ladies toilet", gen: "Gents toilet", acc: "Disabled toilet" }, QR = { ladies: "lad", gents: "gen", disabled: "acc", accessible: "acc" };
+const FLOOR = { ground: "Ground floor", basement: "Basement" };
+const ZONE = { G1: ["Window row", "Tables 1 to 4 and the tree"], G2: ["Middle row", "Tables 5 to 9"], G3: ["Bar side row", "Tables 10 and 12 to 17"], G4: ["Between the two doors", "Mat, floor and glass"], G5: ["Disabled toilet", "The toilet and the floor in front of it"], B1: ["Left", "Tables 18 to 25"], B2: ["Middle", "Tables 26 to 30 and A to D"], B3: ["Mural wall", "Tables E to H"], B4: ["Cold storage and CCTV room", "Freezer, both chillers, CCTV room, corridor"], B5: ["Ladies, Gents and corridor", "Cleaned together"], S1: ["Spiral stairs", "And the floor next to them"], S2: ["Back stairs", "And the floor next to them"] };
+const ON = { ground: ["G1", "G2", "G3", "G4", "G5", "S1", "S2"], basement: ["B1", "B2", "B3", "B4", "B5", "S1", "S2"] }, COL = { 1: "#1c56a3", 2: "#8a4f00", 3: "#1a6a38", 4: "#5a37a3", 5: "#0d666d", S: "#5a37a3" }, tint = z => COL[z[0] === "S" ? "S" : z[1]];
+const SLOT = ["11:00", "13:00", "15:00", "17:00", "19:00", "end"], DEEP = ["15:00", "19:00", "end"], sName = s => s === "end" ? "End of day" : s === "extra" ? "Extra clean" : s;
+const TICK = ["Flush working", "Toilet roll there", "Basic cleaning done"], SHOT = { lad: ["Toilet 1", "Toilet 2", "Wash basin", "Basin floor"], gen: ["Toilet 1", "Toilet 2", "Wash basin", "Basin floor"], acc: ["From the front", "From the other side"] }, FREE = ["Photo 1", "Photo 2", "Photo 3", "Photo 4"];
+const MAP = { ground: `<svg class="map" viewBox="40 250 990 1215" role="img" aria-label="Ground floor plan"><polygon data-z="G3" points="374,374 650,374 650,1282 480,1282 480,1441 374,1441" fill="#cdebd2"/><polygon data-z="G2" points="650,374 836,374 836,1262 788,1284 650,1284" fill="#fbe2b0"/><polygon data-z="G1" points="836,374 1006,374 1006,1186 836,1262" fill="#cfe2f8"/><polygon data-z="G4" points="779,1292 1006,1188 1006,1416 779,1416" fill="#e4d8f6"/><polygon data-z="G5" points="150,374 374,374 374,476 150,476" fill="#c4ebec"/><polygon data-z="S2" points="94,374 146,374 146,476 94,476" fill="#e4d8f6"/><polygon data-z="S1" points="196,886 374,886 374,970 196,970" fill="#e4d8f6"/><rect x="474" y="304" width="80" height="70" rx="0" fill="#cdebd2" stroke="none" stroke-width="0" /><rect x="558" y="262" width="225" height="108" rx="0" fill="#e9ecea" stroke="#9aa49f" stroke-width="2" /><text x="670.5" y="322.0" font-size="21" font-weight="700" fill="#4d5753" text-anchor="middle">Sai Smash</text><rect x="783" y="262" width="225" height="108" rx="0" fill="#e9ecea" stroke="#9aa49f" stroke-width="2" /><text x="895.5" y="322.0" font-size="21" font-weight="700" fill="#4d5753" text-anchor="middle">Biryani Addict</text><rect x="120" y="978" width="250" height="222" rx="0" fill="#e9ecea" stroke="#9aa49f" stroke-width="2" /><text x="245.0" y="1095.0" font-size="21" font-weight="700" fill="#4d5753" text-anchor="middle">Rana Pizzeria</text><rect x="120" y="1200" width="250" height="241" rx="0" fill="#e9ecea" stroke="#9aa49f" stroke-width="2" /><text x="245.0" y="1326.5" font-size="21" font-weight="700" fill="#4d5753" text-anchor="middle">Wild Pitta</text><rect x="190" y="590" width="210" height="286" rx="0" fill="#e9ecea" stroke="#9aa49f" stroke-width="2" /><text x="295.0" y="739.0" font-size="21" font-weight="700" fill="#4d5753" text-anchor="middle">The Bar</text><rect x="480" y="1282" width="295" height="159" rx="0" fill="#e9ecea" stroke="#9aa49f" stroke-width="2" /><text x="627" y="1369" font-size="21" font-weight="700" fill="#4d5753" text-anchor="middle">The Sweet Spot</text><polyline points="556,262 556,370" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="1010,262 1010,1183" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="556,300 470,300 470,370 90,370 90,480 370,480 370,586" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="120,1445 775,1445" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="1010,1183 1010,1420 980,1420" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="775,1290 775,1420 860,1420" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="1003,1186 885,1240" fill="none" stroke="#2b312e" stroke-width="6" stroke-linecap="square"/><polyline points="792,1282 775,1290" fill="none" stroke="#2b312e" stroke-width="6" stroke-linecap="square"/><rect x="204" y="480" width="162" height="106" rx="0" fill="#c4ebec" stroke="none" stroke-width="0" /><polyline points="204,480 204,590" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><line x1="222" y1="480" x2="282" y2="480" stroke="#c4ebec" stroke-width="10"/><text x="286" y="532" font-size="20" font-weight="700" fill="#0d666d" text-anchor="middle">Disabled</text><text x="286" y="556" font-size="20" font-weight="700" fill="#0d666d" text-anchor="middle">toilet</text><rect x="374" y="484" width="90" height="102" rx="0" fill="#dfe3e1" stroke="#4a5450" stroke-width="3" stroke-dasharray="9 6"/><rect x="379" y="514" width="80" height="42" rx="11" fill="#4a5450" stroke="#fff" stroke-width="4" /><text x="419" y="545" font-size="27" font-weight="800" fill="#fff" text-anchor="middle">BINS</text><polyline points="650,378 650,1278" fill="none" stroke="#fff" stroke-width="9"/><polyline points="650,378 650,1278" fill="none" stroke="#1b211f" stroke-width="4" stroke-dasharray="14 9"/><polyline points="836,378 836,1256" fill="none" stroke="#fff" stroke-width="9"/><polyline points="836,378 836,1256" fill="none" stroke="#1b211f" stroke-width="4" stroke-dasharray="14 9"/><line x1="881" y1="1242" x2="795" y2="1281" stroke="#fff" stroke-width="10"/><line x1="864" y1="1420" x2="976" y2="1420" stroke="#fff" stroke-width="12"/><text x="822" y="1234" font-size="17" font-weight="600" fill="#4d5753" text-anchor="end">door 1</text><text x="920" y="1447" font-size="17" font-weight="600" fill="#4d5753" text-anchor="middle">door 2, street</text><line x1="106" y1="378" x2="106" y2="472" stroke="#5a37a3" stroke-width="2"/><line x1="119" y1="378" x2="119" y2="472" stroke="#5a37a3" stroke-width="2"/><line x1="132" y1="378" x2="132" y2="472" stroke="#5a37a3" stroke-width="2"/><rect x="691" y="391" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="691" y="470" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="687" y="410" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="743.0" y="446.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">5</text><rect x="691" y="530" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="691" y="609" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="687" y="549" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="743.0" y="585.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">6</text><rect x="691" y="669" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="691" y="748" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="687" y="688" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="743.0" y="724.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">7</text><rect x="691" y="808" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="691" y="887" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="687" y="827" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="743.0" y="863.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">8</text><rect x="691" y="947" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="691" y="1026" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="687" y="966" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="743.0" y="1002.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">9</text><rect x="873" y="391" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="873" y="470" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="869" y="410" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="925.0" y="446.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">4</text><rect x="873" y="669" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="873" y="748" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="869" y="688" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="925.0" y="724.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">3</text><rect x="873" y="808" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="873" y="887" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="869" y="827" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="925.0" y="863.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">2</text><rect x="873" y="947" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="873" y="1026" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="869" y="966" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="925.0" y="1002.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">1</text><rect x="881" y="546" width="88" height="60" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" stroke-dasharray="6 4"/><text x="925" y="583" font-size="21" font-weight="700" fill="#1b211f" text-anchor="middle">Tree</text><rect x="478" y="800" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="478" y="879" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="474" y="819" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="530.0" y="855.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">12</text><rect x="478" y="947" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="478" y="1026" width="104" height="13" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="474" y="966" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="530.0" y="1002.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">10</text><rect x="489" y="386" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="547" y="386" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="489" y="460" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="547" y="460" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="474" y="403" width="112" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="530.0" y="439.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">17</text><rect x="489" y="516" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="547" y="516" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="489" y="590" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="547" y="590" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="472" y="533" width="58" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="501.0" y="569.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">16</text><rect x="530" y="533" width="58" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="559.0" y="569.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">15</text><rect x="489" y="656" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="547" y="656" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="489" y="730" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="547" y="730" width="24" height="14" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="472" y="673" width="58" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="501.0" y="709.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">14</text><rect x="530" y="673" width="58" height="54" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="559.0" y="709.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">13</text><rect data-z="G1" x="882" y="1069" width="87" height="63" rx="14" fill="#1c56a3" stroke="#fff" stroke-width="4"/><text x="925" y="1117" font-size="46" font-weight="800" fill="#fff" text-anchor="middle">G1</text><text x="925" y="1160" font-size="22" font-weight="700" fill="#1c56a3" text-anchor="middle">Window row</text><rect data-z="G2" x="700" y="1099" width="87" height="63" rx="14" fill="#8a4f00" stroke="#fff" stroke-width="4"/><text x="743" y="1147" font-size="46" font-weight="800" fill="#fff" text-anchor="middle">G2</text><text x="743" y="1190" font-size="22" font-weight="700" fill="#8a4f00" text-anchor="middle">Middle row</text><rect data-z="G3" x="477" y="1099" width="87" height="63" rx="14" fill="#1a6a38" stroke="#fff" stroke-width="4"/><text x="520" y="1147" font-size="46" font-weight="800" fill="#fff" text-anchor="middle">G3</text><text x="520" y="1190" font-size="22" font-weight="700" fill="#1a6a38" text-anchor="middle">Bar side row</text><rect data-z="G4" x="886" y="1318" width="79" height="54" rx="12" fill="#5a37a3" stroke="#fff" stroke-width="4"/><text x="925" y="1359" font-size="40" font-weight="800" fill="#fff" text-anchor="middle">G4</text><rect data-z="G5" x="231" y="398" width="79" height="54" rx="12" fill="#0d666d" stroke="#fff" stroke-width="4"/><text x="270" y="439" font-size="40" font-weight="800" fill="#fff" text-anchor="middle">G5</text><circle cx="238" cy="928" r="38" fill="#fff" stroke="#5a37a3" stroke-width="3"/><line x1="238" y1="928" x2="276.0" y2="928.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="270.9" y2="947.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="257.0" y2="960.9" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="238.0" y2="966.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="219.0" y2="960.9" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="205.1" y2="947.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="200.0" y2="928.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="205.1" y2="909.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="219.0" y2="895.1" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="238.0" y2="890.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="257.0" y2="895.1" stroke="#5a37a3" stroke-width="1.5"/><line x1="238" y1="928" x2="270.9" y2="909.0" stroke="#5a37a3" stroke-width="1.5"/><rect data-z="S1" x="288" y="904" width="74" height="49" rx="11" fill="#5a37a3" stroke="#fff" stroke-width="4"/><text x="325" y="941" font-size="36" font-weight="800" fill="#fff" text-anchor="middle">S1</text><line x1="120" y1="470" x2="120" y2="510" stroke="#5a37a3" stroke-width="5"/><rect data-z="S2" x="83" y="508" width="74" height="49" rx="11" fill="#5a37a3" stroke="#fff" stroke-width="4"/><text x="120" y="545" font-size="36" font-weight="800" fill="#fff" text-anchor="middle">S2</text><rect x="39" y="408" width="62" height="32" rx="5" fill="#0b6b3a" stroke="#fff" stroke-width="3" /><text x="70" y="431" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">EXIT</text><polygon class="ol" data-o="G3" points="374,374 650,374 650,1282 480,1282 480,1441 374,1441"/><polygon class="ol" data-o="G2" points="650,374 836,374 836,1262 788,1284 650,1284"/><polygon class="ol" data-o="G1" points="836,374 1006,374 1006,1186 836,1262"/><polygon class="ol" data-o="G4" points="779,1292 1006,1188 1006,1416 779,1416"/><polygon class="ol" data-o="G5" points="150,374 374,374 374,476 150,476"/><polygon class="ol" data-o="S2" points="94,374 146,374 146,476 94,476"/><polygon class="ol" data-o="S1" points="196,886 374,886 374,970 196,970"/></svg>`, basement: `<svg class="map" viewBox="84 155 990 1262" role="img" aria-label="Basement plan"><polygon data-z="B1" points="104,351 530,351 530,562 421,640 421,646 204,646 204,429 104,429" fill="#cfe2f8"/><polygon data-z="B2" points="530,351 804,351 804,169 965,169 965,587 822,587 822,591 560,591 560,562 530,562" fill="#fbe2b0"/><polygon data-z="B3" points="965,169 1058,169 1058,587 965,587" fill="#cdebd2"/><polygon data-z="S1" points="421,640 530,562 556,562 556,821 409,821 409,694 421,694" fill="#e4d8f6"/><polygon data-z="S2" points="104,433 196,433 196,668 104,668" fill="#e4d8f6"/><polygon data-z="B5" points="762,591 956,591 956,831 748,831 748,739 762,739" fill="#c4ebec"/><polygon data-z="B4" points="748,839 962,839 962,1378 748,1378" fill="#e4d8f6"/><rect x="100" y="262" width="175" height="85" rx="0" fill="#e9ecea" stroke="#9aa49f" stroke-width="2" /><text x="187" y="312" font-size="21" font-weight="700" fill="#4d5753" text-anchor="middle">Empty unit</text><rect x="275" y="262" width="175" height="85" rx="0" fill="#e9ecea" stroke="#9aa49f" stroke-width="2" /><text x="362" y="312" font-size="21" font-weight="700" fill="#4d5753" text-anchor="middle">Indo Momo</text><rect x="450" y="262" width="175" height="85" rx="0" fill="#e9ecea" stroke="#9aa49f" stroke-width="2" /><text x="537" y="312" font-size="21" font-weight="700" fill="#4d5753" text-anchor="middle">Little Watan</text><rect x="625" y="262" width="175" height="85" rx="0" fill="#e9ecea" stroke="#9aa49f" stroke-width="2" /><text x="712" y="312" font-size="21" font-weight="700" fill="#4d5753" text-anchor="middle">Braai Diba</text><text x="895" y="645" font-size="20" font-weight="700" fill="#1b211f" text-anchor="middle">Ladies</text><text x="895" y="812" font-size="20" font-weight="700" fill="#1b211f" text-anchor="middle">Gents</text><g transform="translate(785 700) rotate(-90)"><text text-anchor="middle" y="6" font-size="18" font-weight="600" fill="#1b211f">Corridor</text></g><polyline points="100,262 100,672 200,672 200,425" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="100,425 112,425" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="162,425 200,425" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="200,650 417,650 417,690 405,690 405,825 560,825 560,591 758,591 758,735 744,735 744,835 760,835" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="808,835 960,835 960,595" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="744,835 744,1382 766,1382" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="828,1382 966,1382 966,1246 850,1246 850,1284" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="850,1344 850,1382" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="960,835 960,1220 850,1220" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="850,839 850,870" fill="none" stroke="#2b312e" stroke-width="5" stroke-linecap="square"/><polyline points="850,934 850,1002" fill="none" stroke="#2b312e" stroke-width="5" stroke-linecap="square"/><polyline points="850,1066 850,1128" fill="none" stroke="#2b312e" stroke-width="5" stroke-linecap="square"/><polyline points="850,1192 850,1246" fill="none" stroke="#2b312e" stroke-width="5" stroke-linecap="square"/><polyline points="850,967 960,967" fill="none" stroke="#2b312e" stroke-width="5" stroke-linecap="square"/><polyline points="850,1096 960,1096" fill="none" stroke="#2b312e" stroke-width="5" stroke-linecap="square"/><polygon points="970,1224 970,1242 854,1242 854,1224" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round" /><polyline points="826,591 1062,591 1062,165 800,165 800,347" fill="none" stroke="#2b312e" stroke-width="8" stroke-linecap="square"/><polyline points="826,595 826,606" fill="none" stroke="#2b312e" stroke-width="5" stroke-linecap="square"/><polyline points="826,662 826,746" fill="none" stroke="#2b312e" stroke-width="5" stroke-linecap="square"/><polyline points="826,802 826,831" fill="none" stroke="#2b312e" stroke-width="5" stroke-linecap="square"/><polyline points="826,715 960,715" fill="none" stroke="#2b312e" stroke-width="5" stroke-linecap="square"/><polyline points="530,355 530,562 424,638" fill="none" stroke="#fff" stroke-width="9"/><polyline points="530,355 530,562 424,638" fill="none" stroke="#1b211f" stroke-width="4" stroke-dasharray="14 9"/><polyline points="965,173 965,585" fill="none" stroke="#fff" stroke-width="9"/><polyline points="965,173 965,585" fill="none" stroke="#1b211f" stroke-width="4" stroke-dasharray="14 9"/><rect x="188" y="421" width="26" height="42" rx="0" fill="#2b312e" stroke="none" stroke-width="0" /><rect x="600" y="428" width="32" height="40" rx="0" fill="#2b312e" stroke="none" stroke-width="0" /><line x1="140" y1="500" x2="192" y2="500" stroke="#5a37a3" stroke-width="2"/><line x1="140" y1="516" x2="192" y2="516" stroke="#5a37a3" stroke-width="2"/><line x1="140" y1="532" x2="192" y2="532" stroke="#5a37a3" stroke-width="2"/><line x1="140" y1="548" x2="192" y2="548" stroke="#5a37a3" stroke-width="2"/><line x1="140" y1="564" x2="192" y2="564" stroke="#5a37a3" stroke-width="2"/><line x1="140" y1="580" x2="192" y2="580" stroke="#5a37a3" stroke-width="2"/><line x1="140" y1="596" x2="192" y2="596" stroke="#5a37a3" stroke-width="2"/><rect x="241" y="481" width="10" height="78" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="305" y="481" width="10" height="78" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="256" y="478" width="44" height="42" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="278.0" y="508.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">21</text><rect x="256" y="520" width="44" height="42" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="278.0" y="550.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">20</text><rect x="241" y="577" width="10" height="54" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="305" y="577" width="10" height="54" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="256" y="574" width="44" height="60" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="278.0" y="613.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">19</text><rect x="330" y="577" width="10" height="54" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="394" y="577" width="10" height="54" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="345" y="574" width="44" height="60" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="367.0" y="613.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">18</text><rect x="346" y="382" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="407" y="382" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="360" y="370" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="382.0" y="401.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">25</text><rect x="426" y="382" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="487" y="382" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="440" y="370" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="462.0" y="401.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">24</text><rect x="354" y="487" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="415" y="487" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="368" y="475" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="390.0" y="506.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">22</text><rect x="450" y="487" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="511" y="487" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="464" y="475" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="486.0" y="506.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">23</text><rect x="584" y="545" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="645" y="545" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="598" y="533" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="620.0" y="564.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">26</text><rect x="676" y="545" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="737" y="545" width="11" height="20" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="690" y="533" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="712.0" y="564.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">27</text><rect x="682" y="412" width="20" height="11" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="682" y="473" width="20" height="11" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="670" y="426" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="692.0" y="457.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">A</text><rect x="840" y="264" width="20" height="11" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="840" y="325" width="20" height="11" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="828" y="278" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="850.0" y="309.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">B</text><rect x="916" y="264" width="20" height="11" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="916" y="325" width="20" height="11" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="904" y="278" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="926.0" y="309.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">C</text><rect x="840" y="369" width="20" height="11" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="840" y="430" width="20" height="11" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="828" y="383" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="850.0" y="414.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">29</text><rect x="916" y="369" width="20" height="11" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="916" y="430" width="20" height="11" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="904" y="383" width="44" height="44" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="926.0" y="414.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">30</text><rect x="841" y="220" width="94" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="838" y="184" width="100" height="32" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="888.0" y="209.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">D</text><rect x="979" y="186" width="66" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="979" y="236" width="66" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="976" y="200" width="72" height="32" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="1012.0" y="225.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">E</text><rect x="979" y="288" width="66" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="979" y="338" width="66" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="976" y="302" width="72" height="32" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="1012.0" y="327.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">F</text><rect x="979" y="390" width="66" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="979" y="440" width="66" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="976" y="404" width="72" height="32" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="1012.0" y="429.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">G</text><rect x="979" y="523" width="66" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="979" y="573" width="66" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="976" y="537" width="72" height="32" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="1012.0" y="562.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">H</text><rect x="841" y="523" width="112" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="841" y="573" width="112" height="10" rx="4" fill="#8f9994" stroke="none" stroke-width="0" /><rect x="838" y="537" width="118" height="32" rx="5" fill="#fff" stroke="#1b211f" stroke-width="2" /><text x="897.0" y="562.0" font-size="25" font-weight="700" fill="#1b211f" text-anchor="middle">28</text><rect data-z="B1" x="111" y="361" width="79" height="54" rx="12" fill="#1c56a3" stroke="#fff" stroke-width="4"/><text x="150" y="402" font-size="40" font-weight="800" fill="#fff" text-anchor="middle">B1</text><text x="200" y="388" font-size="22" font-weight="700" fill="#1c56a3" text-anchor="start">Left</text><rect data-z="B2" x="543" y="365" width="79" height="54" rx="12" fill="#8a4f00" stroke="#fff" stroke-width="4"/><text x="582" y="406" font-size="40" font-weight="800" fill="#fff" text-anchor="middle">B2</text><text x="630" y="392" font-size="22" font-weight="700" fill="#8a4f00" text-anchor="start">Middle</text><rect data-z="B3" x="981" y="459" width="63" height="38" rx="8" fill="#1a6a38" stroke="#fff" stroke-width="4"/><text x="1012" y="488" font-size="28" font-weight="800" fill="#fff" text-anchor="middle">B3</text><text x="1012" y="517" font-size="18" font-weight="700" fill="#1a6a38" text-anchor="middle">Right</text><circle cx="482" cy="760" r="52" fill="#fff" stroke="#5a37a3" stroke-width="3"/><line x1="482" y1="760" x2="534.0" y2="760.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="527.0" y2="786.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="508.0" y2="805.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="482.0" y2="812.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="456.0" y2="805.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="437.0" y2="786.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="430.0" y2="760.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="437.0" y2="734.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="456.0" y2="715.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="482.0" y2="708.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="508.0" y2="715.0" stroke="#5a37a3" stroke-width="1.5"/><line x1="482" y1="760" x2="527.0" y2="734.0" stroke="#5a37a3" stroke-width="1.5"/><rect data-z="S1" x="457" y="632" width="71" height="46" rx="10" fill="#5a37a3" stroke="#fff" stroke-width="4"/><text x="492" y="667" font-size="34" font-weight="800" fill="#fff" text-anchor="middle">S1</text><rect data-z="S2" x="116" y="618" width="68" height="44" rx="10" fill="#5a37a3" stroke="#fff" stroke-width="4"/><text x="150" y="652" font-size="32" font-weight="800" fill="#fff" text-anchor="middle">S2</text><rect x="117" y="450" width="62" height="32" rx="5" fill="#0b6b3a" stroke="#fff" stroke-width="3" /><text x="148" y="473" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">EXIT</text><rect x="766" y="1380" width="62" height="32" rx="5" fill="#0b6b3a" stroke="#fff" stroke-width="3" /><text x="797" y="1403" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">EXIT</text><rect data-z="B5" x="858" y="692" width="71" height="46" rx="10" fill="#0d666d" stroke="#fff" stroke-width="4"/><text x="893" y="727" font-size="34" font-weight="800" fill="#fff" text-anchor="middle">B5</text><rect data-z="B4" x="762" y="1067" width="71" height="46" rx="10" fill="#5a37a3" stroke="#fff" stroke-width="4"/><text x="797" y="1102" font-size="34" font-weight="800" fill="#fff" text-anchor="middle">B4</text><text x="906" y="908" font-size="20" font-weight="700" fill="#1b211f" text-anchor="middle">Freezer</text><text x="906" y="1038" font-size="20" font-weight="700" fill="#1b211f" text-anchor="middle">Chiller 1</text><text x="906" y="1164" font-size="20" font-weight="700" fill="#1b211f" text-anchor="middle">Chiller 2</text><text x="906" y="1308" font-size="18" font-weight="700" fill="#1b211f" text-anchor="middle">Staff and</text><text x="906" y="1332" font-size="18" font-weight="700" fill="#1b211f" text-anchor="middle">CCTV room</text><polygon class="ol" data-o="B1" points="104,351 530,351 530,562 421,640 421,646 204,646 204,429 104,429"/><polygon class="ol" data-o="B2" points="530,351 804,351 804,169 965,169 965,587 822,587 822,591 560,591 560,562 530,562"/><polygon class="ol" data-o="B3" points="965,169 1058,169 1058,587 965,587"/><polygon class="ol" data-o="S1" points="421,640 530,562 556,562 556,821 409,821 409,694 421,694"/><polygon class="ol" data-o="S2" points="104,433 196,433 196,668 104,668"/><polygon class="ol" data-o="B5" points="762,591 956,591 956,831 748,831 748,739 762,739"/><polygon class="ol" data-o="B4" points="748,839 962,839 962,1378 748,1378"/></svg>` };
 
-/* ============ DATES ============ */
-const iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
-const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-const plus = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
-const today = () => iso(new Date(Date.now() - 4 * 36e5));                             // a new cleaning day starts at 04:00
-const monday = s => plus(s, -((parse(s).getDay() + 6) % 7));
-const fmt = (s, o) => parse(s).toLocaleDateString("en-GB", o);
-const nice = s => fmt(s, { weekday: "long", day: "numeric", month: "long" });
-const hm = () => new Date().toTimeString().slice(0, 5);
-
-/* ============ SAVED DATA ============
-   One list of items: rows, c|date|job (a tick), i|id (a problem), r|date (that day's report). The newest change wins when devices sync. */
-const KEY = "tk-cleaning-v2", $ = i => document.getElementById(i);
+/* ---------- helpers ---------- */
+const $ = i => document.getElementById(i), main = $("main"), IN = window.parent !== window;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-let S, day = today(), at = day, edit = false, open = null, busy = false, full = true, tt, timer;
-const get = k => S.items[k]?.v, keys = p => Object.keys(S.items).filter(k => k.startsWith(p) && S.items[k].v).sort();
-const put = (k, v) => { S.items[k] = { v, ts: Math.max(Date.now(), (S.items[k]?.ts || 0) + 1) }; S.dirty[k] = 1; };
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); full = true; } catch { full = false; } };
-const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-const toast = m => { $("toast").textContent = m; $("toast").hidden = false; const d = document.querySelector("dialog[open]"); (d || document.body).append($("toast")); clearTimeout(tt); tt = setTimeout(() => $("toast").hidden = true, 3200); };
-const pics = c => !c?.ph ? [] : Array.isArray(c.ph) ? c.ph : [{ id: c.ph, t: "" }];      // photos of a square: id + time taken
-/* A square can hold several cleans of the same day. "at" lists the times ("09:15, 13:02") and each photo says which clean it belongs to (r) */
-const night = t => t < "04:00" ? "3" + t : t;                                         // 01:30 counts as late, not early
-const runs = c => { if (!c) return []; const p = pics(c), l = c.runs || c.at.split(", ").map((at, i) => ({ id: "r" + i, at, by: c.by || "" })); return l.map((x, i) => ({ ...x, pics: p.filter(q => (q.r || 0) === i) })); };
-function pack(list, old, del = []) {
-  if (!list.length) return null; list = [...list].sort((a, b) => night(a.at) < night(b.at) ? -1 : 1);
-  const ph = list.flatMap((x, r) => x.pics.map(({ id, t }) => ({ id, t, r }))), had = { ...old?.urls }, urls = {}; if (old?.url && old.ph && !Array.isArray(old.ph)) had[old.ph] = old.url;
-  ph.forEach(p => { if (had[p.id]) urls[p.id] = had[p.id]; });
-  return { at: list.map(x => x.at).join(", "), by: [...new Set(list.map(x => x.by).filter(Boolean))].join(", "), runs: list.map(({ id, at, by }) => ({ id, at, by })), ...(ph.length ? { ph, urls, url: Object.values(urls)[0] || "" } : {}), ...(del.length ? { del } : {}) };
-}
-function merge(a, b) {                                                                // two cleaners used the same square: keep both. a is the newer one
-  const del = [...new Set([...(a.del || []), ...(b.del || [])])], m = {}; [...runs(b), ...runs(a)].forEach(x => m[x.id] = x);
-  return pack(Object.values(m).filter(x => !del.includes(x.id)), { urls: { ...pack(runs(b), b)?.urls, ...pack(runs(a), a)?.urls } }, del);
-}
-/* toilet checks: one item per toilet per day. ph lists the checks: id, t time, n initials, q answers (flushed, flush works, clean), s what happened, a areas photographed */
-const QR = { ladies: "lad", gents: "gen", accessible: "acc", disabled: "acc" };
-const here = () => QR[location.hash.slice(1).toLowerCase()] || "";                    // opened from a toilet's QR code?
-const qk = (d, sec) => "c|" + d + "|q-" + sec, isQ = k => k.includes("|q-"), checks = (d, sec) => get(qk(d, sec))?.ph || [];
-const packQ = (l, who) => { l = [...l].sort((a, b) => night(a.t) < night(b.t) ? -1 : 1); return { at: l.at(-1).t, ph: l, who }; };
-const mergeQ = (a, b) => packQ(Object.values(Object.fromEntries([...b.ph, ...a.ph].map(x => [x.id, x]))), { ...b.who, ...a.who });
-const ini = n => { const w = n.trim().split(/\s+/); return (w.length > 1 ? w.map(x => x[0]).join("").slice(0, 3) : w[0].slice(0, 2)).toUpperCase(); };
-const names = () => get("i|names")?.names || [];
-const cleaner = () => S.until > Date.now();                                           // signed in right now?
-const stay = () => { if (cleaner()) { S.until = Date.now() + IDLE * 6e4; } };
+const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del = k => { try { localStorage.removeItem(k); } catch {} };
+const iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-"), date = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const plus = (s, n) => { const d = date(s); d.setDate(d.getDate() + n); return iso(d); }, today = () => iso(new Date(Date.now() - 4 * 36e5));      // a cleaning day runs from 04:00 to 04:00
+const fmt = (s, o) => date(s).toLocaleDateString("en-GB", o), nice = s => fmt(s, { weekday: "short", day: "numeric", month: "long" }), monday = s => plus(s, -((date(s).getDay() + 6) % 7));
+const hm = () => new Date().toTimeString().slice(0, 5), late = t => t < "04:00" ? "3" + t : t, HM = /^([01]\d|2[0-3]):[0-5]\d$/;
+const uid = () => (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).replace(/[^a-z0-9]/g, "").slice(0, 18).padEnd(12, "0");
+let tt; const toast = m => { $("toast").textContent = m; $("toast").hidden = false; clearTimeout(tt); tt = setTimeout(() => { $("toast").hidden = true; }, 3400); };
 
-/* photos wait in the browser's own database until they reach Drive */
-const mem = {}, db = new Promise(r => { try { const q = indexedDB.open("tk-cleaning", 1); q.onupgradeneeded = () => q.result.createObjectStore("p"); q.onsuccess = () => r(q.result); q.onerror = () => r(null); } catch { r(null); } });
-const photoOp = async (mode, fn) => { const d = await db; if (!d) return; return new Promise(r => { const t = d.transaction("p", mode), q = fn(t.objectStore("p")); t.oncomplete = () => r(q?.result); t.onerror = t.onabort = () => r(); }); };
-const putPhoto = (id, data) => { mem[id] = data; return photoOp("readwrite", o => o.put(data, id)); };
-const getPhoto = async id => mem[id] || await photoOp("readonly", o => o.get(id));
-const shrink = file => new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(file); im.onerror = no; im.onload = () => { const k = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", .7)); }; im.src = u; });
-
-/* ============ GOOGLE DRIVE ============ */
-const post = async b => { const r = await fetch(LINK, { method: "POST", body: JSON.stringify(b) }), j = await r.json(); if (!j.ok) throw new Error(j.error); return j; };
-async function sync() {
-  if (!LINK || busy) return; busy = true;
-  try {
-    if (!S.code) { const r = await post({ action: "view", since: S.since }); if (!S.code) take(r); }  // vendors: only look
-    else for (let n = 0, again = true; again && n < 4; n++) {
-      if (Object.keys(S.dirty).some(k => k.startsWith("c|"))) take(await post({ action: "sync", code: S.code, since: S.since, items: [] }));   // see what others added first
-      for (const k of keys("c|")) {                                                   // then photos
-        if (!S.dirty[k] || isQ(k)) continue; const [, d, id] = k.split("|"), j = jobsOn(d).find(j => j.id === id);
-        for (const p of pics(get(k))) {
-          const c = get(k); if (!c || c.urls?.[p.id] || (!Array.isArray(c.ph) && c.url)) continue; const x = runs(c).find(x => x.pics.some(q => q.id === p.id)); const data = await getPhoto(p.id); if (!data) continue;
-          const r = await post({ action: "photo", code: S.code, id: p.id, data: data.split(",")[1], job: j ? j.s + " " + j.t : "", by: x?.by || "" }), now = get(k);
-          if (pics(now).some(q => q.id === p.id)) { put(k, { ...now, url: now.url || r.url, urls: { ...now.urls, [p.id]: r.url } }); save(); }
-        }
-      }
-      makeReports();
-      const sent = Object.keys(S.dirty).map(k => ({ k, ...S.items[k] })), r = await post({ action: "sync", code: S.code, since: S.since, items: sent });
-      sent.forEach(x => { if (S.items[x.k].ts === x.ts) delete S.dirty[x.k]; });
-      take(r); upgrade(); dropOld(); addBasin(); makeReports(); again = Object.keys(S.dirty).length > 0;
-    }
-    S.bad = "";
-    if (!entering && !cleaner() && S.code && !Object.keys(S.dirty).length) { S.code = ""; S.since = 0; }   // signed out and everything is sent
-  } catch (e) { S.bad = /^(code|wait)$/.test(e.message) ? "Sign in again to save to Drive" : "Not saved to Drive yet. It will try again"; if (e.message === "code") S.until = 0; }
-  busy = false; save(); if (!edit && !tf) draw();
+/* ---------- who is looking: a private Headquarters link, or a passcode from a QR code ---------- */
+const AS = new URLSearchParams(location.search).get("as") || (IN ? "staff" : "");
+let K = null, V = {}, F = null, D = { names: [], last: {}, start: "", set: null }, E = {}, got = [], bad = "";
+function key() {
+  const h = get("hq.keys") || {}, m = get("tkc.key"), hq = r => h.u && h[r] ? { u: h.u, c: h[r], r } : null;
+  return hq(AS) || (m && m.c ? { ...m, u: LINK } : null) || hq("staff") || hq("owner") || hq("vendor");
 }
+const edits = () => !!K && (K.r === "staff" || K.r === "owner"), writes = () => edits() || (!!K && K.r === "cleaner");
+async function api(a, more, k) {
+  k = k || K; const stop = new AbortController(), t = setTimeout(() => stop.abort(), 60000); let j;
+  try { j = await (await fetch(k ? k.u : LINK, { method: "POST", body: JSON.stringify({ ...more, a, c: k ? k.c : "" }), signal: stop.signal })).json(); } catch { throw Error("offline"); } finally { clearTimeout(t); }
+  if (!j.ok) throw Error(j.error || "Something went wrong"); return j;
+}
+const plain = e => e.message === "offline" ? "No signal. Try again in a moment" : e.message;
+
+/* ---------- the record ---------- */
+const SAVE = "tkc.data";
 function take(r) {
-  r.items.forEach(x => { const o = S.items[x.k];
-    if (o?.v && x.v && S.dirty[x.k] && x.k.startsWith("c|") && x.ts !== o.ts) { const m = isQ(x.k) ? mergeQ : merge, v = o.ts > x.ts ? m(o.v, x.v) : m(x.v, o.v); o.ts = Math.max(o.ts, x.ts); put(x.k, v); S.touch[x.k.split("|")[1]] = 1; }
-    else if (!o || x.ts > o.ts || (x.ts === o.ts && !S.dirty[x.k])) { if (x.k[0] === "c" && x.ts !== o?.ts) S.touch[x.k.split("|")[1]] = 1; S.items[x.k] = { v: x.v, ts: x.ts }; delete S.dirty[x.k]; } });
-  S.since = r.rev;
+  Object.keys(E).forEach(i => { if (E[i].d >= r.from && E[i].d <= r.to) delete E[i]; }); r.list.forEach(x => { E[x.i] = x; });
+  D.last = r.last; D.start = r.start; if (r.names) D.names = r.names; if (r.set) D.set = r.set; got = got.filter(g => g[0] !== r.from || g[1] !== r.to).concat([[r.from, r.to]]);
+  if (r.to >= today()) put(SAVE, { c: K.c.slice(0, 6), from: r.from, to: r.to, list: r.list, last: r.last, start: r.start, names: r.names || [] });
 }
-function upgrade() {                                                                  // moves the first version's rows to the new list, once. Old ticks stay visible
-  const old = get("rows"), t = old.find(s => s.id === "s1"); if (edit || !t || t.del || !t.jobs.some(j => j.id === "ladies")) return;
-  const fresh = (sec, ids) => TABLE.find(s => s.id === sec).jobs.filter(j => !ids || ids.includes(j.id)).map(j => ({ ...j, from: day })), out = [];
-  const swap = { u2: ["s2", ["us", "um"]], b2: ["s3", ["bs", "bm"]] };
-  for (const s of old) {
-    if (s.id === "s1") { out.push(...["lad", "gen", "acc"].map(k => ({ id: k, n: TABLE.find(x => x.id === k).n, from: day, jobs: fresh(k) })), { ...s, del: day }); continue; }
-    out.push({ ...s, jobs: s.jobs.flatMap(j => swap[j.id] ? [...fresh(...swap[j.id]), { ...j, del: j.del || day }] : /^(u5|b3|w1)$/.test(j.id) ? [{ ...j, del: j.del || day }] : [j]) });
-  }
-  put("rows", out);
+let busy = 0;
+async function load(from, to) {
+  const k = K; if (!k) return; const now = today(), f = from || plus(now, -9), t = to || now; busy++;
+  try { const r = await api("clean", { from: f, to: t }); if (k !== K) return; take(r); bad = ""; }
+  catch (e) { if (k !== K) return; if (e.message === "code") return out("code"); bad = plain(e); }
+  finally { busy--; } quiet();
 }
-function dropOld() {                                                                  // 27 Dec 2026: takes out the old "Toilets" section and its test tick
-  const l = get("rows"), k = "c|2026-12-27|ladies"; if (edit || !l.some(s => s.id === "s1" && s.del)) return;
-  put("rows", l.filter(s => s.id !== "s1")); if (get(k)) { put(k, null); S.touch["2026-12-27"] = 1; }
+/* a page with something half filled in is never drawn again by itself */
+function quiet() { if (document.querySelector(".mask,.big") || main.contains(document.activeElement) && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return; if (V.p === "set" || V.p === "gate") return; const y = scrollY; draw(); scrollTo(0, y); }
+const all = () => Object.values(E).concat(Q.map(q => ({ ...q.body, i: q.body.id, h: q.body.by === "hand" ? 1 : 0, f: q.pics.map(p => p.l), wait: q.err || "Waiting to send" }))), by = (a, b) => a.d + late(a.t) < b.d + late(b.t) ? 1 : -1;
+const on = (d, w, p, s) => all().filter(x => x.d === d && (!w || x.w === w) && (!p || x.p === p) && (!s || x.s === s)).sort(by);
+/* 18 toilet checks and 2 mops a day. Today: only what should be done by now */
+function score(d) {
+  const l = all().filter(x => x.d === d), now = today(), live = d === now, h = late(hm()); let a = 0, b = 0, pic = 0, pics = 0;
+  Object.keys(LOO).forEach(p => SLOT.forEach(s => { const m = l.filter(x => x.w === "toilet" && x.p === p && x.s === s), due = !live || lateBy(s, h); if (due || m.length) b++; if (m.length) a++; if (DEEP.includes(s)) { if (due || m.length) pics++; if (m.some(x => x.f.length || x.hid)) pic++; } }));
+  const mops = Object.keys(FLOOR).filter(f => l.some(x => x.w === "mop" && x.p === f)).length; return { a: a + mops, b: b + (live ? mops : 2), loo: a, loos: b, pic, pics, mops, mopd: live ? mops : 2, z: [...new Set(l.filter(x => x.w === "deep").map(x => x.p))] };
 }
-function addBasin() {                                                                 // the accessible toilet gets two rows: commode and wash basin
-  const l = get("rows"), a = l.find(s => s.id === "acc" && !s.del); if (edit || !a || a.jobs.some(j => j.id === "aw")) return;
-  put("rows", l.map(s => s !== a ? s : { ...s, jobs: [...s.jobs.map(j => j.id === "a1" && j.t === "Toilet" ? { ...j, t: "Commode" } : j), { ...J("aw", "Wash basin"), from: day }] }));
-}
-const soon = () => { clearTimeout(timer); timer = setTimeout(sync, 1200); };
+const begun = d => !!D.start && d >= D.start && d <= today();
 
-/* ============ DAILY REPORT (goes to Drive by itself) ============ */
-const ck = (d, j) => "c|" + d + "|" + j;
-const live = (s, j, d) => (!j.from || j.from <= d) && (!j.del || j.del > d) && (!s.del || s.del > d);   // was this row in the table on that date?
-const jobsOn = d => get("rows").flatMap(s => s.jobs.filter(j => live(s, j, d) || get(ck(d, j.id))).map(j => ({ ...j, s: s.n })));
-const probs = () => keys("i|").filter(k => k !== "i|names").map(k => ({ id: k.slice(2), ...get(k) }));
-function report(d) {
-  const all = jobsOn(d), done = all.filter(j => get(ck(d, j.id))), by = [...new Set(done.flatMap(j => runs(get(ck(d, j.id))).map(x => x.by)).filter(Boolean))].sort(), out = ["CLEANING REPORT, TERMINAL KINGSTON", fmt(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" }), "Cleaned by: " + (by.join(", ") || "no names added"), "", `DONE: ${done.length} of ${all.length}`];
-  let sec = ""; all.forEach(j => { if (j.s !== sec) out.push("", (sec = j.s).toUpperCase()); const l = runs(get(ck(d, j.id))); out.push(`- ${j.t}: ${l.length ? "clean " + l.map(x => x.at + (x.by ? " " + x.by : "") + (x.pics.length ? ` (${x.pics.length} photo${x.pics.length > 1 ? "s" : ""})` : "")).join(", ") : "NOT DONE"}`); });
-  const yn = (x, t) => t + (x ? " yes" : " NO");
-  for (const sec of ["lad", "gen", "acc"]) { const l = checks(d, sec), w = get(qk(d, sec))?.who || {}; if (l.length) out.push("", (secOf(sec).n + " checks").toUpperCase(), ...l.map(x => `- ${x.t} ${w[x.id] || x.n}: ${x.q ? [yn(x.q[0], "flushed"), yn(x.q[1], "flush working"), yn(x.q[2], "clean")].join(", ") : "photos added"}${NOTE[x.s] ? ". " + NOTE[x.s] : ""}`)); }
-  const p = probs().filter(i => i.d === d || (i.d < d && (!i.fixed || i.fixed.d > d))); if (p.length) out.push("", "PROBLEMS", ...p.map(i => `- ${i.w}: ${i.t}${i.fixed && i.fixed.d <= d ? " (fixed)" : ""}`));
-  return out.join("\n");
-}
-function makeReports() { S.touch[day] = 1; for (const d of Object.keys(S.touch)) { const t = report(d); if (get("r|" + d) !== t && (d !== day || keys("c|" + d).length || get("r|" + d) || probs().some(i => i.d === d))) put("r|" + d, t); } S.touch = {}; }
-
-/* ============ THE CALENDAR ============ */
-const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
-const CAM = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 5l1.500-2h5L16 5h4a2 2 0 012 2v11a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zM12 8a4.500 4.500 0 100 9 4.500 4.500 0 000-9z"/></svg>';
-function draw() {
-  const me = cleaner(), q = here(); if (!me) { edit = false; tf = null; } if (q) edit = false;
-  $("ttl").textContent = q ? secOf(q).n : "Cleaning";
-  $("key").textContent = me ? "Sign out" : "Cleaner mode"; $("key").className = me ? "on" : "";
-  $("main").innerHTML = q ? (tf ? vForm(q) : vSheet(q, me)) : edit ? vEdit() : vTable(me);
-  if (q) loadIn($("main"), tf ? Object.values(tf.p).map(l => l.at(-1)).filter(Boolean) : latest(q).map(x => x.p).filter(Boolean));
-}
-function vTable(me) {
-  const ds = [0, 1, 2, 3, 4, 5, 6].map(n => plus(monday(at), n)), here = ds.includes(day), cls = d => d === day ? "now" : "";
-  const secs = get("rows").filter(s => s.id !== "s1" || !s.del).map(s => ({ ...s, jobs: s.jobs.filter(j => ds.some(d => get(ck(d, j.id))) || (here ? live(s, j, day) : ds.some(d => live(s, j, d)))) })).filter(s => s.jobs.length);
-  const o = me ? probs().filter(i => !i.fixed) : [], note = !full ? "This device is full. Changes are not being saved" : !LINK ? "Not connected to Google Drive yet. Saved on this device only" : S.bad && (me || Object.keys(S.dirty).length) ? S.bad : "";
-  return `<div class="mv"><button data-mv="-7" aria-label="Week before">‹</button><h2>${fmt(ds[0], { day: "numeric", month: "short" })} to ${fmt(ds[6], { day: "numeric", month: "short" })}</h2><button data-mv="7" aria-label="Week after">›</button></div>
-  ${note ? `<p class="mut bad" style="color:var(--red);margin-bottom:10px">${note}</p>` : ""}
-  <div class="tbl"><table><colgroup><col style="width:29%">${ds.map(d => `<col style="width:${d === day ? 13.4 : here ? 9.6 : 10.14}%">`).join("")}</colgroup><thead><tr><th></th>${ds.map(d => `<th scope="col" class="${cls(d)}">${fmt(d, { weekday: "short" })}<b>${+d.slice(8)}</b></th>`).join("")}</tr></thead><tbody>` +
-  secs.map(s => `<tr class="sec"><th colspan="8" scope="rowgroup">${esc(s.n)}${LINKS[s.id] ? `<a href="#${LINKS[s.id]}">Checks</a>` : ""}</th></tr>` + s.jobs.map(j => `<tr><th scope="row" class="nm">${esc(j.t)}</th>${ds.map(d => { const c = get(ck(d, j.id)), l = runs(c), n = l.length; return `<td class="${cls(d)}">${c || live(s, j, d) ? `<button data-cell="${d}|${j.id}" class="${c ? "on" : ""} ${d > day ? "fut" : ""}" aria-label="${esc(s.n + " " + j.t)}, ${nice(d)}, ${n ? (n > 1 ? `cleaned ${n} times, last at ` : "clean at ") + l[n - 1].at + (pics(c).length ? ", has photo" : "") : "not marked clean"}"><i>${n > 1 ? n : pics(c).length ? CAM : TICK}</i>${n && d === day ? `<small>${esc(l[n - 1].at)}</small>` : ""}</button>` : ""}</td>`; }).join("")}</tr>`).join("")).join("") +
-  `</tbody></table></div><div class="keyrow"><span><i class="g">${TICK}</i>Clean</span><span><i class="g">${CAM}</i>With photo</span><span><i class="g">2</i>Cleaned twice</span><span><i></i>Not done</span></div>` +
-  (me ? `<div class="two"><button class="btn" id="pr">Report a problem</button><button class="btn alt" id="er">Edit rows</button></div>${o.map(i => `<div class="line"><div><b>${esc(i.w)}</b><br>${esc(i.t)}</div><button class="btn alt" data-fix="${i.id}">Fixed</button></div>`).join("")}` : "");
-}
-const edRow = (p, x, i) => `<div class="ed"><input aria-label="Name" maxlength="40" id="e-${x.id}" value="${esc(x.t ?? x.n)}" data-ed="${p}" data-i="${i}"><button aria-label="Move up" data-up="${p}" data-i="${i}">↑</button><button aria-label="Delete" data-del="${p}" data-i="${i}">✕</button></div>`;
-const listAt = p => p === "sec" ? get("rows") : get("rows").find(s => s.id === p).jobs;
-const vEdit = () => `<div class="mv"><h2>Edit rows</h2><button class="btn" id="er" style="width:auto;font-size:17px">Done</button></div>` + get("rows").map((s, i) => s.del ? "" : `<div class="box"><div class="hd">${edRow("sec", s, i)}</div>${s.jobs.map((j, n) => j.del ? "" : edRow(s.id, j, n)).join("")}<button class="btn alt" data-add="${s.id}">Add row</button></div>`).join("") + `<button class="btn" data-add="sec">Add section</button>`;
-function tidy() { const r = get("rows"), ok = x => (x.t ?? x.n).trim(); r.forEach(s => { s.jobs = s.jobs.filter(ok); s.n = ok(s) || "New section"; }); S.items.rows.v = r.filter(s => s.jobs.length); put("rows", get("rows")); }
-const commit = () => { save(); draw(); soon(); };
-
-/* ============ TOILET SHEET (opened by the QR codes) ============ */
-let entering = false;                                                                 // between the passcode and the name
-let tf = null;                                                                        // the check being filled in
-const LINKS = { lad: "ladies", gen: "gents", acc: "accessible" };
-const NOTE = { now: "Was dirty, cleaned straight away", closed: "Closed for now, too busy. Will clean later", later: "Dirty toilet reported. Will clean later", photo: "Cleaned" };
-const secOf = id => get("rows").find(s => s.id === id && !s.del) || TABLE.find(s => s.id === id);
-const areas = sec => { const s = secOf(sec); return s.jobs.filter(j => live(s, j, at) || get(ck(at, j.id))); };
-const latest = sec => areas(sec).map(j => { const l = runs(get(ck(at, j.id))), x = l.at(-1); return { j, x, p: x?.pics.at(-1) }; });   // newest clean of each area
-const note2 = () => !full ? "This device is full. Changes are not being saved" : !LINK ? "Not connected to Google Drive yet. Saved on this device only" : S.bad && Object.keys(S.dirty).length ? S.bad : "";
-function vSheet(sec, me) {
-  const l = checks(at, sec), la = latest(sec), c = l.at(-1), cl = la.filter(x => x.x).map(x => x.x.at).sort((a, b) => night(a) < night(b) ? -1 : 1).at(-1), dirty = c && (c.s === "closed" || c.s === "later") && !(cl && night(cl) > night(c.t));
-  const [k, t] = dirty ? ["r", c.s === "closed" ? "Closed for now" : "Needs cleaning"] : c?.q && !c.q[1] ? ["r", "Flush not working"] : c && (!cl || night(c.t) >= night(cl)) ? ["g", (c.s === "photo" || c.s === "now" ? "Cleaned at " : "Checked and clean at ") + c.t] : cl ? ["g", "Cleaned at " + cl] : ["", at === day ? "Not checked yet today" : "No checks that day"];
-  const m = v => v ? '<td class="y" aria-label="Yes">✓</td>' : '<td class="n" aria-label="No">✕</td>', n = note2();
-  return `<div class="mv"><button data-mv="-1" aria-label="Day before">‹</button><h2>${fmt(at, { weekday: "short", day: "numeric", month: "short" })}</h2><button data-mv="1" aria-label="Day after">›</button></div>${n ? `<p class="mut" style="color:var(--red);margin-bottom:10px">${n}</p>` : ""}
-  <p class="st ${k}">${t}</p>${me && at === day ? `<button class="btn big" id="tnew" style="margin:0 0 16px">New check</button>` : ""}
-  <div class="tiles">${la.map(({ j, x, p }) => `<button class="tile ${x ? "on" : ""}" data-cell="${at}|${j.id}"><div class="im" ${p ? `data-p="${esc(p.id)}"` : ""}>${p ? "<p>Loading photo</p>" : x ? TICK : "<p>No photo</p>"}</div><span>${esc(j.t)}${x ? `<small>${esc(x.at)}</small>` : ""}</span></button>`).join("")}</div>
-  <table class="sheet"><thead><tr><th scope="col">Time</th><th scope="col">Initials</th><th scope="col">Flushed</th><th scope="col">Flush works</th><th scope="col">Clean</th></tr></thead><tbody>${[...l].reverse().map(x => `<tr class="${NOTE[x.s] ? "up" : ""}"><td>${esc(x.t)}</td><td>${esc(x.n)}</td>${x.q ? x.q.map(m).join("") : '<td colspan="3" class="y">Photos</td>'}</tr>${NOTE[x.s] ? `<tr class="nt"><td colspan="5">${NOTE[x.s]}</td></tr>` : ""}`).join("") || `<tr><td colspan="5" style="color:var(--mut);font-weight:600">No checks yet</td></tr>`}</tbody></table>
-  <a class="all" href="#week">See all cleaning</a>`;
-}
-const QS = ["Did you flush the toilets?", "Is the flush working?", "Is the toilet clean?"];
-function vForm(sec) {
-  const f = tf, no = f.q[2] === 0, acts = [["now", "I will clean it now and add photos"], ["closed", "Closed for now, we are busy. I will clean later"], ["later", "I reported it dirty. I will clean later"]], show = !no || f.s === "now";
-  return `<p class="mut" style="margin:14px 0 2px">${esc(S.user)}, ${nice(day)}</p>${QS.map((t, i) => `<div class="qs"><span>${t}</span><div>${["Yes", "No"].map((w, n) => `<button data-q="${i}|${1 - n}" aria-pressed="${f.q[i] === 1 - n}" class="${f.q[i] === 1 - n ? (n ? "n" : "y") : ""}">${w}</button>`).join("")}</div></div>`).join("")}
-  ${no ? `<h3>What will you do?</h3>${acts.map(([k, t]) => `<button class="act ${k === "now" ? "go" : ""} ${f.s === k ? "on" : ""}" aria-pressed="${f.s === k}" data-act="${k}">${t}</button>`).join("")}` : ""}
-  ${show ? `<h3>${no ? "Photos after cleaning" : "Photos (if you cleaned)"}</h3><div class="tiles">${areas(sec).map(j => { const l = f.p[j.id] || [], p = l.at(-1); return `<div><input class="pic" type="file" accept="image/*" multiple id="t-${j.id}" data-tile="${j.id}"><label class="tile ${p ? "on" : ""}" for="t-${j.id}"><div class="im" ${p ? `data-p="${p.id}"` : ""}>${CAM}</div>${l.length > 1 ? `<em>${l.length}</em>` : ""}<span>${esc(j.t)}${p?.t ? `<small>${p.t}</small>` : ""}</span></label>${p ? `<button class="btn alt" data-trm="${j.id}" style="width:100%;margin-top:6px;padding:6px">Remove</button>` : ""}</div>`; }).join("")}</div>` : ""}
-  <label for="tH">Time</label><input id="tH" type="time" value="${f.t}"><p class="mut" id="tN" style="margin-top:6px;color:var(--red)">${f.hint}</p>
-  <button class="btn big" id="tsave">Save</button><button class="btn alt big" id="tno">Cancel</button>`;
-}
-const newForm = () => { at = day; tf = { q: [null, null, null], s: "", p: {}, t: hm(), hint: "" }; draw(); scrollTo(0, 0); };
-async function tilePicked(e) {
-  const box = e.target, f = tf, id = box.dataset.tile, files = [...box.files]; if (!files.length || !f) return; let old = "", none = 0, bad = 0;
-  $("tsave").disabled = true; const l = f.p[id] ||= [];
-  for (const x of files.slice(0, MAX - l.length)) {
-    let w = await takenAt(x); if (!w && Math.abs(Date.now() - x.lastModified) < 6e5) w = iso(new Date()) + " " + hm();      // no time inside, but it was made just now
-    const [d, t] = w.split(" "); if (w && (t < "04:00" ? plus(d, -1) : d) !== day) { old = d; continue; } if (!w) none++;
-    try { l.push({ id: day + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: t || "", data: await shrink(x) }); } catch { bad++; }
+/* ---------- saved on this phone first, then sent. Works in the basement without signal ---------- */
+let Q = []; const DB = new Promise(r => { try { const q = indexedDB.open("tkc", 1); q.onupgradeneeded = () => q.result.createObjectStore("q"); q.onsuccess = () => r(q.result); q.onerror = () => r(null); } catch { r(null); } });
+const store = async (mode, fn) => { const d = await DB; if (!d) return null; return new Promise(r => { const t = d.transaction("q", mode), q = fn(t.objectStore("q")); t.oncomplete = () => r(q.result === undefined ? true : q.result); t.onerror = t.onabort = () => r(null); }); };
+const keep = q => store("readwrite", o => o.put(q, q.body.id)), lose = id => store("readwrite", o => o.delete(id));
+const b64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1)); r.onerror = no; r.readAsDataURL(b); });
+let sending = false;
+async function pics(l) { for (const p of l) if (!p.t) p.t = (await api("cpic", { data: await b64(p.b) })).t; return l.map(p => ({ l: p.l, t: p.t })); }
+async function flush() {
+  if (sending || !writes()) return; sending = true; let sent = 0;
+  for (const q of [...Q]) {
+    if (q.err) continue;
+    try {
+      for (let n = 0; ; n++) try { await api("csave", { ...q.body, f: await pics(q.pics) }); break; } catch (e) { if (e.message !== "photo missing" || n) throw e; q.pics.forEach(p => { p.t = ""; }); }
+      const x = q.body; E[x.id] = { i: x.id, d: x.d, t: x.t, w: x.w, p: x.p, s: x.s, n: x.n, k: x.k, f: q.pics.map(p => p.l), h: x.by === "hand" ? 1 : 0 }; q.pics.forEach((p, i) => { seen["n|" + x.id + "|" + i] = Promise.resolve(URL.createObjectURL(p.b)); });
+      Q = Q.filter(o => o !== q); await lose(x.id); sent++;
+    } catch (e) { if (e.message === "code") { sending = false; return out("code"); } if (e.message === "offline" || /^(Too many|Google)/.test(e.message)) break; q.err = e.message; await keep(q); }
   }
-  if (!l.length) delete f.p[id]; if (f !== tf) return;
-  f.hint = old ? `That photo is from ${fmt(old, { weekday: "short", day: "numeric", month: "short" })}. Please take a new one` : bad ? "That photo could not be opened" : none ? "No time saved in the photo. Check the time below" : ""; draw();
-}
-document.addEventListener("change", e => { if (e.target.dataset.tile) tilePicked(e); else if (e.target.id === "ns") newName(); });
-function problem(sec, kind, text) {                                                   // opens a problem in the cleaning app, or closes it when text is empty
-  const open = probs().filter(i => i.id.startsWith(`q-${sec}-${kind}-`) && !i.fixed);
-  if (!text) open.forEach(({ id, ...i }) => put("i|" + id, { ...i, fixed: { d: day, by: S.user } }));
-  else if (!open.length) put(`i|q-${sec}-${kind}-${Date.now().toString(36)}`, { d: day, at: hm(), by: S.user, w: secOf(sec).n, t: text });
-}
-async function saveCheck(b) {
-  const f = tf, sec = here(), done = f.q.every(x => x !== null), some = f.q.some(x => x !== null), show = f.q[2] !== 0 || f.s === "now", ph = show ? Object.entries(f.p) : [];
-  const say = m => { f.hint = m; $("tN").textContent = m; toast(m); };
-  if (some && !done || !some && !ph.length) return say("Answer all 3 questions"); if (f.q[2] === 0 && !f.s) return say("Choose what you will do"); if (f.s === "now" && f.q[2] === 0 && !ph.length) return say("Add a photo after cleaning");
-  if (!f.t) return say("Enter the time"); if (f.t > hm() && f.t >= "04:00" && hm() >= "04:00") return say("That time has not come yet");
-  b.disabled = true; const s = !done ? "photo" : f.q[2] ? (ph.length ? "photo" : "ok") : f.s, uid = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  for (const [id, l] of ph) {                                                         // photos go to the cleaning calendar
-    for (const p of l) await putPhoto(p.id, p.data); const k = ck(day, id), old = get(k), t = l.map(p => p.t).filter(Boolean).sort((a, b) => night(a) < night(b) ? -1 : 1).at(-1) || f.t;
-    put(k, pack([...runs(old), { id: uid(), at: t, by: S.user, pics: l }], old, old?.del));
-  }
-  const k = qk(day, sec), old = get(k), id = uid(); put(k, packQ([...(old?.ph || []), { id, t: f.t, n: ini(S.user || "?"), q: done ? [f.q[0], f.q[1], f.s === "now" && !f.q[2] ? 1 : f.q[2]] : null, s }], { ...old?.who, [id]: S.user }));
-  if (done) problem(sec, "flush", f.q[1] ? "" : "Flush not working");
-  problem(sec, "dirty", s === "closed" ? "Closed for now, needs cleaning" : s === "later" ? "Dirty, needs cleaning" : "");
-  S.touch[day] = 1; tf = null; at = day; commit(); scrollTo(0, 0); toast("Saved. Thank you");
+  sending = false; if (sent) { if (!Q.length) toast("Sent"); await load(); }
 }
 
-/* ============ ONE SQUARE ============ */
-const thumbs = (l, edit, big) => l.map((p, i) => `<figure class="${big ? "full" : ""}"><div data-p="${esc(p.id)}"><p class="mut">Loading photo</p></div>${edit && p.t ? `<figcaption>${esc(p.t)}</figcaption>` : ""}${edit ? `<button data-rm="${i}" aria-label="Remove photo ${i + 1}">✕</button>` : ""}</figure>`).join("");
-function openCell(d, id) {
-  const me = cleaner(), j = jobsOn(d).find(q => q.id === id), l = runs(get(ck(d, id)));
-  if (d > day) return toast("That day has not come yet"); if (!l.length && !me) return toast(d === day ? "Not marked clean yet" : "Not marked clean that day");
-  open = { d, id, pics: [] }; $("cT").textContent = j.s + (j.t === "Toilet" ? "" : ", " + j.t); $("cS").textContent = nice(d);
-  if (l.length) list(); else form(); if (!$("cell").open) $("cell").showModal(); $("cell").scrollTop = 0; $("cell").querySelector("#cB [data-close]").focus({ preventScroll: true });
-}
-const mode = m => { $("cL").hidden = m !== "list"; $("cE").hidden = m === "list"; $("cAdd").hidden = m !== "list" || !cleaner(); $("cOff").hidden = m !== "edit"; };
-function list() {                                                                     // every clean of that day, one under the other
-  const l = runs(get(ck(open.d, open.id))), all = l.flatMap(x => x.pics); open.run = null; open.pics = []; mode("list"); $("cP").innerHTML = "";
-  $("cL").innerHTML = l.map(x => `<div class="run"><div class="hd"><div><b>${esc(x.at)}</b>${cleaner() && x.by ? ` <span>${esc(x.by)}</span>` : ""}</div>${cleaner() ? `<button class="btn alt" data-run="${esc(x.id)}">Edit</button>` : ""}</div>${x.pics.length ? `<div class="pics">${thumbs(x.pics, false, all.length < 3)}</div>` : ""}</div>`).join("");
-  load(all);
-}
-function form(run) {                                                                  // add a clean, or change one
-  const x = runs(get(ck(open.d, open.id))).find(x => x.id === run); Object.assign(open, { run: x?.id || "", pics: x ? x.pics.map(p => ({ ...p })) : [], auto: !x }); mode(x ? "edit" : "new"); $("cL").innerHTML = "";
-  $("cH").value = x?.at || hm(); hint(""); $("cOk").textContent = x ? "Save" : "Mark clean"; $("cOff").textContent = "Delete"; delete $("cOff").dataset.sure; paint(); $("cell").scrollTop = 0;
-}
-const hint = (t, bad) => { $("cN").textContent = t; $("cN").style.color = bad ? "var(--red)" : ""; $("cH").className = bad ? "need" : ""; };
-const paint = () => { $("cP").className = "pics"; $("cP").innerHTML = thumbs(open.pics, true); load(open.pics); };
-const load = l => loadIn($("cell"), l);
-async function loadIn(box, l) {
-  const o = open;
-  for (const p of l) {
-    let x = p.data || await getPhoto(p.id);
-    if (!x && LINK) try { x = "data:image/jpeg;base64," + (await post({ action: "img", id: p.id })).data; putPhoto(p.id, x); } catch {}
-    if (box.id === "cell" && o !== open) return; const b = box.querySelector(`[data-p="${p.id}"]`); if (b) b.innerHTML = x ? `<img alt="Photo of the cleaned area" src="${esc(x)}">` : '<p class="mut">Not here yet. Try again in a minute</p>';
-  }
-}
-$("cell").addEventListener("click", e => { if (e.target.tagName === "IMG") e.target.closest("figure").classList.toggle("full"); });
-/* the date and time the camera wrote inside the photo, as "2026-12-27 09:15", or "" if there is none */
+/* ---------- photos ---------- */
+const seen = {}, wait = []; let going = 0;
+const fetchPic = id => seen[id] = seen[id] || new Promise((ok, no) => { wait.push(async () => { try { ok("data:image/jpeg;base64," + (await api("img", { id })).data); } catch (e) { delete seen[id]; no(e); } }); pump(); });
+function pump() { if (going > 2 || !wait.length) return; going++; wait.shift()().finally(() => { going--; pump(); }); }
+const io = new IntersectionObserver(l => l.forEach(x => { if (!x.isIntersecting) return; io.unobserve(x.target); const b = x.target.firstChild; fetchPic(x.target.dataset.pic).then(u => { b.innerHTML = '<img alt="">'; b.firstChild.src = u; }, () => { b.textContent = "No photo"; }); }), { rootMargin: "250px" });
+const shrink = async f => { const u = URL.createObjectURL(f); try { const im = new Image(); im.src = u; await im.decode(); const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); const b = await new Promise(r => c.toBlob(r, "image/jpeg", .76)); if (!b) throw 0; return b; } finally { URL.revokeObjectURL(u); } };
+/* the date and time the camera wrote inside the photo, as "2026-12-27 09:15", or "" */
 async function takenAt(file) {
   try {
-    const b = new Uint8Array(await file.arrayBuffer()), v = new DataView(b.buffer);
+    const b = new Uint8Array(await file.slice(0, 262144).arrayBuffer()), v = new DataView(b.buffer);
     for (let i = 0; i < b.length - 14; i++) {
-      if (b[i] !== 69 || b[i + 1] !== 120 || b[i + 2] !== 105 || b[i + 3] !== 102 || b[i + 4] || b[i + 5]) continue;   // the letters "Exif"
+      if (b[i] !== 69 || b[i + 1] !== 120 || b[i + 2] !== 105 || b[i + 3] !== 102 || b[i + 4] || b[i + 5]) continue;
       const t = i + 6, le = b[t] === 73; if (!(le && b[t + 1] === 73) && !(b[t] === 77 && b[t + 1] === 77)) continue;
       const tags = at => { const m = {}, n = v.getUint16(at, le); for (let q = 0; q < n; q++) { const e = at + 2 + q * 12; m[v.getUint16(e, le)] = e; } return m; };
-      const main = tags(t + v.getUint32(t + 4, le)); if (!main[0x8769]) return ""; const ex = tags(t + v.getUint32(main[0x8769] + 8, le)), e = ex[0x9003] || ex[0x9004]; if (!e) return "";
+      const a = tags(t + v.getUint32(t + 4, le)); if (!a[0x8769]) return ""; const ex = tags(t + v.getUint32(a[0x8769] + 8, le)), e = ex[0x9003] || ex[0x9004]; if (!e) return "";
       const s = t + v.getUint32(e + 8, le), m = String.fromCharCode(...b.subarray(s, s + 19)).match(/^(\d{4}):(\d\d):(\d\d) ([01]\d|2[0-3]):([0-5]\d)/); return m && +m[1] ? `${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}` : "";
     }
   } catch {} return "";
 }
-async function picked(e) {
-  const box = e.target, files = [...box.files], o = open, live = box.id === "cam"; if (!files.length || !o) return; box.disabled = true; $("cOk").disabled = true;
-  const room = MAX - o.pics.length; if (files.length > room) toast(`Up to ${MAX} photos in one square`);
-  let none = 0, off = "", bad = 0;
-  for (const f of files.slice(0, Math.max(0, room))) {
-    let w = await takenAt(f); if (!w && live) w = iso(new Date()) + " " + hm();                // just taken with the camera: the time is now
-    try { const data = await shrink(f); if (o !== open) break;
-      const [d, t] = w.split(" "), on = w && (t < "04:00" ? plus(d, -1) : d); if (!w) none++; else if (on !== o.d) off = on;
-      o.pics.push({ id: o.d + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: w && on === o.d ? t : "", data }); } catch { bad++; }
+
+/* ---------- pages ---------- */
+const head = (t, s, b) => { $("ttl").textContent = t; $("sub").textContent = s || ""; $("sub").hidden = !s; $("top").hidden = !b; if (b) { $("top").textContent = b[0]; $("top").dataset.go = b[1]; } };
+const back = (t, go) => `<button class="back" data-go="${go}">‹ ${t}</button>`;
+function bar() {                                             // what is still on this phone, or what went wrong
+  const n = Q.filter(q => !q.err).length, no = Q.filter(q => q.err);
+  return (n ? `<p class="note">Saved on this phone${n > 1 ? " (" + n + ")" : ""}. ${sending ? "Sending now." : "It will be sent when there is signal."}</p>` : "") + no.map(q => `<div class="note">Not sent: ${esc(q.err)}. <button class="sm" data-lose="${esc(q.body.id)}" style="margin-top:8px">Remove it</button></div>`).join("") + (bad && !n ? `<p class="note">${esc(bad)}</p>` : "");
+}
+function draw() {
+  const p = PAGE[V.p] ? V.p : "day"; main.innerHTML = PAGE[p](); $("over").hidden = !["day", "week", "month", "deep", "zone", "loo"].includes(p);
+  main.querySelectorAll("[data-pic]").forEach(b => io.observe(b)); main.querySelectorAll(".map").forEach(m => { const z = V.p === "log" ? F && F.w === "deep" && F.p : ""; m.querySelectorAll(".ol").forEach(o => o.classList.toggle("on", o.dataset.o === z)); });
+}
+function go(v) { V = v; draw(); scrollTo(0, 0); }
+const label = x => x.w === "mop" ? "Nightly mop, " + FLOOR[x.p].toLowerCase() : x.w === "deep" ? x.p + " " + ZONE[x.p][0] : sName(x.s);
+function entry(x, full) {
+  const may = !x.wait && (edits() || (K.r === "cleaner" && x.d === today()));
+  return `<div class="en"><div class="eh"><div><b>${esc(x.t)}</b> ${esc(x.n)}<span class="mut">${full ? ", " + esc(label(x)) : x.w === "toilet" ? ", " + esc(sName(x.s)) : ""}</span></div>${may ? `<button class="sm" data-edit="${esc(x.i)}">Change</button>` : ""}</div>` +
+    (x.w === "toilet" ? `<p>${TICK.map((t, i) => x.k[i] ? `<span class="y">✓</span> ${t}` : `<span class="red">✕ ${t}</span>`).join("<br>")}</p>` : "") +
+    (x.wait ? `<p class="n">${esc(x.wait)}</p>` : "") + (x.h ? '<p class="mut">Time typed by hand</p>' : "") + (x.hid ? '<p class="mut">Photos of the CCTV room are private</p>' : "") +
+    (!x.wait && x.f.length ? `<div class="pics">${x.f.map((l, i) => `<button data-pic="n|${esc(x.i)}|${i}" aria-label="Open photo, ${esc(l)}"><span>Loading</span>${esc(l)}</button>`).join("")}</div>` : x.wait && x.f.length ? `<p class="mut">${x.f.length} photo${x.f.length > 1 ? "s" : ""}</p>` : "") +
+    (x.ch ? `<details><summary>What was changed</summary>${x.ch.split("\n").map(l => { const m = l.match(/^(\S+) (\S+) \| (.*?) \| (.*)$/); return m ? `<p class="mut">${esc(fmt(m[1], { day: "numeric", month: "short" }))}, ${esc(m[2])}, ${esc(m[3])}: ${esc(m[4])}</p>` : ""; }).join("")}</details>` : "") + "</div>";
+}
+const dots = (d, p) => `<span class="dots">${SLOT.map(s => { const m = on(d, "toilet", p, s), x = m[0], past = d < today() ? begun(d) : d === today() && begun(d) && lateBy(s, late(hm())), miss = x && (x.k.some(v => !v) || (DEEP.includes(s) && !m.some(y => y.f.length))); return `<i class="${x ? miss ? "w" : "d" : past ? "m" : ""}"><em>${x ? miss ? "!" : "✓" : past ? "✕" : "·"}</em>${s === "end" ? "End" : s.slice(0, 2)}</i>`; }).join("")}</span>`;
+const moved = (d, n) => plus(d, n), need = (from, to) => { const now = today(), a = D.start && from < D.start ? D.start : from, b = to > now ? now : to; if (a > b || got.some(g => g[0] <= a && g[1] >= b) || load.for === a + b && busy) return; load.for = a + b; load(a, b); };
+const tools = d => K.r === "cleaner" && d === today() ? `<button class="btn" data-go="log">Add cleaning</button>` : edits() ? `<button class="btn alt" data-go="log:${d}">Add cleaning${d === today() ? "" : " for this day"}</button><button class="btn alt" data-go="set">${K.r === "staff" ? "Names and passcodes" : "Cleaners' names"}</button>` : "";
+const signed = () => get("tkc.key") && K && !["staff", "owner", "vendor"].includes(K.r) ? `<button class="back" data-out="1">You are in as ${K.r === "cleaner" ? "a cleaner" : "a vendor"}. Change</button>` : "";
+
+const PAGE = {
+  gate() {
+    const q = V.q && LOO[V.q]; head(q || (V.deep ? "Deep clean" : "Cleaning"), "Cleaning record");
+    return (V.why === "code" ? '<p class="note">The passcode was changed. Please enter the new one. Nothing you saved is lost.</p>' : "") + `<div class="card"><h2 style="font-size:28px;text-align:center;margin:8px 0 18px">Who are you?</h2><div>${[["cleaner", "I'm a cleaner"], ["vendor", "I'm a vendor"]].map(b => `<button class="btn ${V.who === b[0] ? "" : "alt"}" style="min-height:82px;font-size:24px" data-who="${b[0]}" aria-pressed="${V.who === b[0]}">${b[1]}</button>`).join("")}</div></div>` +
+      (V.who ? `<div class="card"><h2>${V.who === "cleaner" ? "Cleaner" : "Vendor"} passcode</h2><input class="in" id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" aria-label="Passcode" style="font-size:24px;text-align:center"><p class="red" id="pwNo" role="status" style="margin:8px 0 10px;min-height:24px"></p><button class="btn" data-enter="1">Open</button><p class="mut">Asked once. This phone remembers it.</p></div>` : "");
+  },
+  day() {
+    const d = V.d || today(), now = d === today(); need(monday(d), plus(monday(d), 6)); head("Cleaning", (now ? "Today, " : "") + nice(d), ["Deep clean ›", "deep"]);
+    const z = on(d, "deep"), old = d < (D.start || d);
+    return back("Back to the week", "week:" + d) + bar() + (old ? '<p class="note">This record started on ' + esc(nice(D.start)) + ".</p>" : "") +
+      `<section class="card"><h2>Toilets</h2>${Object.keys(LOO).map(p => { const l = on(d, "toilet", p), x = l[0]; return `<button class="line" data-go="loo:${d}:${p}"><span><b>${LOO[p]}</b><span class="mut">${x ? "Last " + esc(x.t) + ", " + esc(x.n) : "Nothing yet"}</span>${dots(d, p)}</span><span class="go" aria-hidden="true">›</span></button>`; }).join("")}</section>
+      <section class="card"><h2>Nightly mop</h2>${Object.keys(FLOOR).map(f => { const x = on(d, "mop", f)[0]; return `<button class="line" data-go="mop:${d}:${f}" ${x ? "" : "disabled"}><span><b>${FLOOR[f]}</b>${x ? `<span class="mut">${esc(x.n)}</span>` : ""}</span>${x ? `<span class="y">✓ ${esc(x.t)}</span><span class="go" aria-hidden="true">›</span>` : `<span class="n">${now ? "Not yet" : begun(d) ? "Not done" : ""}</span>`}</button>`; }).join("")}</section>` +
+      (z.length ? `<section class="card"><h2>Deep cleaned${now ? " today" : ""}</h2>${z.map(x => `<button class="line" data-go="zone:${x.p}"><i class="tag" style="background:${tint(x.p)};font-style:normal">${x.p}</i><span style="flex:1"><b>${ZONE[x.p][0]}</b><span class="mut">${esc(x.n)}</span></span><span class="y">✓ ${esc(x.t)}</span></button>`).join("")}</section>` : "") + tools(d) + signed();
+  },
+  loo() { const l = on(V.d, "toilet", V.z); head(LOO[V.z], nice(V.d), ["Deep clean ›", "deep"]); return back("Back", "day:" + V.d) + bar() + `<section class="card">${dots(V.d, V.z)}${l.length ? l.map(x => entry(x)).join("") : '<p style="margin-top:12px">Nothing recorded for this day.</p>'}</section>` + (edits() || (K.r === "cleaner" && V.d === today()) ? `<button class="btn" data-go="log:${V.d}:${V.z}">Add a check</button>` : ""); },
+  mop() { head("Nightly mop", FLOOR[V.z] + ", " + nice(V.d)); return back("Back", "day:" + V.d) + `<section class="card">${on(V.d, "mop", V.z).map(x => entry(x)).join("")}</section>`; },
+  week() {
+    const d = V.d || today(), m = monday(d), l = [0, 1, 2, 3, 4, 5, 6].map(n => plus(m, n)); need(m, l[6]); head("Cleaning", "Week view", ["Deep clean ›", "deep"]);
+    return back("Back to the month", "month:" + d) + bar() + `<div class="mv"><button data-go="week:${plus(m, -7)}" aria-label="Week before">‹</button><h2>${fmt(m, { day: "numeric", month: "short" })} to ${fmt(l[6], { day: "numeric", month: "short" })}</h2><button data-go="week:${plus(m, 7)}" aria-label="Week after" ${l[6] >= today() ? "disabled" : ""}>›</button></div>
+      <section class="card">${l.map(x => { const s = score(x), ok = begun(x); return `<button class="line" data-go="day:${x}" ${ok ? "" : "disabled"} ${ok ? "" : 'style="opacity:.45"'}><span><b>${fmt(x, { weekday: "long" })}${x === today() ? ", today" : ""}</b><span class="mut">${ok ? `Toilets ${s.loo} of ${s.loos}, mop ${s.mops} of 2${s.z.length ? ", deep clean " + s.z.join(" ") : ""}` : fmt(x, { day: "numeric", month: "long" })}</span></span>${ok ? `<span class="${s.a >= s.b ? "y" : "n"}">${s.a >= s.b ? "✓ " : ""}${s.a} of ${s.b}</span><span class="go" aria-hidden="true">›</span>` : ""}</button>`; }).join("")}</section>`;
+  },
+  month() {
+    const d = V.d || today(), a = d.slice(0, 8) + "01", z = iso(new Date(+d.slice(0, 4), +d.slice(5, 7), 0)), pad = (date(a).getDay() + 6) % 7, n = +z.slice(8); need(a, z); head("Cleaning", "Month view", ["Deep clean ›", "deep"]);
+    return bar() + `<div class="mv"><button data-go="month:${plus(a, -1)}" aria-label="Month before">‹</button><h2>${fmt(a, { month: "long", year: "numeric" })}</h2><button data-go="month:${plus(z, 1)}" aria-label="Month after" ${z >= today() ? "disabled" : ""}>›</button></div>
+      <section class="card"><div class="cal">${["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map(x => `<span>${x}</span>`).join("")}${"<i></i>".repeat(pad)}${Array.from({ length: n }, (_, i) => { const x = a.slice(0, 8) + String(i + 1).padStart(2, "0"), ok = begun(x), s = ok ? score(x) : null, q = ok && s.b ? s.a / s.b : ok ? 1 : 0; return `<button data-go="day:${x}" class="${ok ? q >= 1 ? "a" : q >= .5 ? "b" : "c" : ""} ${x === today() ? "t" : ""}" ${ok ? "" : "disabled"} aria-label="${nice(x)}${ok ? `, ${s.a} of ${s.b} done` : ""}">${i + 1}${ok ? `<small>${s.a}/${s.b}</small>` : ""}</button>`; }).join("")}</div>
+      <p class="mut" style="margin-top:12px">The small numbers are jobs done: toilet checks and the nightly mop. Tap a day to see it.</p></section>`;
+  },
+  over() {
+    const n = V.n || 7, l = Array.from({ length: n }, (_, i) => plus(today(), -i)).filter(begun), s = l.map(score), add = k => s.reduce((a, x) => a + x[k], 0), z = [...new Set(s.flatMap(x => x.z))].sort(); need(plus(today(), 1 - n), today()); head("Overview", "How much was cleaned");
+    return back("Back", "day") + bar() + `<div class="seg" style="margin-bottom:12px">${[7, 10].map(x => `<button data-go="over:${x}" aria-pressed="${x === n}">Last ${x} days</button>`).join("")}</div>
+      <section class="card"><h2>Jobs done each day</h2><p class="mut">18 toilet checks and 2 floors mopped make 20 a day.</p>${l.length ? `<div class="bars">${l.map((d, i) => `<button data-go="day:${d}" aria-label="${nice(d)}, ${s[i].a} of ${s[i].b} done">${d === today() ? "Today" : fmt(d, { weekday: "short", day: "numeric" })}<span class="tr"><i style="width:${s[i].b ? Math.round(s[i].a / s[i].b * 100) : 0}%"></i></span><em>${s[i].a} of ${s[i].b}</em></button>`).join("")}</div>` : '<p style="margin-top:10px">Nothing recorded yet.</p>'}${D.start && l.length < n ? `<p class="mut" style="margin-top:8px">The record started on ${nice(D.start)}.</p>` : ""}</section>
+      <div class="sum"><div class="card"><b>${add("loo")} <small>of ${add("loos")}</small></b>toilet checks</div><div class="card"><b>${add("pic")} <small>of ${add("pics")}</small></b>toilets with photos</div><div class="card"><b>${add("mops")} <small>of ${add("mopd")}</small></b>floors mopped</div><div class="card"><b>${z.length} <small>of 12</small></b>sections deep cleaned</div></div>
+      ${z.length ? `<section class="card"><h2>Deep cleaned in these days</h2><div class="chips">${z.map(x => `<button class="tag" style="background:${tint(x)};border:0;min-width:60px;height:46px" data-go="zone:${x}" aria-label="${x}, ${ZONE[x][0]}">${x}</button>`).join("")}</div></section>` : ""}`;
+  },
+  deep() {
+    const f = V.f || "ground"; head("Deep clean", "Tap a section to see it", ["Daily cleaning", "day"]);
+    const last = z => { const w = Q.filter(q => q.body.w === "deep" && q.body.p === z)[0], x = w ? w.body : D.last[z]; return x ? `<span class="mut">${Math.round((date(today()) - date(x.d)) / 864e5) > 7 ? "" : '<span class="y">✓</span> '}${x.d === today() ? "Today" : nice(x.d)}, ${esc(x.t)}, ${esc(x.n)}</span>` : '<span class="n">Not deep cleaned yet</span>'; };
+    return bar() + `<div class="seg" style="margin-bottom:12px">${Object.keys(FLOOR).map(x => `<button data-go="deep:${x}" aria-pressed="${x === f}">${FLOOR[x]}</button>`).join("")}</div>${writes() ? '<button class="btn" data-go="log">Add cleaning</button>' : ""}<section class="card" style="padding:8px">${MAP[f]}</section><section class="card"><h2>Last deep cleaned</h2>${ON[f].map(z => `<button class="line" data-go="zone:${z}"><i class="tag" style="background:${tint(z)};font-style:normal">${z}</i><span style="flex:1"><b>${ZONE[z][0]}</b>${last(z)}</span><span class="go" aria-hidden="true">›</span></button>`).join("")}</section>` + signed();
+  },
+  zone() { const z = V.z, l = all().filter(x => x.w === "deep" && x.p === z).sort(by); need(plus(today(), -61), today()); head(z + " " + ZONE[z][0], ZONE[z][1]); return back("Back to the map", "deep:" + (z[0] === "B" ? "basement" : "ground")) + bar() + `<section class="card"><h2>Deep cleans</h2>${l.length ? l.map(x => `<p class="mut" style="margin-top:10px;font-weight:800">${x.d === today() ? "Today" : nice(x.d)}</p>` + entry(x).replace('class="en"', 'class="en" style="border:0;padding-top:2px"')).join("") : `<p>${D.last[z] ? "Last one: " + nice(D.last[z].d) + ", " + esc(D.last[z].t) + ", " + esc(D.last[z].n) : "Not deep cleaned yet."}</p>`}</section>` + (writes() ? `<button class="btn" data-go="log::${z}">Add a deep clean</button>` : ""); },
+  log() { return F.w === "toilet" ? looForm() : floorForm(); },
+  set() {
+    head(K.r === "staff" ? "Names and passcodes" : "Cleaners' names", ""); return back("Back", "day") +
+      (K.r === "staff" ? [["cleaner", "Cleaner passcode"], ["vendor", "Vendor passcode"]].map(p => `<section class="card"><h2>${p[1]}</h2><p class="${D.set && D.set[p[0]] ? "y" : "n"}" style="margin-bottom:10px">${D.set && D.set[p[0]] ? "✓ Set" : "Not set yet"}</p><input class="in" id="p-${p[0]}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" aria-label="${p[1]}" placeholder="Type ${D.set && D.set[p[0]] ? "a new one" : "it here"}"><p class="red" id="e-${p[0]}" role="status"></p><button class="btn" style="margin-top:10px" data-pass="${p[0]}">Save</button>${D.set && D.set[p[0]] ? '<p class="mut">A new passcode signs every phone out.</p>' : ""}</section>`).join("") : "") +
+      `<section class="card"><h2>Saved names</h2>${D.names.length ? D.names.map(n => `<div class="line"><div><b>${esc(n)}</b></div><button class="sm" data-drop="${esc(n)}">Remove</button></div>`).join("") : "<p>No names yet. A name is saved the first time a cleaner uses it.</p>"}<p class="mut" style="margin-top:10px">Removing a name takes it off the list only. The cleaning already recorded stays.</p></section>`;
   }
-  box.value = ""; box.disabled = false; $("cOk").disabled = false; if (o !== open) return; if (bad) toast(bad + (bad > 1 ? " photos" : " photo") + " could not be opened");
-  const ts = o.pics.map(p => p.t).filter(Boolean).sort((a, b) => night(a) < night(b) ? -1 : 1);
-  if (o.auto && (none || off || ts.length)) $("cH").value = ts.at(-1) || "";                  // the latest photo is when the job was finished
-  const need = !$("cH").value;
-  if (off) hint(`A photo was taken on ${fmt(off, { weekday: "short", day: "numeric", month: "short" })}, not this day.${need ? " Enter the time cleaned" : ""}`, true);
-  else if (need) hint("No time saved in the photo. Enter the time cleaned", true); else if (o.auto && ts.length) hint("Time taken from the photo"); else hint("");
-  paint();
-}
-$("cam").addEventListener("change", picked); $("gal").addEventListener("change", picked);
-$("cH").addEventListener("input", () => { if (open) open.auto = false; if ($("cH").value) $("cH").className = ""; });             // keep a time the cleaner typed
-$("cell").addEventListener("close", () => open = null);
+};
 
-/* ============ SIGN IN ============ */
-async function signIn() {
-  const c = $("cd").value.trim(); if (!c) return $("cd").focus(); const b = $("in"); b.disabled = true; b.textContent = "Checking";
-  try {
-    if (LINK) await post({ action: "login", code: c }); S.code = c; S.since = 0; entering = true; $("cd").value = "";
-    while (busy) await new Promise(r => setTimeout(r, 100)); await sync();                // fetch the full record before any change
-    if ($("login").open) step2();
-  } catch (e) { toast(e.message === "code" ? "Wrong passcode" : e.message === "wait" ? "Too many wrong tries. Wait 15 minutes" : "No connection. Check the WiFi"); $("cd").select(); }
-  b.disabled = false; b.textContent = "Next";
+/* ---------- the forms ---------- */
+/* a check is late one hour after its time */
+const lateBy = (s, h) => s !== "end" && late(s).replace(/^\d\d/, x => +x + 1) <= h;
+const nowSlot = () => { const h = late(hm()); return h < "12:00" ? "11:00" : h < "14:00" ? "13:00" : h < "16:00" ? "15:00" : h < "18:00" ? "17:00" : h < "20:00" ? "19:00" : "end"; };
+const blank = (w, p, d) => ({ w, p, d: d || today(), s: w === "toilet" ? nowSlot() : "", k: [0, 0, 0], f: {}, n: F && F.n || get("tkc.name") || "", add: "", t: "", by: d && d !== today() ? "hand" : "auto", fl: F && F.fl || "", sure: "" });
+const missed = () => F.p && F.s === "11:00" && F.d === today() && begun(plus(F.d, -1)) && !on(plus(F.d, -1), "toilet", F.p, "end").some(x => x.f.length);
+const wants = () => F.w !== "toilet" || DEEP.includes(F.s) || F.s === "extra" || missed();
+const shots = l => `<div class="ph">${l.map((t, i) => { const p = F.f[i]; return `<div>${p ? `<button class="x" data-rm="${i}" aria-label="Remove ${t}">✕</button>` : ""}<input type="file" accept="image/*" id="f${i}" data-shot="${i}"><label for="f${i}" class="${p ? "on" : ""}">${p ? `<img alt="" src="${p.u}"><span>✓ ${t}</span>` : `<b aria-hidden="true">+</b>${t}`}</label></div>`; }).join("")}</div>`;
+function who() {
+  const l = D.names, known = l.includes(F.n), adding = F.add !== "" || !l.length || (F.n && !known && !F.n.trim());
+  return `<section class="card"><h2>Your first name</h2>${l.length ? `<select class="in" id="nm" aria-label="Your first name"><option value="">Choose your name</option>${l.map(n => `<option ${n === F.n && F.add === "" ? "selected" : ""}>${esc(n)}</option>`).join("")}<option value="+" ${adding ? "selected" : ""}>+ Add a new name</option></select>` : ""}${adding ? `<input class="in" id="nn" maxlength="20" placeholder="First name only" aria-label="New first name" autocomplete="off" value="${esc(F.add.trim())}">` : ""}
+    <div class="time">${F.by === "hand" ? `<p><b>Time</b><br><span class="mut">Marked as typed by hand</span></p><input class="in" id="tm" type="time" style="width:140px;flex:none" value="${esc(F.t)}" aria-label="Time cleaned">` : `<p><b>Time: ${F.by === "photo" ? esc(F.t) : "now, " + hm()}</b><br><span class="mut">${F.by === "photo" ? "From the photo" : "Fills in by itself"}</span></p><button class="sm" data-hand="1">Change</button>`}</div></section>`;
 }
-function step2() {
-  const l = [...new Set([...names(), S.user].filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  $("ns").innerHTML = `<option value="">Choose your name</option>${l.map(n => `<option ${n === S.user ? "selected" : ""}>${esc(n)}</option>`).join("")}<option value="+">Add a new name</option>`; if (!l.length) $("ns").value = "+";
-  $("nm").value = ""; $("st1").hidden = true; $("st2").hidden = false; newName();
+const send = t => `${F.sure ? `<p class="note">${esc(F.sure)}</p>` : ""}<button class="btn" id="save">${F.sure ? "Save anyway" : t}</button>`;
+function looForm() {
+  const p = F.p, d = F.d, got = on(d, "toilet", p); head(LOO[p], nice(d) + (d === today() ? ", " + hm() : ""), V.qr ? null : ["Close", "day:" + d]);
+  const done = got.filter(x => x.s === F.s)[0];
+  return bar() + `<div class="slots" role="group" aria-label="Which check">${SLOT.concat("extra").map(s => { const x = got.some(y => y.s === s); return `<button data-slot="${s}" class="${x ? "d" : ""} ${s === "extra" ? "ex" : ""}" aria-pressed="${s === F.s}">${x ? "✓ " : ""}${s === "extra" ? "Extra clean after a customer report" : sName(s)}${s === "extra" ? "" : `<small>${DEEP.includes(s) ? "Check + photos" : "Check"}</small>`}</button>`; }).join("")}</div>
+    ${done ? `<p class="note good">Done at ${esc(done.t)} by ${esc(done.n)}. Saving again adds another one.</p>` : ""}${missed() ? '<p class="note">Last night\'s deep clean was not recorded. Please do it now and add the photos.</p>' : ""}
+    <section class="card"><h2>${F.s === "extra" ? "Extra clean" : F.s === "end" ? "End of day" : F.s + " check"}</h2>${TICK.map((t, i) => `<button class="tick" data-tick="${i}" aria-pressed="${!!F.k[i]}"><i aria-hidden="true">✓</i>${t}</button>`).join("")}</section>
+    ${wants() ? `<section class="card"><h2>${F.s === "extra" ? "Photos, if you like" : "Deep clean photos"}</h2>${shots(SHOT[p])}</section>` : ""}${who()}${send("Save")}<button class="btn warn" data-prob="${p}">Report a problem</button>${V.qr ? '<button class="btn alt" data-go="day">See today\'s cleaning</button>' + signed() : ""}`;
 }
-function newName() { const n = $("ns").value === "+"; $("nw").hidden = !n; if (n) $("nm").focus(); }
-function start2() {
-  const n = $("ns").value === "+" ? $("nm").value.trim() : $("ns").value; if (!n) return toast("Choose your name or add a new one");
-  if (!names().includes(n)) put("i|names", { names: [...names(), n] });
-  S.user = n; S.until = Date.now() + IDLE * 6e4; $("login").close(); save(); if (here()) newForm(); else draw(); soon();
+function floorForm() {
+  head("Deep clean and mop", nice(F.d) + (F.d === today() ? ", " + hm() : ""), V.qr ? ["See it all", "deep"] : ["Close", F.d === today() ? "deep" : "day:" + F.d]); const mop = F.w === "mop", ok = mop || F.p;
+  return bar() + `<section class="card"><h2>1. Where are you?</h2><div class="seg">${Object.keys(FLOOR).map(f => `<button data-floor="${f}" aria-pressed="${F.fl === f}">${FLOOR[f]}</button>`).join("")}</div></section>` +
+    (F.fl ? `<section class="card"><h2>2. What did you clean?</h2><button class="btn ${mop ? "" : "alt"}" data-mop="1" aria-pressed="${mop}">${mop ? "✓ " : ""}Nightly mop, whole floor</button><p style="font-weight:800;margin:14px 0 8px">Or tap the section you deep cleaned</p>${MAP[F.fl]}<div class="chips" style="margin-top:12px">${ON[F.fl].map(z => `<button class="chip" data-zone="${z}" aria-pressed="${F.w === "deep" && F.p === z}">${z}</button>`).join("")}</div>${F.w === "deep" && F.p ? `<p style="display:flex;gap:12px;align-items:center;margin-top:14px;font-weight:800;font-size:19px"><i class="tag" style="background:${tint(F.p)};font-style:normal">${F.p}</i><span>${ZONE[F.p][0]}<br><span class="mut">${ZONE[F.p][1]}</span></span></p>` : ""}</section>` : "") +
+    (F.fl && ok ? `<section class="card"><h2>3. Add your photo</h2>${shots(FREE.slice(0, Math.min(4, Math.max(2, Object.keys(F.f).length + 1))))}</section>${who()}${send("Submit")}` : "") + (V.qr ? signed() : "");
 }
-function signOut() { if (edit) tidy(); edit = false; tf = null; S.until = 0; if (!LINK) S.code = ""; document.querySelectorAll("dialog[open]").forEach(d => d.close()); commit(); }
+const sameForm = () => { const y = scrollY; draw(); scrollTo(0, y); };
+async function picked(e) {
+  const i = e.target.dataset.shot, f = e.target.files[0]; e.target.value = ""; if (!f) return; const form = F, w = await takenAt(f), [d, t] = w.split(" "), day = w && (t < "04:00" ? plus(d, -1) : d);
+  if (w && day !== F.d) return toast(`That photo is from ${nice(day)}. Take a new one`);
+  let b; try { b = await shrink(f); } catch { return toast("That photo did not open. Try another one"); } if (form !== F) return;
+  F.f[i] = { b, u: URL.createObjectURL(b), t: w ? t : "" }; F.sure = "";
+  if (F.by !== "hand" || (F.d !== today() && !F.t)) { const ts = Object.values(F.f).map(p => p.t).filter(Boolean).sort((a, b) => late(a) < late(b) ? 1 : -1)[0], mins = x => { const [h, m] = x.split(":"); return (+h < 4 ? +h + 24 : +h) * 60 + +m; }; if (ts && (F.d !== today() || mins(hm()) - mins(ts) > 10)) { F.by = "photo"; F.t = ts; } }
+  sameForm();
+}
+async function save() {
+  const n = (F.add.trim() || F.n).split(/\s+/)[0], t = F.by === "auto" ? hm() : F.t, loo = F.w === "toilet", l = loo ? SHOT[F.p] : FREE, pics = Object.keys(F.f).sort().filter(i => loo ? wants() : true).map(i => ({ l: l[i], b: F.f[i].b, t: "" }));
+  if (!n) { const e = $("nn") || $("nm"); e.focus(); return toast("Choose your first name"); } if (!HM.test(t)) { if ($("tm")) $("tm").focus(); return toast("Enter the time"); }
+  if (F.d === today() && late(t) > late(hm())) return toast("That time has not come yet"); if (!loo && !pics.length) return toast("Add a photo first");
+  const miss = loo ? TICK.filter((_, i) => !F.k[i]) : [], noPic = loo && F.s !== "extra" && wants() && !pics.length;
+  if (!F.sure && (miss.length || noPic)) { F.sure = [miss.length ? "Not ticked: " + miss.join(", ") + "." : "", noPic ? "No photo added." : ""].filter(Boolean).join(" ") + (miss.includes(TICK[0]) ? " If the flush is broken, tap Report a problem too." : ""); sameForm(); $("save").scrollIntoView({ block: "center" }); return; }
+  const b = $("save"); b.disabled = true; const nm = n[0].toUpperCase() + n.slice(1), q = { body: { id: uid(), d: F.d, t, by: F.by, w: F.w, p: F.p, s: F.s, n: nm, k: loo ? F.k.map(Number) : [0, 0, 0] }, pics };
+  Q.push(q); const kept = await keep(q); put("tkc.name", nm); if (!D.names.includes(nm)) D.names = D.names.concat(nm).sort();
+  toast(kept ? "Saved" : "Sending. Keep this page open"); const was = F; F = blank(F.w, loo ? F.p : "", was.d === today() ? "" : was.d); F.n = nm; F.fl = was.fl; if (!loo) F.w = "";
+  if (V.qr) { if (loo) F.s = was.s; go(V); } else go(loo ? { p: "loo", d: was.d, z: was.p } : was.w === "mop" ? { p: "day", d: was.d } : { p: "zone", z: was.p }); flush();
+}
 
-/* ============ TAPS ============ */
+/* ---------- small cards on top ---------- */
+function card(html) { const m = document.createElement("div"); m.className = "mask"; m.innerHTML = `<div class="card" role="dialog" aria-modal="true">${html}</div>`; document.body.append(m); return m; }
+function change(x) {
+  const k = [...x.k], rm = [], add = [];
+  const m = card(`<h2>${esc(label(x))}</h2><p class="mut">${x.w === "toilet" ? LOO[x.p] + ", " : ""}${nice(x.d)}</p><label class="lab" for="ct">Time</label><input class="in" id="ct" type="time" value="${esc(x.t)}"><label class="lab" for="cn">First name</label><input class="in" id="cn" maxlength="20" value="${esc(x.n)}" list="cl"><datalist id="cl">${D.names.map(n => `<option value="${esc(n)}">`).join("")}</datalist>${x.w === "toilet" ? `<div style="margin-top:12px">${TICK.map((t, i) => `<button class="tick" data-i="${i}" aria-pressed="${!!k[i]}"><i aria-hidden="true">✓</i>${t}</button>`).join("")}</div>` : ""}
+    <span class="lab">Photos</span><div class="chips" id="cp"></div><input class="vh" type="file" accept="image/*" id="cf"><p class="red" id="ce" role="status" style="margin:10px 0"></p><button class="btn" data-k="ok">Save the change</button><button class="btn warn" data-k="off">Delete</button><button class="btn alt" data-k="no">Cancel</button><p class="mut">Every change is written down.</p>`);
+  const say = t => { m.querySelector("#ce").textContent = t; }, paint = () => { m.querySelector("#cp").innerHTML = x.f.map((l, i) => `<button class="chip" data-p="${i}" aria-pressed="${rm.includes(i)}">${rm.includes(i) ? "Taken off: " : "✕ "}${esc(l)}</button>`).join("") + add.map((p, i) => `<button class="chip" data-a="${i}">✕ New photo ${i + 1}</button>`).join("") + '<label class="chip" for="cf" style="display:grid;place-items:center">+ Add a photo</label>'; }; paint();
+  m.querySelector("#cf").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { add.push({ l: x.w === "toilet" ? "Added later" : "Photo", b: await shrink(f), t: "" }); paint(); } catch { say("That photo did not open"); } };
+  m.onclick = async e => {
+    const b = e.target.closest("button"); if (!b) return; const y = b.dataset;
+    if (y.i) { k[y.i] = k[y.i] ? 0 : 1; b.setAttribute("aria-pressed", String(!!k[y.i])); } if (y.p) { const i = +y.p, a = rm.indexOf(i); a < 0 ? rm.push(i) : rm.splice(a, 1); paint(); } if (y.a) { add.splice(+y.a, 1); paint(); }
+    if (y.k === "no") return m.remove(); if (y.k === "off" && !y.sure) { y.sure = "1"; b.textContent = "Tap again to delete"; return; } if (!y.k) return;
+    m.querySelectorAll(".btn").forEach(z => { z.disabled = true; }); say("");
+    try { await api("cedit", y.k === "off" ? { id: x.i, off: 1, me: get("tkc.name") || x.n } : { id: x.i, t: m.querySelector("#ct").value, n: m.querySelector("#cn").value, k, rm, f: await pics(add), me: get("tkc.name") || x.n }); if (y.k === "off") delete E[x.i]; rm.length && Object.keys(seen).forEach(s => { if (s.includes(x.i)) delete seen[s]; }); await load(got.find(g => g[0] <= x.d && g[1] >= x.d)?.[0], got.find(g => g[0] <= x.d && g[1] >= x.d)?.[1]); m.remove(); draw(); toast(y.k === "off" ? "Deleted" : "Changed"); }
+    catch (err) { say(plain(err)); m.querySelectorAll(".btn").forEach(z => { z.disabled = false; }); }
+  };
+}
+/* the same report a customer sends: the same email, and the same red alert on the checklist */
+function problem(p) {
+  const T = window.TK || {}, set = (T.ISSUES && T.ISSUES.both) || ["No toilet paper", "Blocked toilet", "Something broken"], id = { lad: "ladies", gen: "gents", acc: "accessible" }[p], on = new Set();
+  const m = card(`<h2>Report a problem</h2><p class="mut">${LOO[p]}. The manager gets an email straight away.</p><div class="chips" style="margin:14px 0">${set.map(t => `<button class="chip" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div><textarea class="in" maxlength="220" placeholder="What is wrong? For example: flush broken in toilet 2" aria-label="What is wrong"></textarea><p class="red" role="status" style="margin:10px 0"></p><button class="btn" data-k="ok">Send</button><button class="btn alt" data-k="no">Cancel</button>`);
+  m.onclick = async e => {
+    const b = e.target.closest("button"); if (!b) return; if (b.dataset.t) { const t = b.dataset.t, y = !on.has(t); y ? on.add(t) : on.delete(t); return b.setAttribute("aria-pressed", String(y)); } if (b.dataset.k === "no") return m.remove();
+    const note = m.querySelector("textarea").value.trim(), say = t => { m.querySelector(".red").textContent = t; }; if (!on.size && !note) return say("Tap what is wrong, or write it"); const n = F && (F.add.trim() || F.n) || get("tkc.name") || "staff"; b.disabled = true; b.textContent = "Sending";
+    try { const j = await (await fetch(T.TOILET_URL, { method: "POST", body: JSON.stringify({ action: "report", toilet: id, rating: "dirty", issues: [...on], comment: `From the cleaner, ${n}. ${note}`.slice(0, 300), device: "c" + Math.random().toString(36).slice(2, 11) }) })).json(); if (!j.ok) throw 0; m.remove(); toast("Reported. Thank you"); } catch { say("It did not send. Check the signal and try again"); b.disabled = false; b.textContent = "Send"; }
+  };
+}
+
+/* ---------- in and out ---------- */
+function out(why) { if (why !== "code" || get("tkc.key")) del("tkc.key"); del(SAVE); K = null; E = {}; got = []; const q = start.q; if (IN || ["owner", "vendor"].includes(AS)) { main.innerHTML = `<div class="card"><h2>Connect this phone first</h2><p>${IN ? "Open Owners below and paste link 1 from your email. Then come back here." : "Open your private link again."}</p></div>`; $("over").hidden = true; return; } go({ p: "gate", q: q.loo, deep: q.deep, why }); }
+async function enter() {
+  const i = $("pw"), p = i.value.trim(), no = $("pwNo"), b = main.querySelector("[data-enter]"); if (!p) return i.focus(); b.disabled = true; b.textContent = "Checking"; no.textContent = "";
+  try { const r = await api("enter", { who: V.who, p }, { u: LINK, c: "" }); put("tkc.key", { c: r.c, r: r.r }); K = key(); begin(); }
+  catch (e) { no.textContent = { notset: "The passcode is not ready yet. Ask the site manager.", wrong: "That is not the right passcode.", wait: "Too many wrong tries. Wait 15 minutes." }[e.message] || plain(e); b.disabled = false; b.textContent = "Open"; i.select(); }
+}
+function parse(g) {                                          // "day:2027-01-02" and so on
+  const [p, a, b] = g.split(":"); if (p === "log") { V = { p: "log" }; if (b && LOO[b]) F = blank("toilet", b, a); else { F = blank("", "", a); if (b) { F.w = "deep"; F.p = b; F.fl = b[0] === "B" ? "basement" : "ground"; } } if (!b && a === undefined || !b) return pickWhat(a); return go(V); }
+  go(p === "over" ? { p, n: +a || 7 } : p === "deep" ? { p, f: a || V.f } : p === "zone" ? { p, z: a } : p === "loo" || p === "mop" ? { p, d: a, z: b } : { p, d: a });
+}
+function pickWhat(d) { const m = card(`<h2>What was cleaned?</h2>${Object.keys(LOO).map(p => `<button class="btn alt" data-x="${p}">${LOO[p]}</button>`).join("")}<button class="btn alt" data-x="floor">Nightly mop or a deep clean</button><button class="btn" data-x="">Cancel</button>`); m.onclick = e => { const b = e.target.closest("button"); if (!b) return; m.remove(); const x = b.dataset.x; if (!x) return; F = LOO[x] ? blank("toilet", x, d) : blank("", "", d); go({ p: "log" }); }; }
+
 document.addEventListener("click", async e => {
-  if (S.until && !cleaner()) { signOut(); return toast("Signed out. Sign in again to make changes"); }
-  stay(); const b = e.target.closest("button"); if (!b) return; const x = b.dataset, i = +x.i;
-  if (b.id === "key") { if (cleaner()) signOut(); else { $("st1").hidden = false; $("st2").hidden = true; $("login").showModal(); $("cd").focus(); } }
-  else if (b.id === "in") signIn();
-  else if (b.id === "nOk") start2();
-  else if ("close" in x) b.closest("dialog").close();
-  else if (x.mv) { at = plus(at, +x.mv); draw(); }
-  else if (x.cell) openCell(...x.cell.split("|"));
-  else if (!cleaner()) return;                                                        // everything below changes something
-  else if (b.id === "cOk") { const o = open, t = $("cH").value; if (!t) { $("cH").className = "need"; return toast("Enter the time cleaned"); } if (o.d === day && t > hm() && +t.slice(0, 2) >= 4 && new Date().getHours() >= 4) return toast("That time has not come yet");
-    b.disabled = true; for (const p of o.pics) if (p.data) await putPhoto(p.id, p.data); b.disabled = false;
-    const k = ck(o.d, o.id), old = get(k), l = runs(old), i = l.findIndex(q => q.id === o.run), run = { id: o.run || "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: t, by: i < 0 ? S.user : l[i].by, pics: o.pics };
-    if (i < 0) l.push(run); else l[i] = run; put(k, pack(l, old, old?.del)); S.touch[o.d] = 1; $("cell").close(); commit(); }
-  else if (x.rm) { open.pics.splice(+x.rm, 1); paint(); }
-  else if (b.id === "tnew") newForm();
-  else if (b.id === "tno") { tf = null; draw(); }
-  else if (b.id === "tsave") saveCheck(b);
-  else if (x.q) { const [n, v] = x.q.split("|"); tf.q[+n] = +v; if (+n === 2 && +v) tf.s = ""; tf.hint = ""; draw(); }
-  else if (x.act) { tf.s = x.act; tf.hint = ""; draw(); }
-  else if (x.trm) { delete tf.p[x.trm]; draw(); }
-  else if (b.id === "cAdd") form();
-  else if (x.run) form(x.run);
-  else if (b.id === "cOff") { if (!x.sure) { x.sure = 1; b.textContent = "Tap again to delete"; return; } const k = ck(open.d, open.id), old = get(k); put(k, pack(runs(old).filter(q => q.id !== open.run), old, [...(old?.del || []), open.run])); S.touch[open.d] = 1; $("cell").close(); commit(); }
-  else if (b.id === "pr") { $("iw").innerHTML = [...get("rows").filter(s => !s.del).map(s => s.n), "Other"].map(n => `<option>${esc(n)}</option>`).join(""); $("prob").showModal(); }
-  else if (b.id === "iadd") { const t = $("it").value.trim(); if (!t) return toast("Write what is wrong first"); put("i|" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), { d: day, at: hm(), by: S.user, w: $("iw").value, t }); $("it").value = ""; $("prob").close(); commit(); toast("Problem reported"); }
-  else if (x.fix) { put("i|" + x.fix, { ...get("i|" + x.fix), fixed: { d: day, by: S.user } }); commit(); }
-  else if (b.id === "er") { if (edit) tidy(); edit = !edit; commit(); scrollTo(0, 0); }
-  else if (x.add) { const id = "n" + Date.now().toString(36); listAt(x.add).push(x.add === "sec" ? { id, n: "", from: day, jobs: [{ id: id + "a", t: "", from: day }] } : { id, t: "", from: day }); put("rows", get("rows")); save(); draw(); $("e-" + id).focus(); }
-  else if (x.up) { const l = listAt(x.up); let n = i - 1; while (n >= 0 && l[n].del) n--; if (n >= 0) l.splice(n, 0, l.splice(i, 1)[0]); put("rows", get("rows")); commit(); }
-  else if (x.del) { if (!x.sure) { x.sure = 1; b.style.background = "#B71C1C"; b.style.color = "#fff"; return toast(x.del === "sec" ? "Tap ✕ again to delete this section" : "Tap ✕ again to delete this row"); } listAt(x.del)[i].del = day; put("rows", get("rows")); commit(); }
+  const z = e.target.closest("[data-z]"); if (z && main.contains(z)) { if (V.p === "log") { F.w = "deep"; F.p = z.dataset.z; F.sure = ""; return sameForm(); } return go({ p: "zone", z: z.dataset.z }); }
+  const b = e.target.closest("button"); if (!b || b.closest(".mask") || b.disabled) return; const x = b.dataset;
+  if (b.id === "over") return go({ p: "over", n: 7 }); if (b.classList.contains("big")) return b.remove();
+  if (x.go) return parse(x.go); if (x.who) { V.who = x.who; draw(); return $("pw").focus(); } if (x.enter) return enter(); if (x.out) { del("tkc.key"); return out(); }
+  if (x.pic) { const i = b.querySelector("img"); if (!i) return; const v = document.createElement("button"); v.className = "big"; v.setAttribute("aria-label", "Close photo"); v.innerHTML = '<img alt="Photo">'; v.firstChild.src = i.src; document.body.append(v); return v.focus(); }
+  if (x.slot) { F.s = x.slot; F.k = [0, 0, 0]; F.sure = ""; return sameForm(); } if (x.tick) { F.k[x.tick] = F.k[x.tick] ? 0 : 1; F.sure = ""; return sameForm(); }
+  if (x.floor) { F.fl = x.floor; if (F.w === "mop") F.p = x.floor; else if (F.p && !ON[x.floor].includes(F.p)) { F.p = ""; F.w = ""; } return sameForm(); } if (x.mop) { F.w = "mop"; F.p = F.fl; F.sure = ""; return sameForm(); } if (x.zone) { F.w = "deep"; F.p = x.zone; F.sure = ""; return sameForm(); }
+  if (x.rm) { delete F.f[x.rm]; return sameForm(); } if (x.hand) { F.by = "hand"; F.t = F.t || hm(); return sameForm(); } if (b.id === "save") return save(); if (x.prob) return problem(x.prob);
+  if (x.edit && E[x.edit]) return change(E[x.edit]); if (x.lose) { Q = Q.filter(q => q.body.id !== x.lose); await lose(x.lose); return draw(); }
+  if (x.drop) { if (!x.sure) { x.sure = "1"; b.textContent = "Tap again"; return; } b.disabled = true; try { D.names = (await api("cname", { n: x.drop })).names; draw(); } catch (err) { b.disabled = false; toast(plain(err)); } return; }
+  if (x.pass) { const i = $("p-" + x.pass), no = $("e-" + x.pass); if (!i.value.trim()) return i.focus(); b.disabled = true; no.textContent = ""; try { await api("setpass", { who: x.pass, p: i.value }); D.set = { ...D.set, [x.pass]: true }; draw(); toast("Saved"); } catch (err) { no.textContent = plain(err); b.disabled = false; } }
 });
-document.addEventListener("input", e => { const t = e.target, x = t.dataset; stay(); if (t.id === "tH" && tf) tf.t = t.value; if (x.ed && cleaner()) { listAt(x.ed)[+x.i][x.ed === "sec" ? "n" : "t"] = t.value; put("rows", get("rows")); save(); } });
-$("login").addEventListener("close", () => entering = false);
-$("login").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); e.target.id === "nm" ? start2() : signIn(); } });
-function tick() { if (S.until && !cleaner()) signOut(); if (today() !== day) { if (at === day) at = today(); day = today(); if (!edit && !tf) draw(); } if (!document.hidden) sync(); }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); }); addEventListener("online", sync); addEventListener("hashchange", () => { if (edit) { tidy(); edit = false; } tf = null; at = day; draw(); scrollTo(0, 0); }); setInterval(tick, 60000);
+document.addEventListener("input", e => { const t = e.target; if (!F) return; if (t.id === "nn") { F.add = t.value || " "; F.n = ""; } if (t.id === "tm") F.t = t.value; });
+document.addEventListener("change", e => { const t = e.target; if (t.dataset.shot) return picked(e); if (t.id === "nm") { if (t.value === "+") { F.add = " "; F.n = ""; sameForm(); $("nn").focus(); } else { F.add = ""; F.n = t.value; sameForm(); } } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "pw") enter(); if (e.key === "Escape") { const m = document.querySelector(".big,.mask"); if (m) m.remove(); } });
 
-/* ============ START ============ */
-function start(h) {
-  S = { user: "", code: "", until: 0, bad: "", items: {}, dirty: {}, touch: {}, since: 0, ...(read(KEY) || h?.S || {}) };
-  S.items.rows ||= { v: TABLE, ts: 1 }; if (LINK && S.items.rows.ts === 1) S.dirty.rows = 1;   // the first cleaner to sign in saves the starting rows
-  const cut = plus(day, -200); Object.keys(S.items).forEach(k => { if (!/^(rows$|[cri]\|)/.test(k) || (/^[cr]\|/.test(k) && k.split("|")[1] < cut && !S.dirty[k])) { delete S.items[k]; delete S.dirty[k]; } });
-  photoOp("readwrite", o => { const q = o.openKeyCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (String(c.key).slice(0, 10) < plus(day, -60)) o.delete(c.key); c.continue(); }; });   // photos stay 60 days on the device
-  edit = !!h?.edit; save(); draw(); sync();
+/* ---------- start ---------- */
+function begin() {
+  const q = start.q, old = get(SAVE); if (old && old.c === K.c.slice(0, 6)) { take({ ...old }); got = []; }
+  if (K.r === "vendor" || K.r === "looker") go(q.deep ? { p: "deep" } : { p: "day" });
+  else if (q.loo) { F = blank("toilet", q.loo); go({ p: "log", qr: 1 }); } else if (q.deep) { F = blank("", ""); go({ p: "log", qr: 1 }); } else go({ p: "day" });
+  load(); flush();
 }
-const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S: { ...S, code: "" }, edit }));
-hot?.ready ? hot.ready(start) : start(hot?.data);
-if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) navigator.serviceWorker.register("sw.js").catch(() => {});   // opens with no WiFi after the first visit
+async function start() {
+  const h = location.hash.slice(1).toLowerCase(); start.q = { loo: QR[h] || "", deep: h === "deepclean" }; K = key();
+  if (!IN && ["owner", "vendor"].includes(AS)) { if (AS === "owner") { $("door").hidden = false; $("door").className = "door"; $("door").innerHTML = `<a href="${HQ}owners/">Live log</a><a href="${HQ}docs/">Documents</a><a aria-current="page">Cleaning</a>`; } else { $("home").hidden = false; $("home").href = HQ + "vendors/"; } }
+  Q = (await store("readonly", o => o.getAll())) || []; if (!Array.isArray(Q)) Q = []; if (!K) return out(); begin();
+}
+addEventListener("hashchange", start); addEventListener("online", flush); addEventListener("storage", e => { if (e.key === "hq.keys" && !K) start(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (!K) { if (key()) start(); return; } load(); flush(); } }); setInterval(() => { if (!document.hidden && K) { load(); flush(); } }, 60000);
+start();
+if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 </script>
 </body>
